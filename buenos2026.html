@@ -32,6 +32,7 @@
   .datas { display: inline-flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
   .pill { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.35); padding: 6px 14px; border-radius: 999px; font-size: .9rem; }
   nav { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--borda); overflow-x: auto; white-space: nowrap; padding: 10px 12px; }
+  .nav-in { width: max-content; margin: 0 auto; }
   nav a { display: inline-block; margin-right: 6px; padding: 6px 12px; border-radius: 999px; background: var(--fundo); color: var(--azul-escuro); text-decoration: none; font-size: .85rem; font-weight: 600; }
   nav a:hover { background: var(--azul); color: #fff; }
   main { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
@@ -145,6 +146,7 @@
 </header>
 
 <nav>
+  <div class="nav-in">
   <a href="#resumo">Resumo</a>
   <a href="#voos">Voos</a>
   <a href="#hospedagem">Hospedagem</a>
@@ -155,6 +157,7 @@
   <a href="#gastos">Gastos</a>
   <a href="#checklist">Checklist</a>
   <a href="#notas">Notas</a>
+  </div>
 </nav>
 
 <main>
