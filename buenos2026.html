@@ -632,7 +632,8 @@
     opcoes($('gOrcMoeda'), MOEDAS, NOMES); opcoes($('gMoeda'), MOEDAS, NOMES); opcoes($('cDe'), MOEDAS, NOMES); opcoes($('gCat'), CATS);
     $('gOrcValor').value = String(st.orc.valor).replace('.', ',');
     $('gOrcMoeda').value = st.orc.moeda;
-    $('gMoeda').value = 'ARS';
+    $('gMoeda').value = st.ultMoeda || 'ARS';
+    if (st.ultPag) $('gPag').value = st.ultPag;
     $('cDe').value = 'ARS';
     var h = hojeIso();
     $('gData').value = DIAS.indexOf(h) >= 0 ? h : DIAS[0];
@@ -789,6 +790,7 @@
       if (!v) { $('gValor').focus(); return; }
       st.gastos.push({ id: Date.now(), data: $('gData').value || DIAS[0], desc: $('gDesc').value.trim(), cat: $('gCat').value,
         pag: $('gPag').value, valor: v, moeda: m, usd: v / st.cot[m], cot: st.cot[m] });
+      st.ultMoeda = m; st.ultPag = $('gPag').value;
       salvar(); $('gValor').value = ''; $('gDesc').value = ''; render();
     };
     $('gLista').onclick = function (e) {
