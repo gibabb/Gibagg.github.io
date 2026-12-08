@@ -396,10 +396,11 @@
         <tr><td>Pacote Decolar</td><td class="num">R$ 15.514,06</td><td>Pago</td></tr>
         <tr><td>Imposto municipal (hotel)</td><td class="num">R$ 160,69</td><td>A pagar no destino</td></tr>
         <tr><td>Buquebus (ida e volta, 3 pessoas)</td><td class="num">$ 417,90</td><td>Pago</td></tr>
-        <tr><td>Alimentação</td><td class="num vazio">—</td><td class="vazio">—</td></tr>
-        <tr><td>Passeios</td><td class="num vazio">—</td><td class="vazio">—</td></tr>
-        <tr><td>Transporte local / traslados</td><td class="num vazio">—</td><td class="vazio">—</td></tr>
-        <tr><td>Réveillon</td><td class="num vazio">—</td><td class="vazio">—</td></tr>
+        <tr><td>Alimentação (3 pessoas)</td><td class="num">US$ 1.260</td><td>Previsto</td></tr>
+        <tr><td>Atrações e passeios</td><td class="num">US$ 450</td><td>Previsto</td></tr>
+        <tr><td>Transporte local / traslados</td><td class="num">US$ 290</td><td>Previsto</td></tr>
+        <tr><td>Réveillon + jantar de aniversário</td><td class="num">US$ 500</td><td>Previsto</td></tr>
+        <tr class="total"><td>Gastos do dia a dia (previsto)</td><td class="num">US$ 2.500</td><td></td></tr>
       </table>
     </div>
   </section>
@@ -416,6 +417,7 @@
       <div class="g-resumo" id="gResumo"></div>
       <div class="g-barra"><div id="gBarra"></div></div>
       <p class="obs" id="gPorDia"></p>
+      <p class="obs">Previsto para 3 pessoas: alimentação US$ 1.260 · atrações US$ 450 · transporte US$ 290 · Réveillon e aniversário US$ 500.</p>
     </div>
 
     <div class="card">
@@ -480,6 +482,7 @@
       </div>
       <div id="cRes" class="g-conv"></div>
       <p class="obs" id="gCotInfo"></p>
+      <p class="obs" id="gCotStatus"></p>
       <details>
         <summary>Ajustar cotações manualmente (ex.: pela taxa do app Wise)</summary>
         <p class="obs">Quanto vale 1 dólar (US$) em cada moeda:</p>
@@ -594,14 +597,19 @@
     var $ = function (id) { return document.getElementById(id); };
 
     var padrao = {
-      orc: { valor: 1000, moeda: 'USD' },
-      cot: { USD: 1, BRL: 5.5, ARS: 1450, EUR: 0.86, UYU: 40 },
-      cotData: null, cotFonte: 'valores aproximados de exemplo: toque em Atualizar cotação',
+      orc: { valor: 2500, moeda: 'USD' }, v: 2,
+      cot: { USD: 1, BRL: 5.70, ARS: 1619, EUR: 0.924, UYU: 40.93 },
+      cotData: 'de 07/12/2026', cotFonte: 'mercado (valor de referência já gravado)',
       gastos: [], movs: []
     };
     var st = ler() || padrao;
     MOEDAS.forEach(function (m) { if (!st.cot[m]) st.cot[m] = padrao.cot[m]; });
     if (!st.movs) st.movs = [];
+    if (!st.v) {
+      if (st.orc.valor === 1000 && st.orc.moeda === 'USD') st.orc.valor = 2500;
+      if (st.cotFonte && st.cotFonte.indexOf('exemplo') >= 0) { st.cot = JSON.parse(JSON.stringify(padrao.cot)); st.cotData = padrao.cotData; st.cotFonte = padrao.cotFonte; }
+      st.v = 2; salvar();
+    }
 
     function ler() { try { var s = localStorage.getItem(CHAVE); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
     function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch (e) {} }
@@ -730,27 +738,44 @@
       $('gPrevia').textContent = v ? '= ' + fmt(conv(v, m, st.orc.moeda), st.orc.moeda) + (m !== 'BRL' ? ' · ' + fmt(conv(v, m, 'BRL'), 'BRL') : '') : '';
     }
 
-    function atualizar() {
+    function status(t, erro) { var e = $('gCotStatus'); e.textContent = t; e.style.color = erro ? '#b3261e' : ''; }
+    function pegar(url, ms) {
+      var ctl = window.AbortController ? new AbortController() : null;
+      var tm = setTimeout(function () { if (ctl) ctl.abort(); }, ms || 8000);
+      return fetch(url, ctl ? { signal: ctl.signal, cache: 'no-store' } : { cache: 'no-store' })
+        .then(function (r) { clearTimeout(tm); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+    }
+    function atualizar(manual) {
       var bt = $('gAtualizar'); bt.textContent = 'Buscando…'; bt.disabled = true;
+      status('Buscando cotação…');
+      function fim() { bt.textContent = '🔄 Atualizar cotação'; bt.disabled = false; }
       function ok(r, data, fonte) {
-        MOEDAS.forEach(function (m) { if (r[m]) st.cot[m] = r[m]; });
-        st.cotData = data; st.cotFonte = fonte; salvar(); preencherCot(); render();
-        bt.textContent = '🔄 Atualizar cotação'; bt.disabled = false;
+        var n = 0; MOEDAS.forEach(function (m) { if (r[m] > 0) { st.cot[m] = +r[m]; n++; } });
+        if (n < MOEDAS.length) throw new Error('moedas faltando');
+        st.cotData = data; st.cotFonte = fonte; salvar(); preencherCot(); render(); fim();
+        status('✅ Cotação atualizada agora.');
       }
-      function falha() {
-        bt.textContent = '🔄 Atualizar cotação'; bt.disabled = false;
-        $('gCotInfo').innerHTML += '<br><b>Não consegui buscar a cotação agora (sem internet?). Mantive a última ou ajuste manualmente.</b>';
-      }
-      fetch('https://open.er-api.com/v6/latest/USD').then(function (r) { return r.json(); }).then(function (j) {
-        if (j.result !== 'success') throw 0;
-        var d = new Date(j.time_last_update_unix * 1000);
-        ok(j.rates, 'atualizada em ' + d.toLocaleDateString('pt-BR'), 'mercado (ExchangeRate-API)');
-      }).catch(function () {
-        fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json').then(function (r) { return r.json(); }).then(function (j) {
+      var fontes = [
+        function () { return pegar('https://open.er-api.com/v6/latest/USD').then(function (j) {
+          if (j.result !== 'success') throw new Error('falhou');
+          ok(j.rates, 'atualizada em ' + new Date(j.time_last_update_unix * 1000).toLocaleDateString('pt-BR'), 'mercado (ExchangeRate-API)'); }); },
+        function () { return pegar('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json').then(function (j) {
           var r = {}; MOEDAS.forEach(function (m) { r[m] = j.usd[m.toLowerCase()]; });
-          ok(r, 'de ' + j.date.split('-').reverse().join('/'), 'mercado (currency-api)');
-        }).catch(falha);
-      });
+          ok(r, 'de ' + j.date.split('-').reverse().join('/'), 'mercado (currency-api)'); }); },
+        function () { return pegar('https://latest.currency-api.pages.dev/v1/currencies/usd.json').then(function (j) {
+          var r = {}; MOEDAS.forEach(function (m) { r[m] = j.usd[m.toLowerCase()]; });
+          ok(r, 'de ' + j.date.split('-').reverse().join('/'), 'mercado (currency-api)'); }); }
+      ];
+      var i = 0;
+      (function tenta() {
+        if (i >= fontes.length) {
+          fim();
+          status('⚠️ Não consegui buscar a cotação' + (navigator.onLine === false ? ' (aparelho sem internet)' : '') +
+            '. Se abriu o arquivo dentro de outro app, abra pelo endereço gibagg.com.br/buenos2026.html no navegador. Enquanto isso, valem as cotações abaixo, que você pode ajustar.', true);
+          return;
+        }
+        fontes[i++]().catch(tenta);
+      })();
     }
 
     function baixar(nome, texto, tipo) {
@@ -777,7 +802,7 @@
     $('gCotEdit').oninput = function (e) {
       var v = num(e.target.value); if (v > 0) { st.cot[e.target.dataset.m] = v; st.cotFonte = 'ajustada manualmente'; st.cotData = new Date().toLocaleDateString('pt-BR'); salvar(); render(); }
     };
-    $('gAtualizar').onclick = atualizar;
+    $('gAtualizar').onclick = function () { atualizar(true); };
     $('gExpJson').onclick = function () { baixar('gastos-buenos-aires-backup.json', JSON.stringify(st, null, 1), 'application/json'); };
     $('gExpCsv').onclick = function () {
       var base = st.orc.moeda;
