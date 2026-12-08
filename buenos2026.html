@@ -455,8 +455,8 @@
         <tr><td>Réveillon na rua (pizza, espumante)</td><td class="num">US$ 80</td><td>Previsto</td></tr>
         <tr><td>Transporte local / traslados (Uber, metrô)</td><td class="num">US$ 200</td><td>Previsto</td></tr>
         <tr><td>Atrações e passeios</td><td class="num">US$ 60</td><td>Previsto</td></tr>
-        <tr><td>Imprevistos</td><td class="num">US$ 140</td><td>Previsto</td></tr>
-        <tr class="total"><td>Gastos do dia a dia (previsto)</td><td class="num">US$ 1.480</td><td>≈ R$ 8.436 · ≈ AR$ 2.396.000</td></tr>
+        <tr><td>Imprevistos e folga</td><td class="num">US$ 513</td><td>Previsto</td></tr>
+        <tr class="total"><td>Gastos do dia a dia (previsto)</td><td class="num">≈ US$ 1.853</td><td>AR$ 3.000.000 · ≈ R$ 10.562</td></tr>
       </table>
     </div>
   </section>
@@ -473,7 +473,7 @@
       <div class="g-resumo" id="gResumo"></div>
       <div class="g-barra"><div id="gBarra"></div></div>
       <p class="obs" id="gPorDia"></p>
-      <p class="obs">Controle em pesos argentinos. Previsto para 3 pessoas: AR$ 2.396.000 (≈ US$ 1.480 · R$ 8.436 na cotação de 07/12): alimentação US$ 1.000 (com o aniversário) · Réveillon na rua US$ 80 · transporte US$ 200 · atrações US$ 60 · imprevistos US$ 140. Compras não entram nesta conta.</p>
+      <p class="obs">Controle em pesos argentinos. Previsto para 3 pessoas: AR$ 3.000.000 (≈ US$ 1.853 · R$ 10.562 na cotação de 07/12): alimentação US$ 1.000 (com o aniversário) · Réveillon na rua US$ 80 · transporte US$ 200 · atrações US$ 60 · imprevistos e folga US$ 513. Compras não entram nesta conta.</p>
     </div>
 
     <div class="card">
@@ -613,13 +613,13 @@
       <p class="obs">Fontes: <a href="https://www.viajenaviagem.com/destino/colonia-del-sacramento/pit-stop" target="_blank" rel="noopener">Viaje na Viagem</a> · <a href="https://www.elobservador.com.uy/cambio-sistema-migraciones-aumenta-esperas-el-puerto-colonia-en-los-dias-pico-va-ser-un-caos-asegura-el-gerente-general-colonia-express-n6029335" target="_blank" rel="noopener">El Observador</a> · <a href="https://www.seguroviagem.srv.br/blog/colonia-del-sacramento/" target="_blank" rel="noopener">Seguro Viagem</a> · <a href="https://travelcostcalculator.org/unesco/historic-quarter-of-the-city-of-colonia-del-sacramento" target="_blank" rel="noopener">Travel Cost Calculator</a></p>
     </div>
     <div class="card">
-      <strong>💰 Orçamento do dia a dia (US$ 1.480 para 3 pessoas, ≈ R$ 8.436 ou AR$ 2.396.000 pela cotação de 07/12; revisado em 08/12)</strong>
+      <strong>💰 Orçamento do dia a dia (AR$ 3.000.000 para 3 pessoas, ≈ US$ 1.853 ou R$ 10.562 pela cotação de 07/12; revisado em 08/12)</strong>
       <ul style="margin:6px 0 0; padding-left:18px">
         <li>Alimentação: US$ 1.000. Nos dias 27, 29, 30, 31 e 1º o café da manhã reforçado do hotel substitui o almoço (só lanche à tarde). Conta feita restaurante por restaurante: jantares como El Preferido, Sorrento e Uptown a uns US$ 40 a 50 por pessoa; Florería e Salón 1923 a uns US$ 25 a 35; lanches e meriendas a uns US$ 10 a 15. Parrilla boa: AR$ 35.000 a 45.000 por pessoa.</li>
         <li>Réveillon: US$ 80. Virada na rua, na Puente de la Mujer, depois de uma pizza cedo; espumante comprado no mercado. Os eventos pagos de Puerto Madero custavam de US$ 238 a 365 por pessoa.</li>
         <li>Transporte: US$ 200, somando os cerca de 20 Ubers do roteiro (os dois traslados de Ezeiza, com carro maior, são os mais caros) e as passagens de metrô.</li>
         <li>Atrações: US$ 60. Quase tudo no roteiro é grátis (feiras, igrejas, parques, Barrio Chino, cassino); pagos mesmo só o Farol e os museus de Colonia, mais gorjetas e extras.</li>
-        <li>Imprevistos: US$ 140. Compras ficam fora do orçamento.</li>
+        <li>Imprevistos e folga: US$ 513 (o saldo inicial do Wise foi fixado em AR$ 3.000.000, US$ 373 acima da soma das categorias). Compras ficam fora do orçamento.</li>
       </ul>
     </div>
     <div class="card"><p class="vazio">Espaço para anotações, restaurantes e passeios a considerar.</p></div>
@@ -690,12 +690,12 @@
 
     function saldosIniciais() {
       return [
-        { id: 1, data: '2026-12-26', desc: 'Saldo inicial', auto: true, para: { c: 'Wise', m: 'ARS', v: 2396000 } },
+        { id: 1, data: '2026-12-26', desc: 'Saldo inicial', auto: true, para: { c: 'Wise', m: 'ARS', v: 3000000 } },
         { id: 3, data: '2026-12-26', desc: 'Saque previsto em Ezeiza (ajuste para o valor recebido)', de: { c: 'Wise', m: 'ARS', v: 200000 }, para: { c: 'Espécie', m: 'ARS', v: 200000 } }
       ];
     }
     var padrao = {
-      orc: { valor: 2396000, moeda: 'ARS' }, v: 8,
+      orc: { valor: 3000000, moeda: 'ARS' }, v: 9,
       cot: { USD: 1, BRL: 5.70, ARS: 1619, EUR: 0.924, UYU: 40.93 },
       cotData: 'de 07/12/2026', cotFonte: 'mercado (valor de referência já gravado)',
       gastos: [], movs: saldosIniciais()
@@ -743,7 +743,9 @@
       if (!st.movs.some(function (x) { return x.id === 3; }))
         st.movs.push({ id: 3, data: '2026-12-26', desc: 'Saque previsto em Ezeiza (ajuste para o valor recebido)', de: { c: 'Wise', m: 'ARS', v: 200000 }, para: { c: 'Espécie', m: 'ARS', v: 200000 } });
     }
-    syncInicial(); if (st.v < 8) st.v = 8; salvar();
+    // v9: saldo inicial do Wise (e orçamento) definido em AR$ 3.000.000
+    if (st.v < 9 && st.orc.moeda === 'ARS' && st.orc.valor === 2396000) st.orc.valor = 3000000;
+    syncInicial(); if (st.v < 9) st.v = 9; salvar();
 
     function ler() { try { var s = localStorage.getItem(CHAVE); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
     function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch (e) {} }
