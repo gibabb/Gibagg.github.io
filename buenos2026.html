@@ -477,6 +477,16 @@
     </div>
 
     <div class="card">
+      <strong>🛍️ Compras · fora do orçamento e fora do Wise</strong>
+      <p class="obs">Gastos lançados na categoria Compras não descontam do orçamento do dia a dia nem do saldo do Wise (o pagamento padrão é “Outro cartão”). Defina um teto, se quiser acompanhar.</p>
+      <div class="g-linha">
+        <label>Teto para compras (AR$)<input id="gCompTeto" type="text" inputmode="decimal" placeholder="sem teto"></label>
+      </div>
+      <div class="g-resumo" id="gCompResumo"></div>
+      <div class="g-barra" id="gCompBarraBox"><div id="gCompBarra"></div></div>
+    </div>
+
+    <div class="card">
       <strong>👛 Controle de saldos · por moeda e local</strong>
       <div id="sLista"></div>
       <details id="mBox">
@@ -835,7 +845,22 @@
       }).join('') : '';
     }
 
-    function totalUsd() { return st.gastos.reduce(function (s, g) { return s + g.usd; }, 0); }
+    function eCompra(g) { return g.cat === 'Compras'; }
+    function totalUsd() { return st.gastos.reduce(function (s, g) { return s + (eCompra(g) ? 0 : g.usd); }, 0); }
+    function comprasUsd() { return st.gastos.reduce(function (s, g) { return s + (eCompra(g) ? g.usd : 0); }, 0); }
+    function renderCompras() {
+      var teto = (st.compras && st.compras.teto) || 0, gasto = comprasUsd() * st.cot.ARS, n = st.gastos.filter(eCompra).length;
+      var html = '<div><small>Gasto em compras</small><b>' + fmt(gasto, 'ARS') + '</b><em>' + refs(gasto, 'ARS').replace(' · ', '<br>') + '</em></div>';
+      if (teto > 0) {
+        var resta = teto - gasto;
+        html += '<div><small>Teto</small><b>' + fmt(teto, 'ARS') + '</b><em>' + refs(teto, 'ARS').replace(' · ', '<br>') + '</em></div>' +
+          '<div><small>Ainda cabe</small><b class="' + (resta < 0 ? 'neg' : '') + '">' + fmt(resta, 'ARS') + '</b><em>' + refs(resta, 'ARS').replace(' · ', '<br>') + '</em></div>';
+      } else html += '<div><small>Itens</small><b>' + n + '</b></div><div><small>Teto</small><b>—</b></div>';
+      $('gCompResumo').innerHTML = html;
+      $('gCompBarraBox').style.display = teto > 0 ? '' : 'none';
+      var p = teto > 0 ? gasto / teto * 100 : 0, b = $('gCompBarra'); b.style.width = Math.min(p, 100) + '%';
+      b.className = p > 100 ? 'estouro' : (p > 80 ? 'alto' : '');
+    }
 
     function render() {
       var base = st.orc.moeda;
@@ -855,7 +880,7 @@
         ? Math.round(p) + '% usado · dá para gastar ' + fmt(Math.max(saldo, 0) / restantes, base) + ' por dia nos ' + restantes + ' dias que faltam (' + refs(Math.max(saldo, 0) / restantes, base) + ')'
         : Math.round(p) + '% do orçamento usado';
 
-      var porDia = {}; st.gastos.forEach(function (g) { porDia[g.data] = (porDia[g.data] || 0) + g.usd; });
+      var porDia = {}; st.gastos.forEach(function (g) { if (!eCompra(g)) porDia[g.data] = (porDia[g.data] || 0) + g.usd; });
       var linhas = '<tr><th>Dia</th><th style="text-align:right">' + SIMB[base] + '</th><th style="text-align:right">R$</th><th style="text-align:right">US$</th></tr>';
       DIAS.forEach(function (d, k) {
         var v = (porDia[d] || 0);
@@ -869,7 +894,7 @@
       var lista = st.gastos.slice().sort(function (a, b) { return a.data < b.data ? 1 : a.data > b.data ? -1 : b.id - a.id; });
       $('gLista').innerHTML = lista.length ? lista.map(function (g) {
         var dd = g.data.split('-');
-        return '<div class="g-item"><div>' + esc(g.desc || g.cat) + '<small>' + dd[2] + '/' + dd[1] + ' · ' + esc(g.cat) + ' · ' + esc(NCONTA[g.pag] || g.pag) + '</small></div>' +
+        return '<div class="g-item"><div>' + (eCompra(g) ? '🛍️ ' : '') + esc(g.desc || g.cat) + '<small>' + dd[2] + '/' + dd[1] + ' · ' + esc(g.cat) + (eCompra(g) ? ' (fora do orçamento)' : '') + ' · ' + esc(NCONTA[g.pag] || g.pag) + '</small></div>' +
           '<div class="v">' + fmt(g.valor, g.moeda) + '<small>' + refs(g.valor, g.moeda, base) + '</small></div>' +
           '<button class="g-del" data-id="' + g.id + '" title="Excluir">✕</button></div>';
       }).join('') : '<p class="vazio">Nenhum gasto lançado ainda.</p>';
@@ -882,6 +907,7 @@
         '<br>Cotação: ' + esc(st.cotFonte) + (st.cotData ? ' · ' + esc(st.cotData) : '');
       previa();
       renderSaldos();
+      renderCompras();
     }
 
     function previa() {
@@ -947,6 +973,9 @@
       var id = e.target.dataset && e.target.dataset.id; if (!id) return;
       st.gastos = st.gastos.filter(function (g) { return String(g.id) !== id; }); salvar(); render();
     };
+    $('gCompTeto').value = st.compras && st.compras.teto ? String(st.compras.teto).replace('.', ',') : '';
+    $('gCompTeto').oninput = function () { st.compras = { teto: num(this.value) }; salvar(); render(); };
+    $('gCat').onchange = function () { if (this.value === 'Compras') $('gPag').value = 'Outro'; else if (st.ultPag && st.ultPag !== 'Outro') $('gPag').value = st.ultPag; };
     $('gOrcValor').oninput = function () { st.orc.valor = num(this.value); syncInicial(); salvar(); render(); };
     $('gOrcMoeda').onchange = function () { st.orc.moeda = this.value; syncInicial(); salvar(); render(); };
     $('gValor').oninput = previa; $('gMoeda').onchange = previa;
