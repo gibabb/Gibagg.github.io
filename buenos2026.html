@@ -114,6 +114,15 @@
   .s-linha .neg { color: #b3261e; font-weight: 700; }
   .s-total { margin-top: 10px; padding: 10px; background: var(--fundo); border-radius: 10px; font-weight: 700; display: flex; justify-content: space-between; }
   #mLista { margin-top: 8px; }
+  .s-wrap { overflow-x: auto; margin-top: 8px; }
+  .s-tab { font-size: .78rem; }
+  .s-tab th { font-size: .68rem; }
+  .s-tab td.num, .s-tab th.num { white-space: nowrap; }
+  .s-tab th, .s-tab td { padding: 7px 3px; }
+  .s-tab .neg { color: #b3261e; font-weight: 700; }
+  .s-zero, .s-sub { color: var(--suave); }
+  .g-sum { display: block; margin-top: 12px; padding: 10px; border-radius: 10px; background: var(--fundo); border: 1px dashed var(--azul); font-weight: 700; text-align: center; list-style: none; }
+  .g-sum::-webkit-details-marker { display: none; }
   footer { text-align: center; color: var(--suave); font-size: .8rem; padding: 20px; }
   @media print {
     nav, .abas { display: none; }
@@ -424,10 +433,10 @@
     </div>
 
     <div class="card">
-      <strong>👛 Saldos: cartão Wise e espécie</strong>
+      <strong>👛 Controle de saldos · por moeda e local</strong>
       <div id="sLista"></div>
       <details id="mBox">
-        <summary>➕ Adicionar saldo, câmbio, saque ou conversão</summary>
+        <summary class="g-sum">➕ Adicionar saldo, câmbio, saque ou correção</summary>
         <div class="g-linha">
           <label class="g-larga">Tipo<select id="mTipo">
             <option value="entrada">Adicionar saldo (carregar o Wise, dinheiro levado do Brasil)</option>
@@ -599,11 +608,17 @@
     var NCONTA = { Wise: 'Cartão Wise', 'Espécie': 'Espécie', Outro: 'Outro cartão' };
     var $ = function (id) { return document.getElementById(id); };
 
+    function saldosIniciais() {
+      return [
+        { id: 1, data: '2026-12-26', desc: 'Saldo inicial', para: { c: 'Wise', m: 'USD', v: 2500 } },
+        { id: 2, data: '2026-12-26', desc: 'Saldo inicial', para: { c: 'Espécie', m: 'USD', v: 500 } }
+      ];
+    }
     var padrao = {
-      orc: { valor: 2500, moeda: 'USD' }, v: 2,
+      orc: { valor: 2500, moeda: 'USD' }, v: 3,
       cot: { USD: 1, BRL: 5.70, ARS: 1619, EUR: 0.924, UYU: 40.93 },
       cotData: 'de 07/12/2026', cotFonte: 'mercado (valor de referência já gravado)',
-      gastos: [], movs: []
+      gastos: [], movs: saldosIniciais()
     };
     var st = ler() || padrao;
     MOEDAS.forEach(function (m) { if (!st.cot[m]) st.cot[m] = padrao.cot[m]; });
@@ -612,6 +627,13 @@
       if (st.orc.valor === 1000 && st.orc.moeda === 'USD') st.orc.valor = 2500;
       if (st.cotFonte && st.cotFonte.indexOf('exemplo') >= 0) { st.cot = JSON.parse(JSON.stringify(padrao.cot)); st.cotData = padrao.cotData; st.cotFonte = padrao.cotFonte; }
       st.v = 2; salvar();
+    }
+    if (st.v < 3) {
+      var eUm = function (v, m) { return m === 'USD' && Math.abs(v - 1) < 0.001; };
+      st.gastos = st.gastos.filter(function (g) { return !eUm(g.valor, g.moeda); });
+      st.movs = st.movs.filter(function (x) { return !(eUm(x.para.v, x.para.m) || (x.de && eUm(x.de.v, x.de.m))); });
+      if (!st.movs.some(function (x) { return x.desc === 'Saldo inicial'; })) st.movs = saldosIniciais().concat(st.movs);
+      st.v = 3; salvar();
     }
 
     function ler() { try { var s = localStorage.getItem(CHAVE); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
@@ -660,23 +682,26 @@
     function dataBr(d) { var p = d.split('-'); return p[2] + '/' + p[1]; }
 
     function renderSaldos() {
-      var base = st.orc.moeda, s = saldos(), tot = 0, html = '', algum = false;
-      CONTAS.forEach(function (c) {
-        var linhas = '';
-        MOEDAS.forEach(function (m) {
-          var v = s[c + '|' + m]; if (v === undefined || Math.abs(v) < 0.005) return;
-          algum = true; tot += conv(v, m, base);
-          linhas += '<div class="s-linha"><span class="' + (v < 0 ? 'neg' : '') + '">' + fmt(v, m) + '</span><small>' +
-            [m !== base ? '≈ ' + fmt(conv(v, m, base), base) : '', m !== 'BRL' && base !== 'BRL' ? fmt(conv(v, m, 'BRL'), 'BRL') : ''].filter(Boolean).join(' · ') + '</small></div>';
-        });
-        if (linhas) html += '<div class="s-grupo"><b>' + (c === 'Wise' ? '💳 ' : '💵 ') + NCONTA[c] + '</b>' + linhas + '</div>';
-      });
-      if (algum) {
-        html += '<div class="s-total"><span>Total disponível</span><span>' + fmt(tot, base) + (base !== 'BRL' ? ' · ' + fmt(conv(tot, base, 'BRL'), 'BRL') : '') + '</span></div>';
-        if (/class="neg"/.test(html)) html += '<p class="obs">Saldo negativo numa moeda: no Wise isso acontece quando o cartão converte automaticamente de outra moeda. Registre essa conversão em “Câmbio, saque ou conversão” para acertar.</p>';
-      } else {
-        html = '<p class="vazio">Nenhum saldo ainda. Use “Adicionar saldo” para informar o que você carregou no Wise e o dinheiro em espécie.</p>';
+      var base = st.orc.moeda, s = saldos(), totW = 0, totE = 0, neg = false;
+      function cel(v, m) {
+        if (!v || Math.abs(v) < 0.005) return '<td class="num s-zero">—</td>';
+        if (v < 0) neg = true;
+        return '<td class="num' + (v < 0 ? ' neg' : '') + '">' + fmt(v, m) + '</td>';
       }
+      var html = '<div class="s-wrap"><table class="s-tab"><tr><th>Moeda</th><th class="num">💳 Wise</th><th class="num">💵 Espécie</th><th class="num">Total ' + SIMB[base] + '</th></tr>';
+      MOEDAS.forEach(function (m) {
+        var w = s['Wise|' + m] || 0, d = s['Espécie|' + m] || 0;
+        totW += conv(w, m, base); totE += conv(d, m, base);
+        var t = conv(w + d, m, base);
+        html += '<tr><td><b>' + m + '</b></td>' + cel(w, m) + cel(d, m) +
+          '<td class="num s-sub">' + (Math.abs(w + d) < 0.005 ? '—' : fmt(t, base)) + '</td></tr>';
+      });
+      html += '<tr class="total"><td>Total</td><td class="num">' + fmt(totW, base) + '</td><td class="num">' + fmt(totE, base) + '</td><td class="num">' + fmt(totW + totE, base) + '</td></tr>';
+      if (base !== 'BRL') html += '<tr><td class="s-sub">em R$</td><td class="num s-sub">' + fmt(conv(totW, base, 'BRL'), 'BRL') + '</td><td class="num s-sub">' + fmt(conv(totE, base, 'BRL'), 'BRL') + '</td><td class="num s-sub">' + fmt(conv(totW + totE, base, 'BRL'), 'BRL') + '</td></tr>';
+      html += '</table></div>';
+      if (neg) html += '<p class="obs">Saldo negativo numa moeda: no Wise isso acontece quando o cartão converte sozinho de outra moeda. Registre essa conversão em “Câmbio, saque ou conversão” para acertar.</p>';
+      if (!st.movs.length && !st.gastos.some(function (g) { return CONTAS.indexOf(g.pag) >= 0; }))
+        html += '<p class="obs">Comece informando quanto tem em cada moeda e local em “Adicionar saldo”.</p>';
       $('sLista').innerHTML = html;
 
       var ms = st.movs.slice().sort(function (a, b) { return a.data < b.data ? 1 : a.data > b.data ? -1 : b.id - a.id; });
