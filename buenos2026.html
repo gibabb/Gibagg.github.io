@@ -689,7 +689,10 @@
         return '<td class="num' + (v < 0 ? ' neg' : '') + '">' + fmt(v, m) + '</td>';
       }
       var html = '<div class="s-wrap"><table class="s-tab"><tr><th>Moeda</th><th class="num">💳 Wise</th><th class="num">💵 Espécie</th><th class="num">Total ' + SIMB[base] + '</th></tr>';
-      MOEDAS.forEach(function (m) {
+      var usadas = {};
+      st.movs.forEach(function (x) { usadas[x.para.m] = 1; if (x.de) usadas[x.de.m] = 1; });
+      st.gastos.forEach(function (g) { if (CONTAS.indexOf(g.pag) >= 0) usadas[g.moeda] = 1; });
+      MOEDAS.filter(function (m) { return usadas[m]; }).forEach(function (m) {
         var w = s['Wise|' + m] || 0, d = s['Espécie|' + m] || 0;
         totW += conv(w, m, base); totE += conv(d, m, base);
         var t = conv(w + d, m, base);
