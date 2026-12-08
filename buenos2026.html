@@ -473,7 +473,7 @@
       <div class="g-resumo" id="gResumo"></div>
       <div class="g-barra"><div id="gBarra"></div></div>
       <p class="obs" id="gPorDia"></p>
-      <p class="obs">Previsto para 3 pessoas: alimentação US$ 1.000 (com o aniversário) · Réveillon na rua US$ 80 · transporte US$ 200 · atrações US$ 60 · imprevistos US$ 140. Compras não entram nesta conta.</p>
+      <p class="obs">Controle em pesos argentinos. Previsto para 3 pessoas: AR$ 2.396.000 (≈ US$ 1.480 · R$ 8.436 na cotação de 07/12): alimentação US$ 1.000 (com o aniversário) · Réveillon na rua US$ 80 · transporte US$ 200 · atrações US$ 60 · imprevistos US$ 140. Compras não entram nesta conta.</p>
     </div>
 
     <div class="card">
@@ -689,12 +689,12 @@
 
     function saldosIniciais() {
       return [
-        { id: 1, data: '2026-12-26', desc: 'Saldo inicial', auto: true, para: { c: 'Wise', m: 'USD', v: 1480 } },
-        { id: 2, data: '2026-12-26', desc: 'Saldo inicial', para: { c: 'Espécie', m: 'USD', v: 500 } }
+        { id: 1, data: '2026-12-26', desc: 'Saldo inicial', auto: true, para: { c: 'Wise', m: 'ARS', v: 2396000 } },
+        { id: 2, data: '2026-12-26', desc: 'Saldo inicial', para: { c: 'Espécie', m: 'ARS', v: 810000 } }
       ];
     }
     var padrao = {
-      orc: { valor: 1480, moeda: 'USD' }, v: 6,
+      orc: { valor: 2396000, moeda: 'ARS' }, v: 7,
       cot: { USD: 1, BRL: 5.70, ARS: 1619, EUR: 0.924, UYU: 40.93 },
       cotData: 'de 07/12/2026', cotFonte: 'mercado (valor de referência já gravado)',
       gastos: [], movs: saldosIniciais()
@@ -728,7 +728,15 @@
       if (!x) { x = { id: 1, data: '2026-12-26', desc: 'Saldo inicial', auto: true, para: { c: 'Wise' } }; st.movs.unshift(x); }
       x.auto = true; x.para.v = st.orc.valor; x.para.m = st.orc.moeda;
     }
-    syncInicial(); if (st.v < 6) st.v = 6; salvar();
+    // v7: controle passa a ser em pesos (orçamento e saldos iniciais), com referências em R$ e US$
+    if (st.v < 7) {
+      var paraArs = function (v, m) { return Math.round(conv(v, m, 'ARS') / 1000) * 1000; };
+      if (st.orc.moeda !== 'ARS') { st.orc.valor = paraArs(st.orc.valor, st.orc.moeda); st.orc.moeda = 'ARS'; }
+      st.movs.forEach(function (x) {
+        if (x.desc === 'Saldo inicial' && !x.de && x.para.c === 'Espécie' && x.para.m !== 'ARS') { x.para.v = paraArs(x.para.v, x.para.m); x.para.m = 'ARS'; }
+      });
+    }
+    syncInicial(); if (st.v < 7) st.v = 7; salvar();
 
     function ler() { try { var s = localStorage.getItem(CHAVE); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
     function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch (e) {} }
@@ -744,9 +752,9 @@
       return SIMB[m] + ' ' + v.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
     }
     function conv(v, de, para) { return v / st.cot[de] * st.cot[para]; }
-    // referência em pesos argentinos e em real, sem repetir a moeda original
+    // referência em real e em dólar, sem repetir a moeda original
     function refs(v, m, extra) {
-      var alvo = (extra ? [extra] : []).concat(['ARS', 'BRL']).filter(function (x, k, a) { return x !== m && a.indexOf(x) === k; });
+      var alvo = (extra ? [extra] : []).concat(['BRL', 'USD']).filter(function (x, k, a) { return x !== m && a.indexOf(x) === k; });
       return alvo.map(function (x) { return fmt(conv(v, m, x), x); }).join(' · ');
     }
     function hojeIso() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -799,8 +807,8 @@
           '<td class="num s-sub">' + (Math.abs(w + d) < 0.005 ? '—' : fmt(t, base)) + '</td></tr>';
       });
       html += '<tr class="total"><td>Total</td><td class="num">' + fmt(totW, base) + '</td><td class="num">' + fmt(totE, base) + '</td><td class="num">' + fmt(totW + totE, base) + '</td></tr>';
-      if (base !== 'ARS') html += '<tr><td class="s-sub">em AR$</td><td class="num s-sub">' + fmt(conv(totW, base, 'ARS'), 'ARS') + '</td><td class="num s-sub">' + fmt(conv(totE, base, 'ARS'), 'ARS') + '</td><td class="num s-sub">' + fmt(conv(totW + totE, base, 'ARS'), 'ARS') + '</td></tr>';
       if (base !== 'BRL') html += '<tr><td class="s-sub">em R$</td><td class="num s-sub">' + fmt(conv(totW, base, 'BRL'), 'BRL') + '</td><td class="num s-sub">' + fmt(conv(totE, base, 'BRL'), 'BRL') + '</td><td class="num s-sub">' + fmt(conv(totW + totE, base, 'BRL'), 'BRL') + '</td></tr>';
+      if (base !== 'USD') html += '<tr><td class="s-sub">em US$</td><td class="num s-sub">' + fmt(conv(totW, base, 'USD'), 'USD') + '</td><td class="num s-sub">' + fmt(conv(totE, base, 'USD'), 'USD') + '</td><td class="num s-sub">' + fmt(conv(totW + totE, base, 'USD'), 'USD') + '</td></tr>';
       html += '</table></div>';
       if (neg) html += '<p class="obs">Saldo negativo numa moeda: no Wise isso acontece quando o cartão converte sozinho de outra moeda. Registre essa conversão em “Câmbio, saque ou conversão” para acertar.</p>';
       if (!st.movs.length && !st.gastos.some(function (g) { return CONTAS.indexOf(g.pag) >= 0; }))
@@ -811,7 +819,7 @@
       $('mLista').innerHTML = ms.length ? '<p class="obs"><b>Movimentações</b></p>' + ms.map(function (x) {
         var t = x.de ? fmt(x.de.v, x.de.m) + ' ' + NCONTA[x.de.c] + ' → ' + fmt(x.para.v, x.para.m) + ' ' + NCONTA[x.para.c]
                      : (x.para.v >= 0 ? '+ ' : '') + fmt(x.para.v, x.para.m) + ' ' + NCONTA[x.para.c];
-        t += '<small>' + refs(Math.abs(x.para.v), x.para.m, 'USD') + '</small>';
+        t += '<small>' + refs(Math.abs(x.para.v), x.para.m, st.orc.moeda) + '</small>';
         if (x.auto) t += '<small>acompanha o valor do orçamento</small>';
         return '<div class="g-item"><div>' + t + '<small>' + dataBr(x.data) + (x.desc ? ' · ' + esc(x.desc) : '') + (x.taxa ? ' · cotação ' + esc(x.taxa) : '') + '</small></div><div></div>' +
           '<button class="g-del" data-mid="' + x.id + '" title="Excluir">✕</button></div>';
@@ -839,14 +847,14 @@
         : Math.round(p) + '% do orçamento usado';
 
       var porDia = {}; st.gastos.forEach(function (g) { porDia[g.data] = (porDia[g.data] || 0) + g.usd; });
-      var linhas = '<tr><th>Dia</th><th style="text-align:right">' + SIMB[base] + '</th><th style="text-align:right">AR$</th><th style="text-align:right">R$</th></tr>';
+      var linhas = '<tr><th>Dia</th><th style="text-align:right">' + SIMB[base] + '</th><th style="text-align:right">R$</th><th style="text-align:right">US$</th></tr>';
       DIAS.forEach(function (d, k) {
         var v = (porDia[d] || 0);
-        linhas += '<tr><td>' + ROT[k] + '</td><td class="num">' + (v ? fmt(v * st.cot[base], base) : '—') + '</td><td class="num">' + (v ? fmt(v * st.cot.ARS, 'ARS') : '—') + '</td><td class="num">' + (v ? fmt(v * st.cot.BRL, 'BRL') : '—') + '</td></tr>';
+        linhas += '<tr><td>' + ROT[k] + '</td><td class="num">' + (v ? fmt(v * st.cot[base], base) : '—') + '</td><td class="num">' + (v ? fmt(v * st.cot.BRL, 'BRL') : '—') + '</td><td class="num">' + (v ? fmt(v, 'USD') : '—') + '</td></tr>';
       });
       var fora = Object.keys(porDia).filter(function (d) { return DIAS.indexOf(d) < 0; }).reduce(function (s, d) { return s + porDia[d]; }, 0);
-      if (fora) linhas += '<tr><td>Antes/depois</td><td class="num">' + fmt(fora * st.cot[base], base) + '</td><td class="num">' + fmt(fora * st.cot.ARS, 'ARS') + '</td><td class="num">' + fmt(fora * st.cot.BRL, 'BRL') + '</td></tr>';
-      linhas += '<tr class="total"><td>Total</td><td class="num">' + fmt(gasto, base) + '</td><td class="num">' + fmt(totalUsd() * st.cot.ARS, 'ARS') + '</td><td class="num">' + fmt(totalUsd() * st.cot.BRL, 'BRL') + '</td></tr>';
+      if (fora) linhas += '<tr><td>Antes/depois</td><td class="num">' + fmt(fora * st.cot[base], base) + '</td><td class="num">' + fmt(fora * st.cot.BRL, 'BRL') + '</td><td class="num">' + fmt(fora, 'USD') + '</td></tr>';
+      linhas += '<tr class="total"><td>Total</td><td class="num">' + fmt(gasto, base) + '</td><td class="num">' + fmt(totalUsd() * st.cot.BRL, 'BRL') + '</td><td class="num">' + fmt(totalUsd(), 'USD') + '</td></tr>';
       $('gDias').innerHTML = linhas;
 
       var lista = st.gastos.slice().sort(function (a, b) { return a.data < b.data ? 1 : a.data > b.data ? -1 : b.id - a.id; });
@@ -961,7 +969,7 @@
 
     opcoes($('mDeConta'), CONTAS, NCONTA); opcoes($('mParaConta'), CONTAS, NCONTA);
     opcoes($('mDeMoeda'), MOEDAS, NOMES); opcoes($('mParaMoeda'), MOEDAS, NOMES);
-    $('mDeMoeda').value = 'USD'; $('mParaMoeda').value = 'USD'; $('mData').value = $('gData').value;
+    $('mDeMoeda').value = 'BRL'; $('mParaMoeda').value = 'ARS'; $('mData').value = $('gData').value;
 
     function formMov() {
       var t = $('mTipo').value, s = saldos();
@@ -985,7 +993,8 @@
       formMov();
     }
     $('mTipo').onchange = function () {
-      if (this.value === 'cambio') { $('mDeConta').value = 'Wise'; $('mDeMoeda').value = 'USD'; $('mParaConta').value = 'Espécie'; $('mParaMoeda').value = 'ARS'; }
+      if (this.value === 'cambio') { $('mDeConta').value = 'Wise'; $('mDeMoeda').value = 'BRL'; $('mParaConta').value = 'Wise'; $('mParaMoeda').value = 'ARS'; }
+      else { $('mParaMoeda').value = 'ARS'; }
       formMov();
     };
     $('mDeValor').oninput = sugerir; $('mDeMoeda').onchange = sugerir; $('mParaMoeda').onchange = function () { sugerir(); formMov(); };
