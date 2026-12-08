@@ -82,10 +82,42 @@
   .foto-btns { margin-top: 8px; display: flex; gap: 6px; justify-content: center; }
   .foto-btns button { font: inherit; font-size: .78rem; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.5); background: transparent; color: #fff; cursor: pointer; }
   .foto-btns button.on { background: var(--sol); border-color: var(--sol); color: #3a2a00; font-weight: 700; }
+  .g-linha { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .g-linha label { flex: 1 1 120px; display: flex; flex-direction: column; font-size: .78rem; color: var(--suave); font-weight: 600; gap: 4px; }
+  .g-linha label.g-larga { flex-basis: 100%; }
+  .g-linha input, .g-linha select { font: inherit; font-size: 1rem; color: var(--texto); padding: 8px 10px; border: 1px solid var(--borda); border-radius: 8px; background: #fff; width: 100%; }
+  .g-btn { font: inherit; font-weight: 700; margin-top: 12px; padding: 10px 16px; border-radius: 10px; border: none; background: var(--azul-escuro); color: #fff; cursor: pointer; width: 100%; }
+  .g-linha .g-btn { flex: 1 1 140px; width: auto; margin-top: 0; font-size: .85rem; color: var(--azul-escuro); flex-direction: row; justify-content: center; }
+  .g-sec { background: var(--fundo); color: var(--azul-escuro); border: 1px solid var(--borda); }
+  .g-resumo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; text-align: center; }
+  .g-resumo div { background: var(--fundo); border-radius: 10px; padding: 8px 4px; }
+  .g-resumo small { display: block; color: var(--suave); font-size: .72rem; text-transform: uppercase; }
+  .g-resumo b { font-size: 1.05rem; }
+  .g-resumo .neg { color: #b3261e; }
+  .g-barra { height: 10px; background: var(--fundo); border-radius: 999px; margin-top: 12px; overflow: hidden; }
+  .g-barra div { height: 100%; width: 0; background: var(--azul); border-radius: 999px; transition: width .3s; }
+  .g-barra div.alto { background: #e07b00; } .g-barra div.estouro { background: #b3261e; }
+  .g-conv { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 10px; }
+  .g-conv div { background: var(--fundo); border-radius: 8px; padding: 8px 10px; font-size: .95rem; }
+  .g-conv small { color: var(--suave); display: block; font-size: .72rem; }
+  details { margin-top: 10px; font-size: .9rem; } summary { cursor: pointer; color: var(--azul); }
+  .g-item { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--borda); }
+  .g-item small { color: var(--suave); display: block; font-size: .78rem; }
+  .g-item .v { text-align: right; font-weight: 700; white-space: nowrap; }
+  .g-item .v small { font-weight: 400; }
+  .g-del { border: none; background: none; color: #b3261e; font-size: 1.1rem; cursor: pointer; padding: 4px; }
+  .s-grupo { margin-top: 10px; }
+  .s-grupo > b { font-size: .85rem; color: var(--azul-escuro); }
+  .s-linha { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--borda); font-size: .95rem; }
+  .s-linha small { color: var(--suave); }
+  .s-linha .neg { color: #b3261e; font-weight: 700; }
+  .s-total { margin-top: 10px; padding: 10px; background: var(--fundo); border-radius: 10px; font-weight: 700; display: flex; justify-content: space-between; }
+  #mLista { margin-top: 8px; }
   footer { text-align: center; color: var(--suave); font-size: .8rem; padding: 20px; }
   @media print {
     nav, .abas { display: none; }
     #roteiro .dia { display: block !important; }
+    .g-btn, details, #gastos .card:nth-of-type(3), #gastos .card:nth-of-type(4) { display: none !important; }
     body { background: #fff; }
     .dia, .card { break-inside: avoid; }
   }
@@ -120,6 +152,7 @@
   <a href="#tickets">Tickets</a>
   <a href="#contatos">Contatos</a>
   <a href="#orcamento">Orçamento</a>
+  <a href="#gastos">Gastos</a>
   <a href="#checklist">Checklist</a>
   <a href="#notas">Notas</a>
 </nav>
@@ -371,6 +404,107 @@
     </div>
   </section>
 
+  <section id="gastos">
+    <h2>Controle de gastos</h2>
+
+    <div class="card">
+      <strong>💰 Orçamento</strong>
+      <div class="g-linha">
+        <label>Valor<input id="gOrcValor" type="text" inputmode="decimal"></label>
+        <label>Moeda<select id="gOrcMoeda"></select></label>
+      </div>
+      <div class="g-resumo" id="gResumo"></div>
+      <div class="g-barra"><div id="gBarra"></div></div>
+      <p class="obs" id="gPorDia"></p>
+    </div>
+
+    <div class="card">
+      <strong>👛 Saldos: cartão Wise e espécie</strong>
+      <div id="sLista"></div>
+      <details id="mBox">
+        <summary>➕ Adicionar saldo, câmbio, saque ou conversão</summary>
+        <div class="g-linha">
+          <label class="g-larga">Tipo<select id="mTipo">
+            <option value="entrada">Adicionar saldo (carregar o Wise, dinheiro levado do Brasil)</option>
+            <option value="cambio">Câmbio, saque ou conversão (de uma moeda/conta para outra)</option>
+            <option value="ajuste">Corrigir saldo (conferi e o valor real é outro)</option>
+          </select></label>
+        </div>
+        <div id="mDeBox">
+          <p class="obs"><b>Sai de</b></p>
+          <div class="g-linha">
+            <label>Conta<select id="mDeConta"></select></label>
+            <label>Moeda<select id="mDeMoeda"></select></label>
+            <label>Valor<input id="mDeValor" type="text" inputmode="decimal" placeholder="0,00"></label>
+          </div>
+        </div>
+        <p class="obs" id="mParaTit"><b>Entra em</b></p>
+        <div class="g-linha">
+          <label>Conta<select id="mParaConta"></select></label>
+          <label>Moeda<select id="mParaMoeda"></select></label>
+          <label><span id="mParaRot">Valor</span><input id="mParaValor" type="text" inputmode="decimal" placeholder="0,00"></label>
+        </div>
+        <div class="g-linha">
+          <label>Data<input id="mData" type="date"></label>
+          <label>Observação<input id="mDesc" type="text" placeholder="Ex.: saque no caixa, casa de câmbio"></label>
+        </div>
+        <p class="obs" id="mInfo"></p>
+        <button class="g-btn" id="mAdd" type="button">Registrar</button>
+      </details>
+      <div id="mLista"></div>
+    </div>
+
+    <div class="card">
+      <strong>➕ Lançar gasto</strong>
+      <div class="g-linha">
+        <label>Data<input id="gData" type="date" min="2026-12-26" max="2027-01-02"></label>
+        <label>Valor<input id="gValor" type="text" inputmode="decimal" placeholder="0,00"></label>
+        <label>Moeda<select id="gMoeda"></select></label>
+      </div>
+      <div class="g-linha">
+        <label class="g-larga">Descrição<input id="gDesc" type="text" placeholder="Ex.: almoço em Palermo"></label>
+      </div>
+      <div class="g-linha">
+        <label>Categoria<select id="gCat"></select></label>
+        <label>Pagamento<select id="gPag"><option value="Wise">Cartão Wise</option><option value="Espécie">Espécie (dinheiro)</option><option value="Outro">Outro cartão</option></select></label>
+      </div>
+      <p class="obs" id="gPrevia"></p>
+      <button class="g-btn" id="gAdd" type="button">Lançar</button>
+    </div>
+
+    <div class="card">
+      <strong>💱 Cotação do dia e conversor</strong>
+      <div class="g-linha">
+        <label>Valor<input id="cValor" type="text" inputmode="decimal" value="100"></label>
+        <label>De<select id="cDe"></select></label>
+      </div>
+      <div id="cRes" class="g-conv"></div>
+      <p class="obs" id="gCotInfo"></p>
+      <details>
+        <summary>Ajustar cotações manualmente (ex.: pela taxa do app Wise)</summary>
+        <p class="obs">Quanto vale 1 dólar (US$) em cada moeda:</p>
+        <div class="g-linha" id="gCotEdit"></div>
+      </details>
+      <button class="g-btn g-sec" id="gAtualizar" type="button">🔄 Atualizar cotação</button>
+    </div>
+
+    <div class="card">
+      <strong>📅 Gastos por dia</strong>
+      <table id="gDias"></table>
+    </div>
+
+    <div class="card">
+      <strong>🧾 Lançamentos</strong>
+      <div id="gLista"></div>
+      <div class="g-linha" style="margin-top:12px">
+        <button class="g-btn g-sec" id="gExpJson" type="button">Salvar backup</button>
+        <label class="g-btn g-sec" style="text-align:center">Restaurar backup<input id="gImp" type="file" accept=".json" hidden></label>
+        <button class="g-btn g-sec" id="gExpCsv" type="button">Exportar planilha (CSV)</button>
+      </div>
+      <p class="obs">Os lançamentos e saldos ficam guardados só neste aparelho e neste navegador. Para passar para outro aparelho, salve um backup e restaure no outro.</p>
+    </div>
+  </section>
+
   <section id="checklist">
     <h2>Checklist antes de viajar</h2>
     <div class="card">
@@ -443,6 +577,283 @@
     function usar(k) { img.src = srcs[k]; bf.classList.toggle('on', k === 'foto'); bd.classList.toggle('on', k === 'desenho'); }
     bf.onclick = function () { usar('foto'); };
     bd.onclick = function () { usar('desenho'); };
+  })();
+</script>
+
+<script>
+  (function () {
+    var CHAVE = 'viagemBA2026_gastos';
+    var MOEDAS = ['USD', 'BRL', 'ARS', 'EUR', 'UYU'];
+    var NOMES = { USD: 'Dólar (US$)', BRL: 'Real (R$)', ARS: 'Peso argentino', EUR: 'Euro (€)', UYU: 'Peso uruguaio' };
+    var SIMB = { USD: 'US$', BRL: 'R$', ARS: 'AR$', EUR: '€', UYU: 'UY$' };
+    var CATS = ['Alimentação', 'Transporte', 'Passeios', 'Compras', 'Hospedagem', 'Outros'];
+    var DIAS = ['2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02'];
+    var ROT = ['sáb 26/12','dom 27/12','seg 28/12','ter 29/12','qua 30/12','qui 31/12','sex 01/01','sáb 02/01'];
+    var CONTAS = ['Wise', 'Espécie'];
+    var NCONTA = { Wise: 'Cartão Wise', 'Espécie': 'Espécie', Outro: 'Outro cartão' };
+    var $ = function (id) { return document.getElementById(id); };
+
+    var padrao = {
+      orc: { valor: 1000, moeda: 'USD' },
+      cot: { USD: 1, BRL: 5.5, ARS: 1450, EUR: 0.86, UYU: 40 },
+      cotData: null, cotFonte: 'valores aproximados de exemplo: toque em Atualizar cotação',
+      gastos: [], movs: []
+    };
+    var st = ler() || padrao;
+    MOEDAS.forEach(function (m) { if (!st.cot[m]) st.cot[m] = padrao.cot[m]; });
+    if (!st.movs) st.movs = [];
+
+    function ler() { try { var s = localStorage.getItem(CHAVE); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+    function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch (e) {} }
+
+    function num(s) {
+      s = String(s || '').trim().replace(/\s/g, '');
+      if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
+      else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+      var n = parseFloat(s); return isNaN(n) ? 0 : n;
+    }
+    function fmt(v, m) {
+      var dec = (m === 'ARS' || m === 'UYU') && Math.abs(v) >= 100 ? 0 : 2;
+      return SIMB[m] + ' ' + v.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+    function conv(v, de, para) { return v / st.cot[de] * st.cot[para]; }
+    function hojeIso() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+    function opcoes(sel, lista, nomes) { sel.innerHTML = lista.map(function (x) { return '<option value="' + x + '">' + (nomes ? nomes[x] : x) + '</option>'; }).join(''); }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+    opcoes($('gOrcMoeda'), MOEDAS, NOMES); opcoes($('gMoeda'), MOEDAS, NOMES); opcoes($('cDe'), MOEDAS, NOMES); opcoes($('gCat'), CATS);
+    $('gOrcValor').value = String(st.orc.valor).replace('.', ',');
+    $('gOrcMoeda').value = st.orc.moeda;
+    $('gMoeda').value = 'ARS';
+    $('cDe').value = 'ARS';
+    var h = hojeIso();
+    $('gData').value = DIAS.indexOf(h) >= 0 ? h : DIAS[0];
+
+    $('gCotEdit').innerHTML = MOEDAS.filter(function (m) { return m !== 'USD'; }).map(function (m) {
+      return '<label>' + NOMES[m] + '<input data-m="' + m + '" type="text" inputmode="decimal"></label>';
+    }).join('');
+    function preencherCot() {
+      Array.prototype.forEach.call($('gCotEdit').querySelectorAll('input'), function (i) {
+        i.value = String(+st.cot[i.dataset.m].toFixed(4)).replace('.', ',');
+      });
+    }
+
+    function saldos() {
+      var s = {};
+      function add(c, m, v) { var k = c + '|' + m; s[k] = (s[k] || 0) + v; }
+      st.movs.forEach(function (x) { if (x.de) add(x.de.c, x.de.m, -x.de.v); add(x.para.c, x.para.m, x.para.v); });
+      st.gastos.forEach(function (g) { if (CONTAS.indexOf(g.pag) >= 0) add(g.pag, g.moeda, -g.valor); });
+      return s;
+    }
+    function dataBr(d) { var p = d.split('-'); return p[2] + '/' + p[1]; }
+
+    function renderSaldos() {
+      var base = st.orc.moeda, s = saldos(), tot = 0, html = '', algum = false;
+      CONTAS.forEach(function (c) {
+        var linhas = '';
+        MOEDAS.forEach(function (m) {
+          var v = s[c + '|' + m]; if (v === undefined || Math.abs(v) < 0.005) return;
+          algum = true; tot += conv(v, m, base);
+          linhas += '<div class="s-linha"><span class="' + (v < 0 ? 'neg' : '') + '">' + fmt(v, m) + '</span><small>' +
+            [m !== base ? '≈ ' + fmt(conv(v, m, base), base) : '', m !== 'BRL' && base !== 'BRL' ? fmt(conv(v, m, 'BRL'), 'BRL') : ''].filter(Boolean).join(' · ') + '</small></div>';
+        });
+        if (linhas) html += '<div class="s-grupo"><b>' + (c === 'Wise' ? '💳 ' : '💵 ') + NCONTA[c] + '</b>' + linhas + '</div>';
+      });
+      if (algum) {
+        html += '<div class="s-total"><span>Total disponível</span><span>' + fmt(tot, base) + (base !== 'BRL' ? ' · ' + fmt(conv(tot, base, 'BRL'), 'BRL') : '') + '</span></div>';
+        if (/class="neg"/.test(html)) html += '<p class="obs">Saldo negativo numa moeda: no Wise isso acontece quando o cartão converte automaticamente de outra moeda. Registre essa conversão em “Câmbio, saque ou conversão” para acertar.</p>';
+      } else {
+        html = '<p class="vazio">Nenhum saldo ainda. Use “Adicionar saldo” para informar o que você carregou no Wise e o dinheiro em espécie.</p>';
+      }
+      $('sLista').innerHTML = html;
+
+      var ms = st.movs.slice().sort(function (a, b) { return a.data < b.data ? 1 : a.data > b.data ? -1 : b.id - a.id; });
+      $('mLista').innerHTML = ms.length ? '<p class="obs"><b>Movimentações</b></p>' + ms.map(function (x) {
+        var t = x.de ? fmt(x.de.v, x.de.m) + ' ' + NCONTA[x.de.c] + ' → ' + fmt(x.para.v, x.para.m) + ' ' + NCONTA[x.para.c]
+                     : (x.para.v >= 0 ? '+ ' : '') + fmt(x.para.v, x.para.m) + ' ' + NCONTA[x.para.c];
+        return '<div class="g-item"><div>' + t + '<small>' + dataBr(x.data) + (x.desc ? ' · ' + esc(x.desc) : '') + (x.taxa ? ' · cotação ' + esc(x.taxa) : '') + '</small></div><div></div>' +
+          '<button class="g-del" data-mid="' + x.id + '" title="Excluir">✕</button></div>';
+      }).join('') : '';
+    }
+
+    function totalUsd() { return st.gastos.reduce(function (s, g) { return s + g.usd; }, 0); }
+
+    function render() {
+      var base = st.orc.moeda;
+      var orc = st.orc.valor;
+      var gasto = totalUsd() * st.cot[base];
+      var saldo = orc - gasto;
+      $('gResumo').innerHTML =
+        '<div><small>Orçamento</small><b>' + fmt(orc, base) + '</b></div>' +
+        '<div><small>Gasto</small><b>' + fmt(gasto, base) + '</b></div>' +
+        '<div><small>Saldo</small><b class="' + (saldo < 0 ? 'neg' : '') + '">' + fmt(saldo, base) + '</b></div>';
+      var p = orc > 0 ? gasto / orc * 100 : 0;
+      var b = $('gBarra'); b.style.width = Math.min(p, 100) + '%';
+      b.className = p > 100 ? 'estouro' : (p > 80 ? 'alto' : '');
+      var i = DIAS.indexOf(hojeIso());
+      var restantes = i >= 0 ? DIAS.length - i : (hojeIso() < DIAS[0] ? DIAS.length : 0);
+      $('gPorDia').textContent = restantes > 0
+        ? Math.round(p) + '% usado · dá para gastar ' + fmt(Math.max(saldo, 0) / restantes, base) + ' por dia nos ' + restantes + ' dias que faltam (' + fmt(conv(Math.max(saldo, 0) / restantes, base, 'BRL'), 'BRL') + ')'
+        : Math.round(p) + '% do orçamento usado';
+
+      var porDia = {}; st.gastos.forEach(function (g) { porDia[g.data] = (porDia[g.data] || 0) + g.usd; });
+      var linhas = '<tr><th>Dia</th><th style="text-align:right">' + SIMB[base] + '</th><th style="text-align:right">R$</th></tr>';
+      DIAS.forEach(function (d, k) {
+        var v = (porDia[d] || 0);
+        linhas += '<tr><td>' + ROT[k] + '</td><td class="num">' + (v ? fmt(v * st.cot[base], base) : '—') + '</td><td class="num">' + (v ? fmt(v * st.cot.BRL, 'BRL') : '—') + '</td></tr>';
+      });
+      var fora = Object.keys(porDia).filter(function (d) { return DIAS.indexOf(d) < 0; }).reduce(function (s, d) { return s + porDia[d]; }, 0);
+      if (fora) linhas += '<tr><td>Antes/depois</td><td class="num">' + fmt(fora * st.cot[base], base) + '</td><td class="num">' + fmt(fora * st.cot.BRL, 'BRL') + '</td></tr>';
+      linhas += '<tr class="total"><td>Total</td><td class="num">' + fmt(gasto, base) + '</td><td class="num">' + fmt(totalUsd() * st.cot.BRL, 'BRL') + '</td></tr>';
+      $('gDias').innerHTML = linhas;
+
+      var lista = st.gastos.slice().sort(function (a, b) { return a.data < b.data ? 1 : a.data > b.data ? -1 : b.id - a.id; });
+      $('gLista').innerHTML = lista.length ? lista.map(function (g) {
+        var dd = g.data.split('-');
+        return '<div class="g-item"><div>' + esc(g.desc || g.cat) + '<small>' + dd[2] + '/' + dd[1] + ' · ' + esc(g.cat) + ' · ' + esc(NCONTA[g.pag] || g.pag) + '</small></div>' +
+          '<div class="v">' + fmt(g.valor, g.moeda) + (g.moeda !== base ? '<small>' + fmt(g.usd * st.cot[base], base) + '</small>' : '') + '</div>' +
+          '<button class="g-del" data-id="' + g.id + '" title="Excluir">✕</button></div>';
+      }).join('') : '<p class="vazio">Nenhum gasto lançado ainda.</p>';
+
+      var cv = num($('cValor').value), de = $('cDe').value;
+      $('cRes').innerHTML = MOEDAS.filter(function (m) { return m !== de; }).map(function (m) {
+        return '<div><small>' + NOMES[m] + '</small>' + fmt(conv(cv, de, m), m) + '</div>';
+      }).join('');
+      $('gCotInfo').innerHTML = '1 US$ = ' + fmt(st.cot.BRL, 'BRL') + ' · ' + fmt(st.cot.ARS, 'ARS') + ' · 1 € = ' + fmt(conv(1, 'EUR', 'BRL'), 'BRL') +
+        '<br>Cotação: ' + esc(st.cotFonte) + (st.cotData ? ' · ' + esc(st.cotData) : '');
+      previa();
+      renderSaldos();
+    }
+
+    function previa() {
+      var v = num($('gValor').value), m = $('gMoeda').value;
+      $('gPrevia').textContent = v ? '= ' + fmt(conv(v, m, st.orc.moeda), st.orc.moeda) + (m !== 'BRL' ? ' · ' + fmt(conv(v, m, 'BRL'), 'BRL') : '') : '';
+    }
+
+    function atualizar() {
+      var bt = $('gAtualizar'); bt.textContent = 'Buscando…'; bt.disabled = true;
+      function ok(r, data, fonte) {
+        MOEDAS.forEach(function (m) { if (r[m]) st.cot[m] = r[m]; });
+        st.cotData = data; st.cotFonte = fonte; salvar(); preencherCot(); render();
+        bt.textContent = '🔄 Atualizar cotação'; bt.disabled = false;
+      }
+      function falha() {
+        bt.textContent = '🔄 Atualizar cotação'; bt.disabled = false;
+        $('gCotInfo').innerHTML += '<br><b>Não consegui buscar a cotação agora (sem internet?). Mantive a última ou ajuste manualmente.</b>';
+      }
+      fetch('https://open.er-api.com/v6/latest/USD').then(function (r) { return r.json(); }).then(function (j) {
+        if (j.result !== 'success') throw 0;
+        var d = new Date(j.time_last_update_unix * 1000);
+        ok(j.rates, 'atualizada em ' + d.toLocaleDateString('pt-BR'), 'mercado (ExchangeRate-API)');
+      }).catch(function () {
+        fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json').then(function (r) { return r.json(); }).then(function (j) {
+          var r = {}; MOEDAS.forEach(function (m) { r[m] = j.usd[m.toLowerCase()]; });
+          ok(r, 'de ' + j.date.split('-').reverse().join('/'), 'mercado (currency-api)');
+        }).catch(falha);
+      });
+    }
+
+    function baixar(nome, texto, tipo) {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([texto], { type: tipo }));
+      a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+    }
+
+    $('gAdd').onclick = function () {
+      var v = num($('gValor').value), m = $('gMoeda').value;
+      if (!v) { $('gValor').focus(); return; }
+      st.gastos.push({ id: Date.now(), data: $('gData').value || DIAS[0], desc: $('gDesc').value.trim(), cat: $('gCat').value,
+        pag: $('gPag').value, valor: v, moeda: m, usd: v / st.cot[m], cot: st.cot[m] });
+      salvar(); $('gValor').value = ''; $('gDesc').value = ''; render();
+    };
+    $('gLista').onclick = function (e) {
+      var id = e.target.dataset && e.target.dataset.id; if (!id) return;
+      st.gastos = st.gastos.filter(function (g) { return String(g.id) !== id; }); salvar(); render();
+    };
+    $('gOrcValor').oninput = function () { st.orc.valor = num(this.value); salvar(); render(); };
+    $('gOrcMoeda').onchange = function () { st.orc.moeda = this.value; salvar(); render(); };
+    $('gValor').oninput = previa; $('gMoeda').onchange = previa;
+    $('cValor').oninput = render; $('cDe').onchange = render;
+    $('gCotEdit').oninput = function (e) {
+      var v = num(e.target.value); if (v > 0) { st.cot[e.target.dataset.m] = v; st.cotFonte = 'ajustada manualmente'; st.cotData = new Date().toLocaleDateString('pt-BR'); salvar(); render(); }
+    };
+    $('gAtualizar').onclick = atualizar;
+    $('gExpJson').onclick = function () { baixar('gastos-buenos-aires-backup.json', JSON.stringify(st, null, 1), 'application/json'); };
+    $('gExpCsv').onclick = function () {
+      var base = st.orc.moeda;
+      var l = ['Data;Descrição;Categoria;Pagamento;Valor;Moeda;Valor em ' + base + ';Valor em BRL'];
+      st.gastos.forEach(function (g) {
+        l.push([g.data.split('-').reverse().join('/'), (g.desc || '').replace(/;/g, ','), g.cat, g.pag,
+          String(g.valor).replace('.', ','), g.moeda, (g.usd * st.cot[base]).toFixed(2).replace('.', ','), (g.usd * st.cot.BRL).toFixed(2).replace('.', ',')].join(';'));
+      });
+      baixar('gastos-buenos-aires.csv', '﻿' + l.join('\r\n'), 'text/csv');
+    };
+    $('gImp').onchange = function () {
+      var f = this.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        try { var d = JSON.parse(r.result); if (!d.gastos || !d.cot) throw 0; if (!d.movs) d.movs = []; st = d; salvar();
+          $('gOrcValor').value = String(st.orc.valor).replace('.', ','); $('gOrcMoeda').value = st.orc.moeda; preencherCot(); render();
+        } catch (e) { alert('Arquivo de backup inválido.'); }
+      };
+      r.readAsText(f); this.value = '';
+    };
+
+    opcoes($('mDeConta'), CONTAS, NCONTA); opcoes($('mParaConta'), CONTAS, NCONTA);
+    opcoes($('mDeMoeda'), MOEDAS, NOMES); opcoes($('mParaMoeda'), MOEDAS, NOMES);
+    $('mDeMoeda').value = 'USD'; $('mParaMoeda').value = 'USD'; $('mData').value = $('gData').value;
+
+    function formMov() {
+      var t = $('mTipo').value, s = saldos();
+      $('mDeBox').style.display = t === 'cambio' ? '' : 'none';
+      $('mParaTit').innerHTML = t === 'cambio' ? '<b>Entra em</b> (valor recebido de fato)' : (t === 'ajuste' ? '<b>Conta a corrigir</b>' : '<b>Entra em</b>');
+      $('mParaRot').textContent = t === 'ajuste' ? 'Saldo real' : 'Valor';
+      var info = '';
+      if (t === 'cambio') {
+        var dv = num($('mDeValor').value);
+        if (dv) info = 'Pela cotação do dia daria ' + fmt(conv(dv, $('mDeMoeda').value, $('mParaMoeda').value), $('mParaMoeda').value) + '. Ajuste para o valor que você recebeu.';
+      } else if (t === 'ajuste') {
+        var atual = s[$('mParaConta').value + '|' + $('mParaMoeda').value] || 0;
+        info = 'Saldo atual na ferramenta: ' + fmt(atual, $('mParaMoeda').value);
+      }
+      $('mInfo').textContent = info;
+    }
+    function sugerir() {
+      if ($('mTipo').value !== 'cambio') return;
+      var dv = num($('mDeValor').value);
+      $('mParaValor').value = dv ? conv(dv, $('mDeMoeda').value, $('mParaMoeda').value).toFixed(2).replace('.', ',') : '';
+      formMov();
+    }
+    $('mTipo').onchange = function () {
+      if (this.value === 'cambio') { $('mDeConta').value = 'Wise'; $('mDeMoeda').value = 'USD'; $('mParaConta').value = 'Espécie'; $('mParaMoeda').value = 'ARS'; }
+      formMov();
+    };
+    $('mDeValor').oninput = sugerir; $('mDeMoeda').onchange = sugerir; $('mParaMoeda').onchange = function () { sugerir(); formMov(); };
+    $('mParaConta').onchange = formMov; $('mDeConta').onchange = formMov;
+    $('mAdd').onclick = function () {
+      var t = $('mTipo').value, pv = num($('mParaValor').value);
+      var para = { c: $('mParaConta').value, m: $('mParaMoeda').value, v: pv };
+      var x = { id: Date.now(), data: $('mData').value || DIAS[0], desc: $('mDesc').value.trim() };
+      if (t === 'cambio') {
+        var dv = num($('mDeValor').value);
+        if (!dv || !pv) { (dv ? $('mParaValor') : $('mDeValor')).focus(); return; }
+        x.de = { c: $('mDeConta').value, m: $('mDeMoeda').value, v: dv };
+        x.taxa = '1 ' + SIMB[x.de.m] + ' = ' + fmt(pv / dv, para.m);
+      } else if (t === 'ajuste') {
+        var atual = saldos()[para.c + '|' + para.m] || 0;
+        para.v = pv - atual; if (Math.abs(para.v) < 0.005) return;
+        x.desc = x.desc || 'Correção de saldo';
+      } else if (!pv) { $('mParaValor').focus(); return; }
+      x.para = para; st.movs.push(x); salvar();
+      $('mDeValor').value = ''; $('mParaValor').value = ''; $('mDesc').value = ''; $('mBox').open = false; render(); formMov();
+    };
+    $('mLista').onclick = function (e) {
+      var id = e.target.dataset && e.target.dataset.mid; if (!id) return;
+      st.movs = st.movs.filter(function (x) { return String(x.id) !== id; }); salvar(); render();
+    };
+
+    formMov(); preencherCot(); render();
+    if (!st.cotData || st.cotData.indexOf(new Date().toLocaleDateString('pt-BR')) < 0) atualizar();
   })();
 </script>
 
