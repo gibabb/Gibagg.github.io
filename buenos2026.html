@@ -689,12 +689,12 @@
 
     function saldosIniciais() {
       return [
-        { id: 1, data: '2026-12-26', desc: 'Saldo inicial', para: { c: 'Wise', m: 'USD', v: 2500 } },
+        { id: 1, data: '2026-12-26', desc: 'Saldo inicial', auto: true, para: { c: 'Wise', m: 'USD', v: 1480 } },
         { id: 2, data: '2026-12-26', desc: 'Saldo inicial', para: { c: 'Espécie', m: 'USD', v: 500 } }
       ];
     }
     var padrao = {
-      orc: { valor: 1480, moeda: 'USD' }, v: 5,
+      orc: { valor: 1480, moeda: 'USD' }, v: 6,
       cot: { USD: 1, BRL: 5.70, ARS: 1619, EUR: 0.924, UYU: 40.93 },
       cotData: 'de 07/12/2026', cotFonte: 'mercado (valor de referência já gravado)',
       gastos: [], movs: saldosIniciais()
@@ -722,6 +722,13 @@
       if (st.orc.valor === 1700 && st.orc.moeda === 'USD') st.orc.valor = 1480;
       st.v = 5; salvar();
     }
+    // o saldo inicial do cartão Wise é sempre o valor do orçamento
+    function syncInicial() {
+      var x = st.movs.filter(function (m) { return m.auto || (m.desc === 'Saldo inicial' && !m.de && m.para.c === 'Wise'); })[0];
+      if (!x) { x = { id: 1, data: '2026-12-26', desc: 'Saldo inicial', auto: true, para: { c: 'Wise' } }; st.movs.unshift(x); }
+      x.auto = true; x.para.v = st.orc.valor; x.para.m = st.orc.moeda;
+    }
+    syncInicial(); if (st.v < 6) st.v = 6; salvar();
 
     function ler() { try { var s = localStorage.getItem(CHAVE); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
     function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch (e) {} }
@@ -805,6 +812,7 @@
         var t = x.de ? fmt(x.de.v, x.de.m) + ' ' + NCONTA[x.de.c] + ' → ' + fmt(x.para.v, x.para.m) + ' ' + NCONTA[x.para.c]
                      : (x.para.v >= 0 ? '+ ' : '') + fmt(x.para.v, x.para.m) + ' ' + NCONTA[x.para.c];
         t += '<small>' + refs(Math.abs(x.para.v), x.para.m, 'USD') + '</small>';
+        if (x.auto) t += '<small>acompanha o valor do orçamento</small>';
         return '<div class="g-item"><div>' + t + '<small>' + dataBr(x.data) + (x.desc ? ' · ' + esc(x.desc) : '') + (x.taxa ? ' · cotação ' + esc(x.taxa) : '') + '</small></div><div></div>' +
           '<button class="g-del" data-mid="' + x.id + '" title="Excluir">✕</button></div>';
       }).join('') : '';
@@ -922,8 +930,8 @@
       var id = e.target.dataset && e.target.dataset.id; if (!id) return;
       st.gastos = st.gastos.filter(function (g) { return String(g.id) !== id; }); salvar(); render();
     };
-    $('gOrcValor').oninput = function () { st.orc.valor = num(this.value); salvar(); render(); };
-    $('gOrcMoeda').onchange = function () { st.orc.moeda = this.value; salvar(); render(); };
+    $('gOrcValor').oninput = function () { st.orc.valor = num(this.value); syncInicial(); salvar(); render(); };
+    $('gOrcMoeda').onchange = function () { st.orc.moeda = this.value; syncInicial(); salvar(); render(); };
     $('gValor').oninput = previa; $('gMoeda').onchange = previa;
     $('cValor').oninput = render; $('cDe').onchange = render;
     $('gCotEdit').oninput = function (e) {
