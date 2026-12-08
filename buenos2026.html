@@ -95,6 +95,7 @@
   .g-resumo small { display: block; color: var(--suave); font-size: .72rem; text-transform: uppercase; }
   .g-resumo b { font-size: 1.05rem; }
   .g-resumo .neg { color: #b3261e; }
+  .g-resumo em { display: block; font-style: normal; color: var(--suave); font-size: .7rem; line-height: 1.25; margin-top: 2px; }
   .g-barra { height: 10px; background: var(--fundo); border-radius: 999px; margin-top: 12px; overflow: hidden; }
   .g-barra div { height: 100%; width: 0; background: var(--azul); border-radius: 999px; transition: width .3s; }
   .g-barra div.alto { background: #e07b00; } .g-barra div.estouro { background: #b3261e; }
@@ -454,7 +455,7 @@
         <tr><td>Transporte local / traslados (Uber, metrô)</td><td class="num">US$ 200</td><td>Previsto</td></tr>
         <tr><td>Atrações e passeios</td><td class="num">US$ 60</td><td>Previsto</td></tr>
         <tr><td>Imprevistos</td><td class="num">US$ 140</td><td>Previsto</td></tr>
-        <tr class="total"><td>Gastos do dia a dia (previsto)</td><td class="num">US$ 1.480</td><td></td></tr>
+        <tr class="total"><td>Gastos do dia a dia (previsto)</td><td class="num">US$ 1.480</td><td>≈ R$ 8.436 · ≈ AR$ 2.396.000</td></tr>
       </table>
     </div>
   </section>
@@ -610,7 +611,7 @@
       <p class="obs">Fontes: <a href="https://www.viajenaviagem.com/destino/colonia-del-sacramento/pit-stop" target="_blank" rel="noopener">Viaje na Viagem</a> · <a href="https://www.elobservador.com.uy/cambio-sistema-migraciones-aumenta-esperas-el-puerto-colonia-en-los-dias-pico-va-ser-un-caos-asegura-el-gerente-general-colonia-express-n6029335" target="_blank" rel="noopener">El Observador</a> · <a href="https://www.seguroviagem.srv.br/blog/colonia-del-sacramento/" target="_blank" rel="noopener">Seguro Viagem</a> · <a href="https://travelcostcalculator.org/unesco/historic-quarter-of-the-city-of-colonia-del-sacramento" target="_blank" rel="noopener">Travel Cost Calculator</a></p>
     </div>
     <div class="card">
-      <strong>💰 Orçamento do dia a dia (US$ 1.480 para 3 pessoas, revisado em 08/12)</strong>
+      <strong>💰 Orçamento do dia a dia (US$ 1.480 para 3 pessoas, ≈ R$ 8.436 ou AR$ 2.396.000 pela cotação de 07/12; revisado em 08/12)</strong>
       <ul style="margin:6px 0 0; padding-left:18px">
         <li>Alimentação: US$ 1.000. Nos dias 27, 29, 30, 31 e 1º o café da manhã reforçado do hotel substitui o almoço (só lanche à tarde). Conta feita restaurante por restaurante: jantares como El Preferido, Sorrento e Uptown a uns US$ 40 a 50 por pessoa; Florería e Salón 1923 a uns US$ 25 a 35; lanches e meriendas a uns US$ 10 a 15. Parrilla boa: AR$ 35.000 a 45.000 por pessoa.</li>
         <li>Réveillon: US$ 80. Virada na rua, na Puente de la Mujer, depois de uma pizza cedo; espumante comprado no mercado. Os eventos pagos de Puerto Madero custavam de US$ 238 a 365 por pessoa.</li>
@@ -735,6 +736,11 @@
       return SIMB[m] + ' ' + v.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
     }
     function conv(v, de, para) { return v / st.cot[de] * st.cot[para]; }
+    // referência em pesos argentinos e em real, sem repetir a moeda original
+    function refs(v, m, extra) {
+      var alvo = (extra ? [extra] : []).concat(['ARS', 'BRL']).filter(function (x, k, a) { return x !== m && a.indexOf(x) === k; });
+      return alvo.map(function (x) { return fmt(conv(v, m, x), x); }).join(' · ');
+    }
     function hojeIso() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
     function opcoes(sel, lista, nomes) { sel.innerHTML = lista.map(function (x) { return '<option value="' + x + '">' + (nomes ? nomes[x] : x) + '</option>'; }).join(''); }
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -785,6 +791,7 @@
           '<td class="num s-sub">' + (Math.abs(w + d) < 0.005 ? '—' : fmt(t, base)) + '</td></tr>';
       });
       html += '<tr class="total"><td>Total</td><td class="num">' + fmt(totW, base) + '</td><td class="num">' + fmt(totE, base) + '</td><td class="num">' + fmt(totW + totE, base) + '</td></tr>';
+      if (base !== 'ARS') html += '<tr><td class="s-sub">em AR$</td><td class="num s-sub">' + fmt(conv(totW, base, 'ARS'), 'ARS') + '</td><td class="num s-sub">' + fmt(conv(totE, base, 'ARS'), 'ARS') + '</td><td class="num s-sub">' + fmt(conv(totW + totE, base, 'ARS'), 'ARS') + '</td></tr>';
       if (base !== 'BRL') html += '<tr><td class="s-sub">em R$</td><td class="num s-sub">' + fmt(conv(totW, base, 'BRL'), 'BRL') + '</td><td class="num s-sub">' + fmt(conv(totE, base, 'BRL'), 'BRL') + '</td><td class="num s-sub">' + fmt(conv(totW + totE, base, 'BRL'), 'BRL') + '</td></tr>';
       html += '</table></div>';
       if (neg) html += '<p class="obs">Saldo negativo numa moeda: no Wise isso acontece quando o cartão converte sozinho de outra moeda. Registre essa conversão em “Câmbio, saque ou conversão” para acertar.</p>';
@@ -796,6 +803,7 @@
       $('mLista').innerHTML = ms.length ? '<p class="obs"><b>Movimentações</b></p>' + ms.map(function (x) {
         var t = x.de ? fmt(x.de.v, x.de.m) + ' ' + NCONTA[x.de.c] + ' → ' + fmt(x.para.v, x.para.m) + ' ' + NCONTA[x.para.c]
                      : (x.para.v >= 0 ? '+ ' : '') + fmt(x.para.v, x.para.m) + ' ' + NCONTA[x.para.c];
+        t += '<small>' + refs(Math.abs(x.para.v), x.para.m, 'USD') + '</small>';
         return '<div class="g-item"><div>' + t + '<small>' + dataBr(x.data) + (x.desc ? ' · ' + esc(x.desc) : '') + (x.taxa ? ' · cotação ' + esc(x.taxa) : '') + '</small></div><div></div>' +
           '<button class="g-del" data-mid="' + x.id + '" title="Excluir">✕</button></div>';
       }).join('') : '';
@@ -809,34 +817,34 @@
       var gasto = totalUsd() * st.cot[base];
       var saldo = orc - gasto;
       $('gResumo').innerHTML =
-        '<div><small>Orçamento</small><b>' + fmt(orc, base) + '</b></div>' +
-        '<div><small>Gasto</small><b>' + fmt(gasto, base) + '</b></div>' +
-        '<div><small>Saldo</small><b class="' + (saldo < 0 ? 'neg' : '') + '">' + fmt(saldo, base) + '</b></div>';
+        '<div><small>Orçamento</small><b>' + fmt(orc, base) + '</b><em>' + refs(orc, base).replace(' · ', '<br>') + '</em></div>' +
+        '<div><small>Gasto</small><b>' + fmt(gasto, base) + '</b><em>' + refs(gasto, base).replace(' · ', '<br>') + '</em></div>' +
+        '<div><small>Saldo</small><b class="' + (saldo < 0 ? 'neg' : '') + '">' + fmt(saldo, base) + '</b><em>' + refs(saldo, base).replace(' · ', '<br>') + '</em></div>';
       var p = orc > 0 ? gasto / orc * 100 : 0;
       var b = $('gBarra'); b.style.width = Math.min(p, 100) + '%';
       b.className = p > 100 ? 'estouro' : (p > 80 ? 'alto' : '');
       var i = DIAS.indexOf(hojeIso());
       var restantes = i >= 0 ? DIAS.length - i : (hojeIso() < DIAS[0] ? DIAS.length : 0);
       $('gPorDia').textContent = restantes > 0
-        ? Math.round(p) + '% usado · dá para gastar ' + fmt(Math.max(saldo, 0) / restantes, base) + ' por dia nos ' + restantes + ' dias que faltam (' + fmt(conv(Math.max(saldo, 0) / restantes, base, 'BRL'), 'BRL') + ')'
+        ? Math.round(p) + '% usado · dá para gastar ' + fmt(Math.max(saldo, 0) / restantes, base) + ' por dia nos ' + restantes + ' dias que faltam (' + refs(Math.max(saldo, 0) / restantes, base) + ')'
         : Math.round(p) + '% do orçamento usado';
 
       var porDia = {}; st.gastos.forEach(function (g) { porDia[g.data] = (porDia[g.data] || 0) + g.usd; });
-      var linhas = '<tr><th>Dia</th><th style="text-align:right">' + SIMB[base] + '</th><th style="text-align:right">R$</th></tr>';
+      var linhas = '<tr><th>Dia</th><th style="text-align:right">' + SIMB[base] + '</th><th style="text-align:right">AR$</th><th style="text-align:right">R$</th></tr>';
       DIAS.forEach(function (d, k) {
         var v = (porDia[d] || 0);
-        linhas += '<tr><td>' + ROT[k] + '</td><td class="num">' + (v ? fmt(v * st.cot[base], base) : '—') + '</td><td class="num">' + (v ? fmt(v * st.cot.BRL, 'BRL') : '—') + '</td></tr>';
+        linhas += '<tr><td>' + ROT[k] + '</td><td class="num">' + (v ? fmt(v * st.cot[base], base) : '—') + '</td><td class="num">' + (v ? fmt(v * st.cot.ARS, 'ARS') : '—') + '</td><td class="num">' + (v ? fmt(v * st.cot.BRL, 'BRL') : '—') + '</td></tr>';
       });
       var fora = Object.keys(porDia).filter(function (d) { return DIAS.indexOf(d) < 0; }).reduce(function (s, d) { return s + porDia[d]; }, 0);
-      if (fora) linhas += '<tr><td>Antes/depois</td><td class="num">' + fmt(fora * st.cot[base], base) + '</td><td class="num">' + fmt(fora * st.cot.BRL, 'BRL') + '</td></tr>';
-      linhas += '<tr class="total"><td>Total</td><td class="num">' + fmt(gasto, base) + '</td><td class="num">' + fmt(totalUsd() * st.cot.BRL, 'BRL') + '</td></tr>';
+      if (fora) linhas += '<tr><td>Antes/depois</td><td class="num">' + fmt(fora * st.cot[base], base) + '</td><td class="num">' + fmt(fora * st.cot.ARS, 'ARS') + '</td><td class="num">' + fmt(fora * st.cot.BRL, 'BRL') + '</td></tr>';
+      linhas += '<tr class="total"><td>Total</td><td class="num">' + fmt(gasto, base) + '</td><td class="num">' + fmt(totalUsd() * st.cot.ARS, 'ARS') + '</td><td class="num">' + fmt(totalUsd() * st.cot.BRL, 'BRL') + '</td></tr>';
       $('gDias').innerHTML = linhas;
 
       var lista = st.gastos.slice().sort(function (a, b) { return a.data < b.data ? 1 : a.data > b.data ? -1 : b.id - a.id; });
       $('gLista').innerHTML = lista.length ? lista.map(function (g) {
         var dd = g.data.split('-');
         return '<div class="g-item"><div>' + esc(g.desc || g.cat) + '<small>' + dd[2] + '/' + dd[1] + ' · ' + esc(g.cat) + ' · ' + esc(NCONTA[g.pag] || g.pag) + '</small></div>' +
-          '<div class="v">' + fmt(g.valor, g.moeda) + (g.moeda !== base ? '<small>' + fmt(g.usd * st.cot[base], base) + '</small>' : '') + '</div>' +
+          '<div class="v">' + fmt(g.valor, g.moeda) + '<small>' + refs(g.valor, g.moeda, base) + '</small></div>' +
           '<button class="g-del" data-id="' + g.id + '" title="Excluir">✕</button></div>';
       }).join('') : '<p class="vazio">Nenhum gasto lançado ainda.</p>';
 
@@ -852,7 +860,7 @@
 
     function previa() {
       var v = num($('gValor').value), m = $('gMoeda').value;
-      $('gPrevia').textContent = v ? '= ' + fmt(conv(v, m, st.orc.moeda), st.orc.moeda) + (m !== 'BRL' ? ' · ' + fmt(conv(v, m, 'BRL'), 'BRL') : '') : '';
+      $('gPrevia').textContent = v ? '= ' + refs(v, m, st.orc.moeda) : '';
     }
 
     function status(t, erro) { var e = $('gCotStatus'); e.textContent = t; e.style.color = erro ? '#b3261e' : ''; }
