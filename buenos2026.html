@@ -809,7 +809,8 @@
     if (st.orc.reservaArs == null) st.orc.reservaArs = 863000;
     if (['ARS', 'USD', 'BRL'].indexOf(st.orc.moeda) < 0) { st.orc.valor = Math.round(st.orc.valor / st.cot[st.orc.moeda] * st.cot.ARS); st.orc.moeda = 'ARS'; }
     // v12: dados de exemplo (fictícios) para ilustrar um dia dentro do teto e outro 15% acima; removíveis pelo botão
-    if (st.v < 12) {
+    // v13: restaura os exemplos a pedido (se não houver nenhum)
+    if (st.v < 12 || (st.v < 13 && !st.gastos.some(function (g) { return g.demo; }))) {
       [['2026-12-26', 'Transporte', 'Uber até Palermo Soho', 25000], ['2026-12-26', 'Alimentação', 'Almoço no Burger Joint', 68000],
        ['2026-12-26', 'Alimentação', "Sorvete no Lucciano's", 18000], ['2026-12-26', 'Alimentação', 'Jantar no El Preferido', 99000],
        ['2026-12-27', 'Alimentação', 'Lanche na feira de San Telmo', 42000], ['2026-12-27', 'Alimentação', 'Café no Las Violetas', 61000],
@@ -818,7 +819,7 @@
         st.gastos.push({ id: 900000 + k, demo: true, data: x[0], cat: x[1], desc: '[exemplo] ' + x[2], pag: 'Wise', valor: x[3], moeda: 'ARS', usd: x[3] / st.cot.ARS, cot: st.cot.ARS });
       });
     }
-    syncInicial(); if (st.v < 12) st.v = 12; salvar();
+    syncInicial(); if (st.v < 13) st.v = 13; salvar();
 
     function ler() { try { var s = localStorage.getItem(CHAVE); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
     function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch (e) {} }
