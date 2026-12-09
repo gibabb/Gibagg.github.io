@@ -140,6 +140,25 @@
     body { background: #fff; }
     .dia, .card { break-inside: avoid; }
   }
+
+  .mapa-dia { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--borda); }
+  .mapa-abrir { display: inline-block; padding: 6px 12px; border-radius: 999px; background: #e8f1ea; color: #1d6b3a; font-weight: 700; font-size: .85rem; border: 1px solid #b9d9c3; margin-bottom: 6px; }
+  .mapa-box { position: relative; height: 280px; overflow: hidden; border-radius: 10px; background: #dfe7ee; border: 1px solid #c9d6e2; touch-action: pan-y; }
+  .mapa-box img.tile { position: absolute; width: 256px; height: 256px; user-select: none; -webkit-user-drag: none; }
+  .mapa-box svg { position: absolute; left: 0; top: 0; pointer-events: none; }
+  .mapa-pin { position: absolute; transform: translate(-50%, -50%); width: 22px; height: 22px; border-radius: 50%; background: #1a5fa8; color: #fff; font: 700 12px/22px system-ui, sans-serif; text-align: center; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.4); text-decoration: none; }
+  .mapa-pin.hotel { background: #b3261e; }
+  .mapa-zoom { position: absolute; right: 6px; top: 6px; display: flex; flex-direction: column; gap: 4px; }
+  .mapa-zoom button { width: 30px; height: 30px; border-radius: 6px; border: 1px solid #aab; background: #fff; font-size: 18px; line-height: 1; }
+  .mapa-attr { position: absolute; right: 0; bottom: 0; background: rgba(255,255,255,.8); font-size: 10px; padding: 1px 4px; }
+  .mapa-attr a { color: #333; }
+  .mapa-leg { margin: 6px 0 0; padding: 0; list-style: none; font-size: .86rem; columns: 2; column-gap: 12px; }
+  .mapa-leg li { break-inside: avoid; margin-bottom: 3px; }
+  .mapa-leg b { cursor: pointer; display: inline-block; min-width: 18px; height: 18px; border-radius: 50%; background: #1a5fa8; color: #fff; font-size: 11px; line-height: 18px; text-align: center; margin-right: 4px; }
+  .mapa-leg b.hotel { background: #b3261e; }
+  .mapa-tit { font-size: .86rem; font-weight: 600; margin: 8px 0 4px; }
+  .mapa-obs { font-size: .78rem; color: #667; margin: 4px 0 0; }
+  @media (max-width: 420px) { .mapa-leg { columns: 1; } }
 </style>
 </head>
 <body>
@@ -469,11 +488,12 @@
       <div class="g-linha">
         <label>Valor<input id="gOrcValor" type="text" inputmode="decimal"></label>
         <label>Moeda<select id="gOrcMoeda"></select></label>
+        <label>Folga a guardar<input id="gReserva" type="text" inputmode="decimal"></label>
       </div>
       <div class="g-resumo" id="gResumo"></div>
       <div class="g-barra"><div id="gBarra"></div></div>
       <p class="obs" id="gPorDia"></p>
-      <p class="obs">Controle em pesos argentinos. Previsto para 3 pessoas: AR$ 3.032.400 (≈ US$ 1.873 · R$ 10.676 na cotação de 07/12): alimentação US$ 1.000 (com o aniversário) · Réveillon na rua US$ 80 · transporte US$ 200 · atrações US$ 60 · imprevistos e folga US$ 533. Compras não entram nesta conta.</p>
+      <p class="obs">Controle em pesos argentinos. Previsto para 3 pessoas: AR$ 3.032.400 (≈ US$ 1.873 · R$ 10.676 na cotação de 07/12): alimentação US$ 1.000 (com o aniversário) · Réveillon na rua US$ 80 · transporte US$ 200 · atrações US$ 60 · imprevistos e folga US$ 533. A folga (AR$ 863.000) fica guardada: o teto diário é calculado sem ela, para sobrar no fim. Compras não entram nesta conta.</p>
     </div>
 
     <div class="card">
@@ -719,7 +739,7 @@
       ];
     }
     var padrao = {
-      orc: { valor: 3032400, moeda: 'ARS' }, v: 10,
+      orc: { valor: 3032400, moeda: 'ARS', reservaArs: 863000 }, v: 11,
       cot: { USD: 1, BRL: 5.70, ARS: 1619, EUR: 0.924, UYU: 40.93 },
       cotData: 'de 07/12/2026', cotFonte: 'mercado (valor de referência já gravado)',
       gastos: [], movs: saldosIniciais()
@@ -778,8 +798,10 @@
     if (st.v < 9 && st.orc.moeda === 'ARS' && st.orc.valor === 2396000) st.orc.valor = 3000000;
     // v10: saldo inicial do Wise (e orçamento) ajustado para AR$ 3.032.400
     if (st.v < 10) { st.orc.valor = 3032400; st.orc.moeda = 'ARS'; }
+    // v11: folga (imprevistos e folga, US$ 533) fica guardada; o teto diário não conta com ela
+    if (st.orc.reservaArs == null) st.orc.reservaArs = 863000;
     if (['ARS', 'USD', 'BRL'].indexOf(st.orc.moeda) < 0) { st.orc.valor = Math.round(st.orc.valor / st.cot[st.orc.moeda] * st.cot.ARS); st.orc.moeda = 'ARS'; }
-    syncInicial(); if (st.v < 10) st.v = 10; salvar();
+    syncInicial(); if (st.v < 11) st.v = 11; salvar();
 
     function ler() { try { var s = localStorage.getItem(CHAVE); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
     function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch (e) {} }
@@ -903,8 +925,12 @@
       b.className = p > 100 ? 'estouro' : (p > 80 ? 'alto' : '');
       var i = DIAS.indexOf(hojeIso());
       var restantes = i >= 0 ? DIAS.length - i : (hojeIso() < DIAS[0] ? DIAS.length : 0);
-      $('gPorDia').textContent = restantes > 0
-        ? Math.round(p) + '% usado · dá para gastar ' + fmt(Math.max(saldo, 0) / restantes, base) + ' por dia nos ' + restantes + ' dias que faltam (' + refs(Math.max(saldo, 0) / restantes, base) + ')'
+      var reserva = conv(st.orc.reservaArs || 0, 'ARS', base), livre = Math.max(saldo - reserva, 0);
+      if (document.activeElement !== $('gReserva')) $('gReserva').value = String(arred(reserva, base)).replace('.', ',');
+      var teto = restantes > 0 ? livre / restantes : 0;
+      $('gPorDia').innerHTML = restantes > 0
+        ? Math.round(p) + '% usado · <b>teto diário: ' + fmt(teto, base) + '</b> nos ' + restantes + ' dias que faltam (' + refs(teto, base) + '), guardando a folga de ' + fmt(reserva, base) + ' (' + refs(reserva, base) + ')' +
+          (saldo < reserva ? ' · <span class="neg">os gastos já estão usando a folga</span>' : '')
         : Math.round(p) + '% do orçamento usado';
 
       var porDia = {}; st.gastos.forEach(function (g) { if (!eCompra(g)) porDia[g.data] = (porDia[g.data] || 0) + g.usd; });
@@ -1003,6 +1029,7 @@
     $('gCompTeto').oninput = function () { st.compras = { teto: num(this.value) }; salvar(); render(); };
     $('gCat').onchange = function () { if (this.value === 'Compras') $('gPag').value = 'Outro'; else if (st.ultPag && st.ultPag !== 'Outro') $('gPag').value = st.ultPag; };
     $('gOrcValor').oninput = function () { st.orc.valor = num(this.value); syncInicial(); salvar(); render(); };
+    $('gReserva').oninput = function () { st.orc.reservaArs = Math.round(conv(num(this.value), st.orc.moeda, 'ARS')); salvar(); render(); };
     $('gOrcMoeda').onchange = function () {
       // troca a moeda mantendo o mesmo valor equivalente
       var nova = this.value, ars = orcArs();
@@ -1096,5 +1123,91 @@
   })();
 </script>
 
+
+<script>
+// mapas do dia: desenha os pontos sobre o OpenStreetMap, sem biblioteca externa
+(function () {
+  var MAPAS = {"26": [{"t": "Palermo Soho", "pts": [["Burger Joint", -34.5885, -58.4296, "Burger Joint, Jorge Luis Borges 1766, Buenos Aires, Argentina"], ["Feirinha da Plaza Serrano", -34.5888, -58.4304, "Plaza Serrano, Palermo, Buenos Aires, Argentina"], ["Lucciano's", -34.588, -58.4287, "Lucciano's Palermo Soho, Buenos Aires, Argentina"], ["Distrito Arcos", -34.5794, -58.4253, "Distrito Arcos, Paraguay 4979, Buenos Aires, Argentina"], ["El Preferido de Palermo", -34.5843, -58.4256, "El Preferido de Palermo, Jorge Luis Borges 2108, Buenos Aires, Argentina"]]}], "27": [{"t": "San Telmo e Almagro", "pts": [["Hotel Ker San Telmo", -34.6147, -58.3688, "Ker San Telmo Hotel, Av. Paseo Colón 455, Buenos Aires, Argentina"], ["Pasaje de la Defensa", -34.6198, -58.3714, "Pasaje de la Defensa, Defensa 1179, Buenos Aires, Argentina"], ["Parque Lezama", -34.6283, -58.3696, "Parque Lezama, San Telmo, Buenos Aires, Argentina"], ["Feira de San Telmo (Plaza Dorrego)", -34.6205, -58.3716, "Feria de San Telmo, Defensa, Buenos Aires, Argentina"], ["Mercado de San Telmo", -34.6187, -58.3716, "Mercado de San Telmo, Defensa 961, Buenos Aires, Argentina"], ["Las Violetas", -34.6113, -58.4209, "Confitería Las Violetas, Av. Rivadavia 3899, Buenos Aires, Argentina"], ["Basílica María Auxiliadora", -34.6122, -58.4228, "Basílica María Auxiliadora y San Carlos, Hipólito Yrigoyen 3999, Buenos Aires, Argentina"], ["Palacio Raggio", -34.6118, -58.4236, "Palacio Raggio, Almagro, Buenos Aires, Argentina"], ["Salón 1923 (Palacio Barolo)", -34.6096, -58.3856, "Salón 1923, Palacio Barolo, Av. de Mayo 1370, Buenos Aires, Argentina"]]}], "28": [{"t": "Colonia del Sacramento", "pts": [["Porto de Colonia (Buquebus)", -34.4747, -57.8444, "Terminal Buquebus, Colonia del Sacramento, Uruguay"], ["Portón de Campo", -34.4716, -57.8487, "Portón de Campo, Colonia del Sacramento, Uruguay"], ["Calle de los Suspiros", -34.4718, -57.8503, "Calle de los Suspiros, Colonia del Sacramento, Uruguay"], ["Plaza Mayor 25 de Mayo", -34.4712, -57.8508, "Plaza Mayor 25 de Mayo, Colonia del Sacramento, Uruguay"], ["Museo Portugués", -34.4714, -57.8514, "Museo Portugués, Colonia del Sacramento, Uruguay"], ["Farol", -34.4719, -57.852, "Faro de Colonia del Sacramento, Colonia del Sacramento, Uruguay"], ["Basílica del Santísimo Sacramento", -34.4706, -57.8502, "Basílica del Santísimo Sacramento, Colonia del Sacramento, Uruguay"], ["El Refugio (almoço)", -34.4702, -57.8497, "El Refugio, Vasconcellos 200, Colonia del Sacramento, Uruguay"], ["Paseo de San Gabriel", -34.4696, -57.8519, "Paseo de San Gabriel, Colonia del Sacramento, Uruguay"], ["Bastión del Carmen", -34.4673, -57.8476, "Bastión del Carmen, Colonia del Sacramento, Uruguay"]]}, {"t": "Noite em Puerto Madero", "pts": [["Terminal Buquebus", -34.5927, -58.3687, "Terminal Buquebus Puerto Madero, Buenos Aires, Argentina"], ["Sorrento (jantar)", -34.604, -58.3651, "Sorrento Puerto Madero, Av. Alicia Moreau de Justo 420, Buenos Aires, Argentina"], ["Hotel Ker San Telmo", -34.6147, -58.3688, "Ker San Telmo Hotel, Av. Paseo Colón 455, Buenos Aires, Argentina"]]}], "29": [{"t": "Villa Crespo e Centro", "pts": [["Murais da Plaza Gurruchaga", -34.596, -58.439, "Plaza Gurruchaga, Villa Crespo, Buenos Aires, Argentina"], ["Outlets Aguirre e Gurruchaga", -34.5955, -58.438, "Outlets Aguirre y Gurruchaga, Villa Crespo, Buenos Aires, Argentina"], ["Estação Malabia (linha B)", -34.5989, -58.4318, "Estación Malabia, Línea B, Buenos Aires, Argentina"], ["Galerías Pacífico", -34.599, -58.3747, "Galerías Pacífico, Av. Córdoba 550, Buenos Aires, Argentina"], ["1745 Café Bistró", -34.5985, -58.3737, "1745 Café Bistró, San Martín 705, Buenos Aires, Argentina"], ["Calle Arroyo", -34.5926, -58.379, "Calle Arroyo, Retiro, Buenos Aires, Argentina"], ["Florería Atlántico", -34.5935, -58.3778, "Florería Atlántico, Arroyo 872, Buenos Aires, Argentina"]]}], "30": [{"t": "Belgrano e Palermo", "pts": [["Arco do Barrio Chino", -34.559, -58.4462, "Arco del Barrio Chino, Arribeños y Juramento, Buenos Aires, Argentina"], ["Templo Tzong Kuan", -34.5593, -58.4478, "Templo Tzong Kuan, Montañeses, Belgrano, Buenos Aires, Argentina"], ["Supermercado Asia Oriental", -34.5596, -58.447, "Supermercado Asia Oriental, Barrio Chino, Belgrano, Buenos Aires, Argentina"], ["Barrancas de Belgrano", -34.5615, -58.45, "Barrancas de Belgrano, Buenos Aires, Argentina"], ["The Food Truck Store (Belgrano C)", -34.5608, -58.4483, "The Food Truck Store, Estación Belgrano C, Buenos Aires, Argentina"], ["Uptown (jantar e dança)", -34.58, -58.432, "Uptown, Arévalo 2030, Palermo Hollywood, Buenos Aires, Argentina"]]}], "31": [{"t": "Recoleta, Santa Fe e Réveillon", "pts": [["Hotel Ker San Telmo", -34.6147, -58.3688, "Ker San Telmo Hotel, Av. Paseo Colón 455, Buenos Aires, Argentina"], ["Plaza Francia", -34.5863, -58.3917, "Plaza Francia, Recoleta, Buenos Aires, Argentina"], ["Basílica del Pilar", -34.5878, -58.3925, "Basílica Nuestra Señora del Pilar, Buenos Aires, Argentina"], ["Patio Bullrich", -34.5903, -58.3803, "Patio Bullrich, Posadas 1245, Buenos Aires, Argentina"], ["Croque Madame (Museo de Arte Decorativo)", -34.5845, -58.3871, "Croque Madame, Museo de Arte Decorativo, Av. del Libertador 1902, Buenos Aires, Argentina"], ["Av. Santa Fe e Callao", -34.5955, -58.394, "Av. Santa Fe y Av. Callao, Buenos Aires, Argentina"], ["Confitería La Ideal", -34.6044, -58.3783, "Confitería La Ideal, Suipacha 384, Buenos Aires, Argentina"], ["Pizzería Kentucky", -34.6172, -58.3713, "Pizzería Kentucky, San Telmo, Buenos Aires, Argentina"], ["Puente de la Mujer (meia-noite)", -34.6081, -58.3652, "Puente de la Mujer, Puerto Madero, Buenos Aires, Argentina"]]}], "01": [{"t": "Costanera Sur e Puerto Madero", "pts": [["Hotel Ker San Telmo", -34.6147, -58.3688, "Ker San Telmo Hotel, Av. Paseo Colón 455, Buenos Aires, Argentina"], ["Reserva Ecológica", -34.6178, -58.3556, "Reserva Ecológica Costanera Sur, Buenos Aires, Argentina"], ["Carrinhos de choripán", -34.612, -58.356, "Costanera Sur, Av. Tristán Achával Rodríguez, Buenos Aires, Argentina"], ["Casino Buenos Aires", -34.6253, -58.36, "Casino Buenos Aires, Puerto Madero"], ["Puente de la Mujer", -34.6081, -58.3652, "Puente de la Mujer, Puerto Madero, Buenos Aires, Argentina"], ["Ciro (jantar)", -34.6095, -58.3622, "Ciro, Pierina Dealessi 1350, Puerto Madero, Buenos Aires, Argentina"]]}]};
+  function px(lat, lon, z) {
+    var n = 256 * Math.pow(2, z), s = Math.sin(lat * Math.PI / 180);
+    return { x: (lon + 180) / 360 * n, y: (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n };
+  }
+  function gm(q) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q); }
+  function rota(pts) {
+    var q = pts.map(function (p) { return p[3]; });
+    var u = 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(q[0]) + '&destination=' + encodeURIComponent(q[q.length - 1]);
+    if (q.length > 2) u += '&waypoints=' + q.slice(1, -1).slice(0, 9).map(encodeURIComponent).join('%7C');
+    return u;
+  }
+  function numeros(pts) { var k = 0; return pts.map(function (p) { return p[0].indexOf('Hotel') === 0 ? 'H' : String(++k); }); }
+  function desenhar(box, g, zoomExtra, foco) {
+    var pts = g.pts, W = box.clientWidth || 320, Hh = box.clientHeight || 280, z, a, b;
+    var la = pts.map(function (p) { return p[1]; }), lo = pts.map(function (p) { return p[2]; });
+    var n0 = Math.max.apply(null, la), s0 = Math.min.apply(null, la), e0 = Math.max.apply(null, lo), w0 = Math.min.apply(null, lo);
+    for (z = 17; z > 3; z--) { a = px(n0, w0, z); b = px(s0, e0, z); if (b.x - a.x <= W - 60 && b.y - a.y <= Hh - 60) break; }
+    z = Math.max(3, Math.min(18, z + (zoomExtra || 0)));
+    a = px(n0, w0, z); b = px(s0, e0, z);
+    var cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+    if (foco != null && foco >= 0) { var f = px(pts[foco][1], pts[foco][2], z); cx = f.x; cy = f.y; }
+    var ox = cx - W / 2, oy = cy - Hh / 2;
+    var html = '', t0x = Math.floor(ox / 256), t0y = Math.floor(oy / 256), t1x = Math.floor((ox + W) / 256), t1y = Math.floor((oy + Hh) / 256), m = Math.pow(2, z);
+    for (var tx = t0x; tx <= t1x; tx++) for (var ty = t0y; ty <= t1y; ty++) {
+      if (ty < 0 || ty >= m) continue;
+      html += '<img class="tile" alt="" onerror="this.style.visibility=\'hidden\'" src="https://tile.openstreetmap.org/' + z + '/' + ((tx % m) + m) % m + '/' + ty + '.png" style="left:' + Math.round(tx * 256 - ox) + 'px;top:' + Math.round(ty * 256 - oy) + 'px">';
+    }
+    var xy = pts.map(function (p) { var q = px(p[1], p[2], z); return [q.x - ox, q.y - oy]; });
+    html += '<svg width="' + W + '" height="' + Hh + '"><polyline points="' + xy.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ') + '" fill="none" stroke="#1a5fa8" stroke-width="2.5" stroke-dasharray="6 5" opacity=".75"/></svg>';
+    var num = numeros(pts);
+    pts.forEach(function (p, i) {
+      if (num[i] === 'H' && i > 0 && num.indexOf('H') < i) return;
+      html += '<a class="mapa-pin' + (num[i] === 'H' ? ' hotel' : '') + '" href="' + gm(p[3]) + '" target="_blank" rel="noopener" title="' + p[0] + '" style="left:' + xy[i][0].toFixed(1) + 'px;top:' + xy[i][1].toFixed(1) + 'px">' + num[i] + '</a>';
+    });
+    html += '<div class="mapa-zoom"><button type="button" data-z="1" aria-label="Aproximar">+</button><button type="button" data-z="-1" aria-label="Afastar">−</button></div>';
+    html += '<div class="mapa-attr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>';
+    box.innerHTML = html;
+    box.dataset.z = zoomExtra || 0; box.dataset.f = foco != null ? foco : -1;
+  }
+  function montar(cont, grupos) {
+    var html = '';
+    grupos.forEach(function (g, k) {
+      var num = numeros(g.pts), vistos = {};
+      html += (grupos.length > 1 ? '<div class="mapa-tit">' + g.t + '</div>' : '') + '<div class="mapa-box" data-g="' + k + '"></div><ul class="mapa-leg">' +
+        g.pts.map(function (p, i) { if (vistos[num[i]]) return ''; vistos[num[i]] = 1; return '<li><b data-i="' + i + '" title="Ver no mapa"' + (num[i] === 'H' ? ' class="hotel"' : '') + '>' + num[i] + '</b><a href="' + gm(p[3]) + '" target="_blank" rel="noopener">' + p[0] + '</a></li>'; }).join('') +
+        '</ul><p class="mapa-obs"><a href="' + rota(g.pts) + '" target="_blank" rel="noopener">🧭 Abrir o trajeto no Google Maps</a> · toque num número da lista para aproximar o mapa; no pino, abre o local exato no Google Maps</p>';
+    });
+    cont.innerHTML = html;
+    Array.prototype.forEach.call(cont.querySelectorAll('.mapa-box'), function (box) {
+      var g = grupos[+box.dataset.g];
+      desenhar(box, g, 0);
+      // redesenha quando o quadro muda de tamanho (troca de dia, giro do celular)
+      if (window.ResizeObserver) { var lw = box.clientWidth; new ResizeObserver(function () { if (box.clientWidth && box.clientWidth !== lw) { lw = box.clientWidth; desenhar(box, g, +box.dataset.z || 0, +box.dataset.f); } }).observe(box); }
+      box.addEventListener('click', function (e) {
+        var bt = e.target.closest('button[data-z]'); if (!bt) return;
+        desenhar(box, g, Math.max(-3, Math.min(4, +box.dataset.z + +bt.dataset.z)), +box.dataset.f);
+      });
+      // tocar no número da legenda aproxima o mapa naquele ponto
+      box.nextElementSibling.addEventListener('click', function (e) {
+        var n = e.target.closest('b[data-i]'); if (!n) return;
+        desenhar(box, g, Math.max(2, +box.dataset.z), +n.dataset.i);
+        box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.dia'), function (dia) {
+    var d = dia.querySelector('.dia-num b'), grupos = d && MAPAS[d.textContent.trim()];
+    if (!grupos) return;
+    var corpo = dia.querySelector('.dia-corpo');
+    var per = document.createElement('div'); per.className = 'mapa-dia';
+    per.innerHTML = '<div><button type="button" class="mapa-abrir">🗺️ Ver mapa do dia</button><div class="mapa-cont" hidden></div></div>';
+    corpo.appendChild(per);
+    var bt = per.querySelector('.mapa-abrir'), cont = per.querySelector('.mapa-cont');
+    bt.addEventListener('click', function () {
+      var abrir = cont.hidden; cont.hidden = !abrir;
+      bt.textContent = abrir ? '🗺️ Fechar mapa' : '🗺️ Ver mapa do dia';
+      if (abrir && !cont.dataset.ok) { montar(cont, grupos); cont.dataset.ok = 1; }
+    });
+  });
+})();
+</script>
 </body>
 </html>
