@@ -143,6 +143,8 @@
 
   #gDias tr.dia-acima td:first-child { color: #b3261e; font-weight: 700; }
   #gDias tr.linha-teto td { background: #fff4d6; color: #7a4b00; font-weight: 700; border-top: 2px solid #e9b949; border-bottom: 2px solid #e9b949; }
+  #gCats tr.cat-compras td { color: #667; font-style: italic; }
+  @media (max-width: 420px) { #gCats { font-size: .72rem; } #gCats td, #gCats th { padding-left: 1px; padding-right: 1px; } #gCats td:last-child, #gCats th:last-child { padding-right: 3px; } }
   #gDias td.ok-teto { color: #1d6b3a; font-weight: 700; }
   #gDias td.ok-teto small, #gDias td.neg small { font-weight: 600; font-size: .7rem; }
   @media (max-width: 420px) { #gDias { font-size: .72rem; } #gDias tr.linha-teto td.num { font-size: .68rem; } #gDias td.neg small { font-size: .7rem; } #gDias td, #gDias th { padding-left: 1px; padding-right: 1px; } #gDias td:last-child, #gDias th:last-child { padding-right: 3px; } #gDias td:first-child { white-space: normal; width: 1%; } }
@@ -589,6 +591,11 @@
     </div>
 
     <div class="card">
+      <strong>🗂️ Gastos por categoria</strong>
+      <div style="overflow-x:auto"><table id="gCats"></table></div>
+    </div>
+
+    <div class="card">
       <strong>🧾 Lançamentos</strong>
       <div id="gDemo"></div>
       <div id="gLista"></div>
@@ -972,6 +979,16 @@
       linhas += '<tr class="total"><td>Total</td>' + cels(totalUsd()) + (Math.abs(liquido) < 0.5 ? '<td class="num">—</td>' : '<td class="num ' + (liquido > 0 ? 'neg' : 'ok-teto') + '">' + (liquido > 0 ? '+' : '−') + fmt(Math.abs(liquido), base).replace(SIMB[base] + ' ', '') + '<br><small>' + (acima ? acima + (acima > 1 ? ' dias' : ' dia') + ' acima' : 'no total') + '</small></td>') + '</tr>';
       linhas += '<tr><td colspan="' + (cols.length + 2) + '" class="s-sub">🎯 <b>Teto/dia</b> é quanto dá para gastar por dia: o orçamento sem a folga dividido pelos ' + DIAS.length + ' dias. <b>Desvio</b>: em vermelho (+), quanto o dia passou do teto; em verde (−), quanto economizou. No total, o saldo dos dias com gastos: verde é economia.</td></tr>';
       $('gDias').innerHTML = linhas;
+
+      // resumo por categoria, sem quebrar por data; compras à parte (fora do orçamento)
+      var porCat = {}; st.gastos.forEach(function (g) { porCat[g.cat] = (porCat[g.cat] || 0) + g.usd; });
+      var totCat = totalUsd(), lc = '<tr><th>Categoria</th>' + cols.map(function (m) { return '<th style="text-align:right">' + SIMB[m] + '</th>'; }).join('') + '<th style="text-align:right">%</th></tr>';
+      var ordem = CATS.filter(function (c) { return c !== 'Compras' && porCat[c]; }).sort(function (a, b) { return porCat[b] - porCat[a]; });
+      ordem.forEach(function (c) { lc += '<tr><td>' + esc(c) + '</td>' + cels(porCat[c]) + '<td class="num">' + Math.round(porCat[c] / totCat * 100) + '%</td></tr>'; });
+      Object.keys(porCat).filter(function (c) { return CATS.indexOf(c) < 0; }).forEach(function (c) { lc += '<tr><td>' + esc(c) + '</td>' + cels(porCat[c]) + '<td class="num">' + Math.round(porCat[c] / totCat * 100) + '%</td></tr>'; });
+      lc += ordem.length ? '<tr class="total"><td>Total</td>' + cels(totCat) + '<td class="num">100%</td></tr>' : '<tr><td colspan="' + (cols.length + 2) + '" class="s-sub">Nenhum gasto lançado ainda.</td></tr>';
+      if (porCat.Compras) lc += '<tr class="cat-compras"><td>🛍️ Compras<br><small>fora do orçamento</small></td>' + cels(porCat.Compras) + '<td class="num">—</td></tr>';
+      $('gCats').innerHTML = lc;
 
       var nDemo = st.gastos.filter(function (g) { return g.demo; }).length;
       $('gDemo').innerHTML = nDemo ? '<p class="obs">🧪 Há ' + nDemo + ' gastos fictícios de exemplo (26 e 27/12). <button type="button" id="gDemoDel" class="mapa-abrir">Remover dados de exemplo</button></p>' : '';
