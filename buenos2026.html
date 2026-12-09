@@ -37,6 +37,12 @@
   nav a:hover { background: var(--azul); color: #fff; }
   main { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
   section { margin-bottom: 28px; scroll-margin-top: 60px; }
+  /* separador entre os grandes grupos: faixa nas cores da Argentina com o sol no meio */
+  main > section + section { margin-top: 44px; padding-top: 34px; position: relative; }
+  main > section + section::before { content: ""; position: absolute; top: 0; left: -8px; right: -8px; height: 6px; border-radius: 3px;
+    background: linear-gradient(90deg, #74acdf 0 33%, #ffffff 33% 67%, #74acdf 67%); box-shadow: 0 0 0 1px #c9d6e2 inset; }
+  main > section + section::after { content: "☀️"; position: absolute; top: -13px; left: 50%; transform: translateX(-50%); font-size: 20px; line-height: 30px; width: 34px; text-align: center; background: var(--fundo, #f5f7fa); border-radius: 50%; }
+  main > section > h2 { font-size: 1.3rem; }
   h2 { font-size: 1.15rem; color: var(--azul-escuro); border-left: 4px solid var(--sol); padding-left: 10px; margin: 0 0 12px; }
   .card { background: var(--card); border: 1px solid var(--borda); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
   .card > strong:first-child { display: block; margin-bottom: 6px; }
