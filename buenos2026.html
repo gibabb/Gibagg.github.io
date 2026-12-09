@@ -92,6 +92,21 @@
   .foto-wrap img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; border: 4px solid #fff; box-shadow: 0 8px 24px rgba(0,0,0,.35); display: block; }
   .foto-btns { margin-top: 8px; display: flex; gap: 6px; justify-content: center; }
   .foto-btns button { font: inherit; font-size: .78rem; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.5); background: transparent; color: #fff; cursor: pointer; }
+  /* cabeçalho compacto: foto ao lado do título (metade da altura de antes) */
+  .hero { display: flex; align-items: center; justify-content: center; gap: 24px; padding: 14px 20px; text-align: left; }
+  .hero .foto-wrap { margin: 0; width: min(280px, 36vw); flex-shrink: 0; }
+  .hero .foto-wrap img { border-radius: 12px; border-width: 3px; }
+  .hero .foto-btns { margin-top: 6px; }
+  .hero .datas { justify-content: flex-start; margin-top: 10px; gap: 6px; }
+  .hero .pill { padding: 4px 10px; font-size: .82rem; }
+  @media (max-width: 600px) {
+    .hero { gap: 12px; padding: 12px 12px; }
+    .hero h1 { font-size: 1.35rem; }
+    .hero p { font-size: .8rem; margin-top: 2px; }
+    .hero .pill { font-size: .72rem; padding: 3px 8px; }
+    .hero .datas { margin-top: 6px; gap: 4px; }
+    .hero .foto-btns button { font-size: .68rem; padding: 2px 8px; }
+  }
   .foto-btns button.on { background: var(--sol); border-color: var(--sol); color: #3a2a00; font-weight: 700; }
   .g-linha { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
   .g-linha label { flex: 1 1 120px; display: flex; flex-direction: column; font-size: .78rem; color: var(--suave); font-weight: 600; gap: 4px; }
@@ -195,12 +210,14 @@
         <button id="btnDesenho" type="button">Desenho</button>
       </div>
     </div>
+    <div class="hero-txt">
     <h1>Buenos Aires</h1>
     <p>Agenda de viagem em família · Réveillon 2026/2027</p>
     <div class="datas">
       <span class="pill">✈️ Ida: sáb, 26/12/2026</span>
       <span class="pill">🏠 Volta: sáb, 02/01/2027</span>
       <span class="pill">8 dias · 7 noites · 3 adultos</span>
+    </div>
     </div>
   </div>
 </header>
