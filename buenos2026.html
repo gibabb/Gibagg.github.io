@@ -136,6 +136,8 @@
   .g-conv small { color: var(--suave); display: block; font-size: .72rem; }
   details { margin-top: 10px; font-size: .9rem; } summary { cursor: pointer; color: var(--azul); }
   .g-item { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--borda); }
+  .g-item-ico { grid-template-columns: auto 1fr auto auto; }
+  .g-ico { width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; border: 1px solid; }
   .g-item small { color: var(--suave); display: block; font-size: .78rem; }
   .g-item .v { text-align: right; font-weight: 700; white-space: nowrap; }
   .g-item .v small { font-weight: 400; }
@@ -797,6 +799,20 @@
     var NOMES = { USD: 'Dólar (US$)', BRL: 'Real (R$)', ARS: 'Peso argentino', EUR: 'Euro (€)', UYU: 'Peso uruguaio' };
     var SIMB = { USD: 'US$', BRL: 'R$', ARS: 'AR$', EUR: '€', UYU: 'UY$' };
     var CATS = ['Alimentação', 'Transporte', 'Passeios', 'Compras', 'Hospedagem', 'Outros'];
+    // ícone e cor por categoria, com ícone mais específico quando a descrição indica (café, sorvete, metrô…)
+    var ICONE = { 'Alimentação': '🍽️', 'Transporte': '🚕', 'Passeios': '🎟️', 'Compras': '🛍️', 'Hospedagem': '🏨', 'Outros': '📌' };
+    var CORCAT = { 'Alimentação': '#1a5fa8', 'Transporte': '#e08a1e', 'Passeios': '#2e8b57', 'Compras': '#c2185b', 'Hospedagem': '#8e44ad', 'Outros': '#7f8c8d' };
+    var DETALHE = [[/caf[eé]|confeit|merienda|violetas|ideal|1745/i, '☕'], [/sorvete|helado|lucciano|gelato/i, '🍦'], [/pizza|kentucky/i, '🍕'], [/hamb[uú]rguer|burger/i, '🍔'],
+      [/espumante|vinho|bar\b|drink|cerveja|flor[eé]ria/i, '🍷'], [/parrilla|carne|bife|asado|milanesa/i, '🥩'], [/lanche|chorip|food truck|snack|empanada/i, '🥪'],
+      [/uber|t[aá]xi|remis|cabify/i, '🚗'], [/metr[oô]|subte|trem|tren/i, '🚇'], [/buquebus|barco|ferry/i, '⛴️'], [/saque|caixa|atm/i, '🏧'],
+      [/museu|museo|ingresso|entrada|tour|show|tango|cassino|casino/i, '🎭'], [/farm[aá]cia|rem[eé]dio/i, '💊'], [/chip|esim|internet|recarga/i, '📶'], [/gorjeta|propina/i, '🤝']];
+    function icone(g) {
+      if (g.cat === 'Compras') return ICONE.Compras;
+      var t = (g.desc || '') + ' ' + (g.cat || '');
+      for (var i = 0; i < DETALHE.length; i++) if (DETALHE[i][0].test(t)) return DETALHE[i][1];
+      return ICONE[g.cat] || '📌';
+    }
+    function selo(g) { var c = CORCAT[g.cat] || '#7f8c8d'; return '<span class="g-ico" style="background:' + c + '1f;border-color:' + c + '66" title="' + esc(g.cat) + '">' + icone(g) + '</span>'; }
     var DIAS = ['2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02'];
     var ROT = ['sáb 26/12','dom 27/12','seg 28/12','ter 29/12','qua 30/12','qui 31/12','sex 01/01','sáb 02/01'];
     var CONTAS = ['Wise', 'Espécie'];
@@ -924,7 +940,7 @@
     function opcoes(sel, lista, nomes) { sel.innerHTML = lista.map(function (x) { return '<option value="' + x + '">' + (nomes ? nomes[x] : x) + '</option>'; }).join(''); }
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-    opcoes($('gOrcMoeda'), TRIO, NOMES); opcoes($('gMoeda'), MOEDAS, NOMES); opcoes($('cDe'), MOEDAS, NOMES); opcoes($('gCat'), CATS);
+    opcoes($('gOrcMoeda'), TRIO, NOMES); opcoes($('gMoeda'), MOEDAS, NOMES); opcoes($('cDe'), MOEDAS, NOMES); opcoes($('gCat'), CATS); Array.prototype.forEach.call($('gCat').options, function (o) { o.textContent = ICONE[o.value] + ' ' + o.value; });
     $('gOrcValor').value = String(st.orc.valor).replace('.', ',');
     $('gOrcMoeda').value = st.orc.moeda;
     $('gMoeda').value = st.ultMoeda || 'ARS';
@@ -1055,7 +1071,7 @@
       var porCat = {}; st.gastos.forEach(function (g) { porCat[g.cat] = (porCat[g.cat] || 0) + g.usd; });
       var totCat = totalUsd(), lc = '<tr><th>Categoria</th>' + cols.map(function (m) { return '<th style="text-align:right">' + SIMB[m] + '</th>'; }).join('') + '<th style="text-align:right">%</th></tr>';
       var ordem = CATS.filter(function (c) { return c !== 'Compras' && porCat[c]; }).sort(function (a, b) { return porCat[b] - porCat[a]; });
-      ordem.forEach(function (c) { lc += '<tr><td>' + esc(c) + '</td>' + cels(porCat[c]) + '<td class="num">' + Math.round(porCat[c] / totCat * 100) + '%</td></tr>'; });
+      ordem.forEach(function (c) { lc += '<tr><td>' + (ICONE[c] || '') + ' ' + esc(c) + '</td>' + cels(porCat[c]) + '<td class="num">' + Math.round(porCat[c] / totCat * 100) + '%</td></tr>'; });
       Object.keys(porCat).filter(function (c) { return CATS.indexOf(c) < 0; }).forEach(function (c) { lc += '<tr><td>' + esc(c) + '</td>' + cels(porCat[c]) + '<td class="num">' + Math.round(porCat[c] / totCat * 100) + '%</td></tr>'; });
       lc += ordem.length ? '<tr class="total"><td>Total</td>' + cels(totCat) + '<td class="num">100%</td></tr>' : '<tr><td colspan="' + (cols.length + 2) + '" class="s-sub">Nenhum gasto lançado ainda.</td></tr>';
       if (porCat.Compras) lc += '<tr class="cat-compras"><td>🛍️ Compras<br><small>fora do orçamento</small></td>' + cels(porCat.Compras) + '<td class="num">—</td></tr>';
@@ -1079,7 +1095,7 @@
         if (fatias.length === 1) svg += '<text x="' + C + '" y="' + C + '" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="14" font-weight="700">100%</text>';
         svg += '</svg>';
         $('gPizza').innerHTML = svg + '<ul>' + fatias.map(function (c) {
-          return '<li><i style="background:' + (COR[c] || '#b0b7bf') + '"></i>' + esc(c) + ' <b>' + Math.round(porCat[c] / totCat * 100) + '%</b><small>' + fmt(porCat[c] * st.cot[base], base) + '</small></li>';
+          return '<li><i style="background:' + (COR[c] || '#b0b7bf') + '"></i>' + (ICONE[c] || '') + ' ' + esc(c) + ' <b>' + Math.round(porCat[c] / totCat * 100) + '%</b><small>' + fmt(porCat[c] * st.cot[base], base) + '</small></li>';
         }).join('') + '</ul>';
       }
 
@@ -1089,7 +1105,7 @@
       var lista = st.gastos.slice().sort(function (a, b) { return a.data < b.data ? 1 : a.data > b.data ? -1 : b.id - a.id; });
       $('gLista').innerHTML = lista.length ? lista.map(function (g) {
         var dd = g.data.split('-');
-        return '<div class="g-item"><div>' + (eCompra(g) ? '🛍️ ' : '') + esc(g.desc || g.cat) + '<small>' + dd[2] + '/' + dd[1] + ' · ' + esc(g.cat) + (eCompra(g) ? ' (fora do orçamento)' : '') + ' · ' + esc(NCONTA[g.pag] || g.pag) + '</small></div>' +
+        return '<div class="g-item g-item-ico">' + selo(g) + '<div>' + esc(g.desc || g.cat) + '<small>' + dd[2] + '/' + dd[1] + ' · ' + esc(g.cat) + (eCompra(g) ? ' (fora do orçamento)' : '') + ' · ' + esc(NCONTA[g.pag] || g.pag) + '</small></div>' +
           '<div class="v">' + fmt(g.valor, g.moeda) + '<small>' + refs(g.valor, g.moeda, base) + '</small></div>' +
           '<button class="g-del" data-id="' + g.id + '" title="Excluir">✕</button></div>';
       }).join('') : '<p class="vazio">Nenhum gasto lançado ainda.</p>';
