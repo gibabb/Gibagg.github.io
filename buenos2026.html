@@ -143,6 +143,11 @@
 
   #gDias tr.dia-acima td:first-child { color: #b3261e; font-weight: 700; }
   #gDias tr.linha-teto td { background: #fff4d6; color: #7a4b00; font-weight: 700; border-top: 2px solid #e9b949; border-bottom: 2px solid #e9b949; }
+  .pizza { display: flex; align-items: center; gap: 16px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+  .pizza ul { list-style: none; margin: 0; padding: 0; font-size: .88rem; }
+  .pizza li { margin: 4px 0; }
+  .pizza li i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .pizza li small { display: block; margin-left: 18px; color: var(--suave); font-size: .78rem; }
   #gCats tr.cat-compras td { color: #667; font-style: italic; }
   @media (max-width: 420px) { #gCats { font-size: .72rem; } #gCats td, #gCats th { padding-left: 1px; padding-right: 1px; } #gCats td:last-child, #gCats th:last-child { padding-right: 3px; } }
   #gDias td.ok-teto { color: #1d6b3a; font-weight: 700; }
@@ -586,16 +591,6 @@
     </div>
 
     <div class="card">
-      <strong>📅 Gastos por dia</strong>
-      <div style="overflow-x:auto"><table id="gDias"></table></div>
-    </div>
-
-    <div class="card">
-      <strong>🗂️ Gastos por categoria</strong>
-      <div style="overflow-x:auto"><table id="gCats"></table></div>
-    </div>
-
-    <div class="card">
       <strong>🧾 Lançamentos</strong>
       <div id="gDemo"></div>
       <div id="gLista"></div>
@@ -606,6 +601,18 @@
       </div>
       <p class="obs">Os lançamentos e saldos ficam guardados só neste aparelho e neste navegador. Para passar para outro aparelho, salve um backup e restaure no outro.</p>
     </div>
+
+    <div class="card">
+      <strong>📅 Gastos por dia</strong>
+      <div style="overflow-x:auto"><table id="gDias"></table></div>
+    </div>
+
+    <div class="card">
+      <strong>🗂️ Gastos por categoria</strong>
+      <div style="overflow-x:auto"><table id="gCats"></table></div>
+      <div id="gPizza" class="pizza"></div>
+    </div>
+
   </section>
 
   <section id="checklist">
@@ -989,6 +996,28 @@
       lc += ordem.length ? '<tr class="total"><td>Total</td>' + cels(totCat) + '<td class="num">100%</td></tr>' : '<tr><td colspan="' + (cols.length + 2) + '" class="s-sub">Nenhum gasto lançado ainda.</td></tr>';
       if (porCat.Compras) lc += '<tr class="cat-compras"><td>🛍️ Compras<br><small>fora do orçamento</small></td>' + cels(porCat.Compras) + '<td class="num">—</td></tr>';
       $('gCats').innerHTML = lc;
+
+      // gráfico de pizza com o % de cada categoria (sem compras)
+      var COR = { 'Alimentação': '#1a5fa8', 'Transporte': '#e08a1e', 'Passeios': '#2e8b57', 'Hospedagem': '#8e44ad', 'Outros': '#7f8c8d' };
+      var fatias = ordem.concat(Object.keys(porCat).filter(function (c) { return CATS.indexOf(c) < 0; }));
+      if (!fatias.length || !totCat) { $('gPizza').innerHTML = ''; }
+      else {
+        var R = 70, C = 80, ang = -Math.PI / 2, svg = '<svg viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Gastos por categoria">';
+        fatias.forEach(function (c) {
+          var f = porCat[c] / totCat, cor = COR[c] || '#b0b7bf';
+          if (f >= 0.9999) { svg += '<circle cx="' + C + '" cy="' + C + '" r="' + R + '" fill="' + cor + '"/>'; return; }
+          var a2 = ang + f * 2 * Math.PI, x1 = C + R * Math.cos(ang), y1 = C + R * Math.sin(ang), x2 = C + R * Math.cos(a2), y2 = C + R * Math.sin(a2);
+          svg += '<path d="M' + C + ',' + C + ' L' + x1.toFixed(2) + ',' + y1.toFixed(2) + ' A' + R + ',' + R + ' 0 ' + (f > 0.5 ? 1 : 0) + ',1 ' + x2.toFixed(2) + ',' + y2.toFixed(2) + ' Z" fill="' + cor + '" stroke="#fff" stroke-width="1.5"><title>' + esc(c) + ': ' + Math.round(f * 100) + '%</title></path>';
+          var am = (ang + a2) / 2;
+          if (f >= 0.06) svg += '<text x="' + (C + R * 0.62 * Math.cos(am)).toFixed(1) + '" y="' + (C + R * 0.62 * Math.sin(am)).toFixed(1) + '" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="12" font-weight="700">' + Math.round(f * 100) + '%</text>';
+          ang = a2;
+        });
+        if (fatias.length === 1) svg += '<text x="' + C + '" y="' + C + '" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="14" font-weight="700">100%</text>';
+        svg += '</svg>';
+        $('gPizza').innerHTML = svg + '<ul>' + fatias.map(function (c) {
+          return '<li><i style="background:' + (COR[c] || '#b0b7bf') + '"></i>' + esc(c) + ' <b>' + Math.round(porCat[c] / totCat * 100) + '%</b><small>' + fmt(porCat[c] * st.cot[base], base) + '</small></li>';
+        }).join('') + '</ul>';
+      }
 
       var nDemo = st.gastos.filter(function (g) { return g.demo; }).length;
       $('gDemo').innerHTML = nDemo ? '<p class="obs">🧪 Há ' + nDemo + ' gastos fictícios de exemplo (26 e 27/12). <button type="button" id="gDemoDel" class="mapa-abrir">Remover dados de exemplo</button></p>' : '';
