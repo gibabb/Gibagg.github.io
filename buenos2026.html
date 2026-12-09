@@ -544,21 +544,6 @@
   <section id="gastos">
     <h2>Controle de gastos</h2>
 
-    <div class="card" id="nuvem">
-      <strong>☁️ Sincronização entre os celulares</strong>
-      <p class="obs" id="nStatus">Lançamentos guardados só neste aparelho.</p>
-      <div id="nLogin" class="g-linha">
-        <label>E-mail<input id="nEmail" type="email" autocomplete="username"></label>
-        <label>Senha<input id="nSenha" type="password" autocomplete="current-password"></label>
-        <button class="g-btn" id="nEntrar" type="button">Entrar</button>
-      </div>
-      <div id="nLogado" class="g-linha" hidden>
-        <button class="g-btn g-sec" id="nSync" type="button">Sincronizar agora</button>
-        <button class="g-btn g-sec" id="nSair" type="button">Sair</button>
-      </div>
-      <p class="obs">Com o login, os gastos, saldos e o orçamento ficam no Firebase do gibagg e aparecem nos dois celulares. Sem internet, continua tudo funcionando e sincroniza quando a conexão voltar.</p>
-    </div>
-
     <div class="card">
       <strong>💰 Orçamento</strong>
       <div class="g-linha">
@@ -662,7 +647,7 @@
         <label class="g-btn g-sec" style="text-align:center">Restaurar backup<input id="gImp" type="file" accept=".json" hidden></label>
         <button class="g-btn g-sec" id="gExpCsv" type="button">Exportar planilha (CSV)</button>
       </div>
-      <p class="obs">Sem login na sincronização, os lançamentos ficam só neste aparelho e neste navegador; com login, ficam também na nuvem e nos dois celulares. O backup continua útil como cópia de segurança.</p>
+      <p class="obs">Os lançamentos e saldos ficam guardados só neste aparelho e neste navegador. Para passar para outro aparelho, salve um backup e restaure no outro.</p>
     </div>
 
     <div class="card">
@@ -922,7 +907,6 @@
       if (cfgAnt) { if (c[0] !== cfgAnt[0]) st.orcUpd = Date.now(); if (c[1] !== cfgAnt[1]) st.cotUpd = Date.now(); }
       cfgAnt = c;
       try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch (e) {}
-      if (window.__nuvemAgendar) window.__nuvemAgendar();
     }
 
     function num(s) {
@@ -1287,95 +1271,6 @@
     formMov(); preencherCot(); render();
     idsAnt = idsDe(st); cfgAnt = cfgDe(st);
 
-    // ---------- sincronização pelo Firebase (Auth por e-mail e senha + Firestore REST) ----------
-    (function () {
-      var FB = { projeto: 'gibagg-d8ab9', chave: 'AIzaSyDz6T4Ysmj_ao1vxhuxmrBsXi-gBgIWklQ' };
-      var DOC = 'https://firestore.googleapis.com/v1/projects/' + FB.projeto + '/databases/(default)/documents/viagens/buenos2026';
-      var KAUTH = 'viagemBA2026_auth', auth = null, tempo = null, rodando = false, deNovo = false, ultima = null, versao = null;
-      try { auth = JSON.parse(localStorage.getItem(KAUTH)); } catch (e) {}
-      function guardar() { try { if (auth) localStorage.setItem(KAUTH, JSON.stringify(auth)); else localStorage.removeItem(KAUTH); } catch (e) {} }
-      function status(t, erro) { var e = $('nStatus'); e.textContent = t; e.style.color = erro ? '#b3261e' : ''; }
-      function tela() {
-        $('nLogin').hidden = !!auth; $('nLogado').hidden = !auth;
-        if (!auth) status('Lançamentos guardados só neste aparelho. Entre para compartilhar com o outro celular.');
-      }
-      function postJson(url, corpo, form) {
-        return fetch(url, { method: 'POST', headers: { 'Content-Type': form ? 'application/x-www-form-urlencoded' : 'application/json' }, body: form ? corpo : JSON.stringify(corpo) })
-          .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw d; return d; }); });
-      }
-      function token() {
-        if (!auth) return Promise.reject('sem login');
-        if (auth.exp - Date.now() > 120000) return Promise.resolve(auth.id);
-        return postJson('https://securetoken.googleapis.com/v1/token?key=' + FB.chave, 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(auth.ref), true)
-          .then(function (d) { auth.id = d.id_token; auth.ref = d.refresh_token; auth.exp = Date.now() + (+d.expires_in) * 1000; guardar(); return auth.id; });
-      }
-      // junta o que está no aparelho com o que está na nuvem, sem duplicar e respeitando exclusões
-      function juntar(a, b) {
-        var del = (a.del || []).concat(b.del || []).filter(function (x, i, l) { return l.indexOf(x) === i; });
-        function uniao(la, lb, p) {
-          var m = {}, ord = [];
-          la.concat(lb).forEach(function (x) { var k = p + x.id; if (del.indexOf(k) >= 0) return; if (!m[k]) ord.push(k); m[k] = m[k] || x; });
-          return ord.map(function (k) { return m[k]; });
-        }
-        var r = JSON.parse(JSON.stringify(a)), o = (b.orcUpd || 0) > (a.orcUpd || 0) ? b : a, c = (b.cotUpd || 0) > (a.cotUpd || 0) ? b : a;
-        r.orc = o.orc; r.compras = o.compras; r.orcUpd = Math.max(a.orcUpd || 0, b.orcUpd || 0);
-        r.cot = c.cot; r.cotFonte = c.cotFonte; r.cotData = c.cotData; r.cotUpd = Math.max(a.cotUpd || 0, b.cotUpd || 0);
-        r.gastos = uniao(a.gastos || [], b.gastos || [], 'g'); r.movs = uniao(a.movs || [], b.movs || [], 'm');
-        r.del = del; r.v = Math.max(a.v || 0, b.v || 0);
-        return r;
-      }
-      function sincronizar() {
-        if (!auth) return Promise.resolve();
-        if (!navigator.onLine) { status('Sem internet: os lançamentos ficam no aparelho e sobem quando a conexão voltar.'); return Promise.resolve(); }
-        if (rodando) { deNovo = true; return Promise.resolve(); }
-        rodando = true; status('Sincronizando…');
-        var tk;
-        return token().then(function (t) {
-          tk = t;
-          return fetch(DOC, { headers: { Authorization: 'Bearer ' + tk } });
-        }).then(function (r) {
-          if (r.status === 404) return null;
-          return r.json().then(function (d) { if (!r.ok) throw d; return d; });
-        }).then(function (d) {
-          var remoto = d && d.fields && d.fields.dados ? JSON.parse(d.fields.dados.stringValue) : null;
-          versao = d ? d.updateTime : null;
-          var novo = remoto ? juntar(st, remoto) : st;
-          var mudouLocal = JSON.stringify(novo) !== JSON.stringify(st);
-          if (mudouLocal) {
-            st = novo; syncInicial(); try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch (e) {}
-            idsAnt = idsDe(st); cfgAnt = cfgDe(st);
-            $('gOrcValor').value = String(st.orc.valor).replace('.', ','); $('gOrcMoeda').value = st.orc.moeda; preencherCot(); render();
-          }
-          if (remoto && JSON.stringify(novo) === JSON.stringify(remoto)) return null;
-          var url = DOC + '?' + (versao ? 'currentDocument.updateTime=' + encodeURIComponent(versao) : 'currentDocument.exists=false');
-          return fetch(url, { method: 'PATCH', headers: { Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ fields: { dados: { stringValue: JSON.stringify(st) }, por: { stringValue: auth.email }, em: { integerValue: String(Date.now()) } } }) })
-            .then(function (r) { if (r.status === 400 || r.status === 409 || r.status === 412) { deNovo = true; return; } return r.json().then(function (x) { if (!r.ok) throw x; }); });
-        }).then(function () {
-          ultima = new Date(); status('✅ Sincronizado às ' + ultima.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + ' · ' + auth.email);
-        }).catch(function (e) {
-          var m = (e && e.error && (e.error.message || e.error.status)) || String(e);
-          if (/PERMISSION_DENIED|403/.test(m)) status('A nuvem recusou o acesso deste e-mail (confira as regras do Firestore).', true);
-          else if (/TOKEN_EXPIRED|INVALID_REFRESH_TOKEN|USER_NOT_FOUND|USER_DISABLED/.test(m)) { auth = null; guardar(); tela(); status('Sessão expirada: entre de novo.', true); }
-          else status('Não deu para sincronizar agora (' + m + '). Os dados continuam no aparelho.', true);
-        }).then(function () { rodando = false; if (deNovo) { deNovo = false; setTimeout(sincronizar, 500); } });
-      }
-      window.__nuvemAgendar = function () { if (!auth) return; clearTimeout(tempo); tempo = setTimeout(sincronizar, 1500); };
-      $('nEntrar').onclick = function () {
-        var em = $('nEmail').value.trim(), se = $('nSenha').value;
-        if (!em || !se) { status('Informe e-mail e senha.', true); return; }
-        status('Entrando…');
-        postJson('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + FB.chave, { email: em, password: se, returnSecureToken: true })
-          .then(function (d) { auth = { email: d.email, id: d.idToken, ref: d.refreshToken, exp: Date.now() + (+d.expiresIn) * 1000 }; guardar(); $('nSenha').value = ''; tela(); return sincronizar(); })
-          .catch(function (e) { var m = (e && e.error && e.error.message) || ''; status(/INVALID|PASSWORD|EMAIL_NOT_FOUND/.test(m) ? 'E-mail ou senha incorretos.' : 'Não deu para entrar agora (' + (m || 'sem conexão') + ').', true); });
-      };
-      $('nSync').onclick = sincronizar;
-      $('nSair').onclick = function () { auth = null; guardar(); tela(); };
-      window.addEventListener('online', sincronizar);
-      document.addEventListener('visibilitychange', function () { if (!document.hidden) sincronizar(); });
-      setInterval(function () { if (!document.hidden) sincronizar(); }, 60000);
-      tela(); if (auth) sincronizar();
-    })();
     if (!st.cotData || st.cotData.indexOf(new Date().toLocaleDateString('pt-BR')) < 0) atualizar();
   })();
 </script>
