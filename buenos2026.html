@@ -143,8 +143,9 @@
 
   #gDias tr.dia-acima td:first-child { color: #b3261e; font-weight: 700; }
   #gDias tr.linha-teto td { background: #fff4d6; color: #7a4b00; font-weight: 700; border-top: 2px solid #e9b949; border-bottom: 2px solid #e9b949; }
-  #gDias td.ok-teto { color: #1d6b3a; }
-  @media (max-width: 420px) { #gDias { font-size: .74rem; } #gDias td.neg small { font-size: .7rem; } #gDias td, #gDias th { padding-left: 2px; padding-right: 2px; } #gDias td:first-child { white-space: normal; width: 1%; } }
+  #gDias td.ok-teto { color: #1d6b3a; font-weight: 700; }
+  #gDias td.ok-teto small, #gDias td.neg small { font-weight: 600; font-size: .7rem; }
+  @media (max-width: 420px) { #gDias { font-size: .72rem; } #gDias tr.linha-teto td.num { font-size: .68rem; } #gDias td.neg small { font-size: .7rem; } #gDias td, #gDias th { padding-left: 1px; padding-right: 1px; } #gDias td:last-child, #gDias th:last-child { padding-right: 3px; } #gDias td:first-child { white-space: normal; width: 1%; } }
   #gDias td.neg { color: #b3261e; font-weight: 700; }
   .mapa-dia { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--borda); }
   .mapa-abrir { display: inline-block; padding: 6px 12px; border-radius: 999px; background: #e8f1ea; color: #1d6b3a; font-weight: 700; font-size: .85rem; border: 1px solid #b9d9c3; margin-bottom: 6px; }
@@ -953,20 +954,22 @@
       var cols = [base].concat(outras(base));
       function cels(u) { return cols.map(function (m) { return '<td class="num">' + (u ? fmt(u * st.cot[m], m) : '—') + '</td>'; }).join(''); }
       // teto diário planejado: (orçamento − folga) ÷ dias da viagem; o desvio aparece no dia que passar dele
-      var tetoDia = Math.max(orc - conv(st.orc.reservaArs || 0, 'ARS', base), 0) / DIAS.length, acima = 0;
+      var tetoDia = Math.max(orc - conv(st.orc.reservaArs || 0, 'ARS', base), 0) / DIAS.length, acima = 0, liquido = 0;
       function desvio(u) {
         var v = u * st.cot[base], dif = v - tetoDia;
         if (!u) return '<td class="num s-zero">—</td>';
+        liquido += dif;
         if (dif > 0.5) { acima++; return '<td class="num neg" title="' + refs(dif, base) + '">+' + fmt(dif, base).replace(SIMB[base] + ' ', '') + '<br><small>+' + (tetoDia > 0 ? Math.round(dif / tetoDia * 100) : 100) + '%</small></td>'; }
+        if (dif < -0.5) return '<td class="num ok-teto" title="Economia: ' + refs(-dif, base) + '">−' + fmt(-dif, base).replace(SIMB[base] + ' ', '') + '<br><small>−' + Math.round(-dif / tetoDia * 100) + '% ✓</small></td>';
         return '<td class="num ok-teto">✓</td>';
       }
-      var linhas = '<tr><th>Dia</th>' + cols.map(function (m) { return '<th style="text-align:right">' + SIMB[m] + '</th>'; }).join('') + '<th style="text-align:right" title="Quanto passou do teto do dia">Desvio ' + SIMB[base] + '</th></tr>';
-      linhas += '<tr class="linha-teto"><td>🎯 Teto/dia</td>' + cols.map(function (m) { return '<td class="num">' + fmt(conv(tetoDia, base, m), m) + '</td>'; }).join('') + '<td class="num">limite</td></tr>';
+      var linhas = '<tr><th>Dia</th>' + cols.map(function (m) { return '<th style="text-align:right">' + SIMB[m] + '</th>'; }).join('') + '<th style="text-align:right" title="Quanto passou do teto do dia">Desvio<br>' + SIMB[base] + '</th></tr>';
+      linhas += '<tr class="linha-teto"><td>🎯 Teto/dia</td>' + cols.map(function (m) { return '<td class="num">' + fmt(conv(tetoDia, base, m), m) + '</td>'; }).join('') + '<td class="num"></td></tr>';
       DIAS.forEach(function (d, k) { linhas += '<tr' + ((porDia[d] || 0) * st.cot[base] - tetoDia > 0.5 ? ' class="dia-acima"' : '') + '><td>' + ROT[k] + '</td>' + cels(porDia[d] || 0) + desvio(porDia[d] || 0) + '</tr>'; });
       var fora = Object.keys(porDia).filter(function (d) { return DIAS.indexOf(d) < 0; }).reduce(function (s, d) { return s + porDia[d]; }, 0);
       if (fora) linhas += '<tr><td>Antes/depois</td>' + cels(fora) + '<td></td></tr>';
-      linhas += '<tr class="total"><td>Total</td>' + cels(totalUsd()) + '<td class="num">' + (acima ? acima + (acima > 1 ? ' dias' : ' dia') : '—') + '</td></tr>';
-      linhas += '<tr><td colspan="' + (cols.length + 2) + '" class="s-sub">🎯 <b>Teto/dia</b> é quanto dá para gastar por dia: o orçamento sem a folga dividido pelos ' + DIAS.length + ' dias. <b>Desvio</b> é quanto o dia passou do teto (em vermelho); ✓ quer dizer que o dia ficou dentro.</td></tr>';
+      linhas += '<tr class="total"><td>Total</td>' + cels(totalUsd()) + (Math.abs(liquido) < 0.5 ? '<td class="num">—</td>' : '<td class="num ' + (liquido > 0 ? 'neg' : 'ok-teto') + '">' + (liquido > 0 ? '+' : '−') + fmt(Math.abs(liquido), base).replace(SIMB[base] + ' ', '') + '<br><small>' + (acima ? acima + (acima > 1 ? ' dias' : ' dia') + ' acima' : 'no total') + '</small></td>') + '</tr>';
+      linhas += '<tr><td colspan="' + (cols.length + 2) + '" class="s-sub">🎯 <b>Teto/dia</b> é quanto dá para gastar por dia: o orçamento sem a folga dividido pelos ' + DIAS.length + ' dias. <b>Desvio</b>: em vermelho (+), quanto o dia passou do teto; em verde (−), quanto economizou. No total, o saldo dos dias com gastos: verde é economia.</td></tr>';
       $('gDias').innerHTML = linhas;
 
       var nDemo = st.gastos.filter(function (g) { return g.demo; }).length;
