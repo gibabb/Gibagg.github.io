@@ -185,6 +185,8 @@
   #gDias td.ok-teto small, #gDias td.neg small { font-weight: 600; font-size: .7rem; }
   @media (max-width: 420px) { #gDias { font-size: .72rem; } #gDias tr.linha-teto td.num { font-size: .68rem; } #gDias td.neg small { font-size: .7rem; } #gDias td, #gDias th { padding-left: 1px; padding-right: 1px; } #gDias td:last-child, #gDias th:last-child { padding-right: 3px; } #gDias td:first-child { white-space: normal; width: 1%; } }
   #gDias td.neg { color: #b3261e; font-weight: 700; }
+  .dia-nav { display: inline-flex; gap: 6px; margin-left: 6px; flex-wrap: wrap; vertical-align: top; }
+  .dia-nav-btn { padding: 6px 12px; border-radius: 999px; background: #eaf2fb; color: var(--azul-escuro); font-weight: 700; font-size: .85rem; border: 1px solid #c3d6ec; cursor: pointer; margin-bottom: 6px; }
   .mapa-dia { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--borda); }
   .mapa-abrir { display: inline-block; padding: 6px 12px; border-radius: 999px; background: #e8f1ea; color: #1d6b3a; font-weight: 700; font-size: .85rem; border: 1px solid #b9d9c3; margin-bottom: 6px; }
   .mapa-box { position: relative; height: 280px; overflow: hidden; border-radius: 10px; background: #dfe7ee; border: 1px solid #c9d6e2; touch-action: pan-y; }
@@ -1347,6 +1349,33 @@
       bt.textContent = abrir ? '🗺️ Fechar mapa' : '🗺️ Ver mapa do dia';
       if (abrir && !cont.dataset.ok) { montar(cont, grupos); cont.dataset.ok = 1; }
     });
+  });
+})();
+</script>
+
+<script>
+// navegação entre os dias: botões dia anterior / próximo dia ao lado do "Ver mapa do dia" (simulam o clique na data)
+(function () {
+  var dias = document.querySelectorAll('#roteiro .dia'), abas = document.querySelectorAll('#abasDias button');
+  function rotulo(k) { var d = dias[k], n = d.querySelector('.dia-num b').textContent.trim(), sub = d.querySelector('.dia-num span').textContent.trim().split('·'); return (sub[1] || '').trim() + ' ' + n + '/' + ((sub[0] || '').trim().toLowerCase().indexOf('jan') === 0 ? '01' : '12'); }
+  function ir(k) {
+    if (!abas[k]) return;
+    abas[k].click();
+    var alvo = document.getElementById('abasDias'), y = alvo.getBoundingClientRect().top + window.scrollY - 70;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+  dias.forEach(function (d, k) {
+    var linha = d.querySelector('.mapa-dia > div');
+    if (!linha) {
+      var box = document.createElement('div'); box.className = 'mapa-dia'; box.innerHTML = '<div></div>';
+      d.querySelector('.dia-corpo').appendChild(box); linha = box.firstChild;
+    }
+    var nav = document.createElement('span'); nav.className = 'dia-nav';
+    if (k > 0) nav.innerHTML += '<button type="button" class="dia-nav-btn" data-k="' + (k - 1) + '" aria-label="Dia anterior">◀ ' + rotulo(k - 1) + '</button>';
+    if (k < dias.length - 1) nav.innerHTML += '<button type="button" class="dia-nav-btn" data-k="' + (k + 1) + '" aria-label="Próximo dia">' + rotulo(k + 1) + ' ▶</button>';
+    var bt = linha.querySelector('.mapa-abrir');
+    if (bt) bt.insertAdjacentElement('afterend', nav); else linha.insertBefore(nav, linha.firstChild);
+    nav.addEventListener('click', function (e) { var b = e.target.closest('.dia-nav-btn'); if (b) ir(+b.dataset.k); });
   });
 })();
 </script>
