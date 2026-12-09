@@ -748,10 +748,17 @@
       st.v = 5; salvar();
     }
     // o saldo inicial do cartão Wise é sempre o valor do orçamento
+    // valor do orçamento em pesos, guardado à parte para trocar de moeda sem perder centavos
+    function arred(v, m) { return m === 'ARS' ? Math.round(v) : Math.round(v * 100) / 100; }
+    function orcArs() {
+      var o = st.orc;
+      if (o.ars == null || arred(conv(o.ars, 'ARS', o.moeda), o.moeda) !== o.valor) o.ars = Math.round(conv(o.valor, o.moeda, 'ARS'));
+      return o.ars;
+    }
     function syncInicial() {
       var x = st.movs.filter(function (m) { return m.auto || (m.desc === 'Saldo inicial' && !m.de && m.para.c === 'Wise'); })[0];
       if (!x) { x = { id: 1, data: '2026-12-26', desc: 'Saldo inicial', auto: true, para: { c: 'Wise' } }; st.movs.unshift(x); }
-      x.auto = true; x.para.v = st.orc.valor; x.para.m = st.orc.moeda;
+      x.auto = true; x.para.m = 'ARS'; x.para.v = orcArs(); // saldo sempre em pesos
     }
     // v7: controle passa a ser em pesos (orçamento e saldos iniciais), com referências em R$ e US$
     if (st.v < 7) {
@@ -771,6 +778,7 @@
     if (st.v < 9 && st.orc.moeda === 'ARS' && st.orc.valor === 2396000) st.orc.valor = 3000000;
     // v10: saldo inicial do Wise (e orçamento) ajustado para AR$ 3.032.400
     if (st.v < 10) { st.orc.valor = 3032400; st.orc.moeda = 'ARS'; }
+    if (['ARS', 'USD', 'BRL'].indexOf(st.orc.moeda) < 0) { st.orc.valor = Math.round(st.orc.valor / st.cot[st.orc.moeda] * st.cot.ARS); st.orc.moeda = 'ARS'; }
     syncInicial(); if (st.v < 10) st.v = 10; salvar();
 
     function ler() { try { var s = localStorage.getItem(CHAVE); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
@@ -787,16 +795,18 @@
       return SIMB[m] + ' ' + v.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
     }
     function conv(v, de, para) { return v / st.cot[de] * st.cot[para]; }
-    // referência em real e em dólar, sem repetir a moeda original
+    // sempre três moedas: peso, dólar e real; a referência são as outras duas
+    var TRIO = ['ARS', 'USD', 'BRL'];
+    function outras(m) { return TRIO.filter(function (x) { return x !== m; }); }
     function refs(v, m, extra) {
-      var alvo = (extra ? [extra] : []).concat(['BRL', 'USD']).filter(function (x, k, a) { return x !== m && a.indexOf(x) === k; });
+      var alvo = (extra ? [extra] : []).concat(outras(m)).filter(function (x, k, a) { return x !== m && a.indexOf(x) === k; });
       return alvo.map(function (x) { return fmt(conv(v, m, x), x); }).join(' · ');
     }
     function hojeIso() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
     function opcoes(sel, lista, nomes) { sel.innerHTML = lista.map(function (x) { return '<option value="' + x + '">' + (nomes ? nomes[x] : x) + '</option>'; }).join(''); }
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-    opcoes($('gOrcMoeda'), MOEDAS, NOMES); opcoes($('gMoeda'), MOEDAS, NOMES); opcoes($('cDe'), MOEDAS, NOMES); opcoes($('gCat'), CATS);
+    opcoes($('gOrcMoeda'), TRIO, NOMES); opcoes($('gMoeda'), MOEDAS, NOMES); opcoes($('cDe'), MOEDAS, NOMES); opcoes($('gCat'), CATS);
     $('gOrcValor').value = String(st.orc.valor).replace('.', ',');
     $('gOrcMoeda').value = st.orc.moeda;
     $('gMoeda').value = st.ultMoeda || 'ARS';
@@ -842,8 +852,9 @@
           '<td class="num s-sub">' + (Math.abs(w + d) < 0.005 ? '—' : fmt(t, base)) + '</td></tr>';
       });
       html += '<tr class="total"><td>Total</td><td class="num">' + fmt(totW, base) + '</td><td class="num">' + fmt(totE, base) + '</td><td class="num">' + fmt(totW + totE, base) + '</td></tr>';
-      if (base !== 'BRL') html += '<tr><td class="s-sub">em R$</td><td class="num s-sub">' + fmt(conv(totW, base, 'BRL'), 'BRL') + '</td><td class="num s-sub">' + fmt(conv(totE, base, 'BRL'), 'BRL') + '</td><td class="num s-sub">' + fmt(conv(totW + totE, base, 'BRL'), 'BRL') + '</td></tr>';
-      if (base !== 'USD') html += '<tr><td class="s-sub">em US$</td><td class="num s-sub">' + fmt(conv(totW, base, 'USD'), 'USD') + '</td><td class="num s-sub">' + fmt(conv(totE, base, 'USD'), 'USD') + '</td><td class="num s-sub">' + fmt(conv(totW + totE, base, 'USD'), 'USD') + '</td></tr>';
+      outras(base).forEach(function (r) {
+        html += '<tr><td class="s-sub">em ' + SIMB[r] + '</td><td class="num s-sub">' + fmt(conv(totW, base, r), r) + '</td><td class="num s-sub">' + fmt(conv(totE, base, r), r) + '</td><td class="num s-sub">' + fmt(conv(totW + totE, base, r), r) + '</td></tr>';
+      });
       html += '</table></div>';
       if (neg) html += '<p class="obs">Saldo negativo numa moeda: no Wise isso acontece quando o cartão converte sozinho de outra moeda. Registre essa conversão em “Câmbio, saque ou conversão” para acertar.</p>';
       if (!st.movs.length && !st.gastos.some(function (g) { return CONTAS.indexOf(g.pag) >= 0; }))
@@ -897,14 +908,13 @@
         : Math.round(p) + '% do orçamento usado';
 
       var porDia = {}; st.gastos.forEach(function (g) { if (!eCompra(g)) porDia[g.data] = (porDia[g.data] || 0) + g.usd; });
-      var linhas = '<tr><th>Dia</th><th style="text-align:right">' + SIMB[base] + '</th><th style="text-align:right">R$</th><th style="text-align:right">US$</th></tr>';
-      DIAS.forEach(function (d, k) {
-        var v = (porDia[d] || 0);
-        linhas += '<tr><td>' + ROT[k] + '</td><td class="num">' + (v ? fmt(v * st.cot[base], base) : '—') + '</td><td class="num">' + (v ? fmt(v * st.cot.BRL, 'BRL') : '—') + '</td><td class="num">' + (v ? fmt(v, 'USD') : '—') + '</td></tr>';
-      });
+      var cols = [base].concat(outras(base));
+      function cels(u) { return cols.map(function (m) { return '<td class="num">' + (u ? fmt(u * st.cot[m], m) : '—') + '</td>'; }).join(''); }
+      var linhas = '<tr><th>Dia</th>' + cols.map(function (m) { return '<th style="text-align:right">' + SIMB[m] + '</th>'; }).join('') + '</tr>';
+      DIAS.forEach(function (d, k) { linhas += '<tr><td>' + ROT[k] + '</td>' + cels(porDia[d] || 0) + '</tr>'; });
       var fora = Object.keys(porDia).filter(function (d) { return DIAS.indexOf(d) < 0; }).reduce(function (s, d) { return s + porDia[d]; }, 0);
-      if (fora) linhas += '<tr><td>Antes/depois</td><td class="num">' + fmt(fora * st.cot[base], base) + '</td><td class="num">' + fmt(fora * st.cot.BRL, 'BRL') + '</td><td class="num">' + fmt(fora, 'USD') + '</td></tr>';
-      linhas += '<tr class="total"><td>Total</td><td class="num">' + fmt(gasto, base) + '</td><td class="num">' + fmt(totalUsd() * st.cot.BRL, 'BRL') + '</td><td class="num">' + fmt(totalUsd(), 'USD') + '</td></tr>';
+      if (fora) linhas += '<tr><td>Antes/depois</td>' + cels(fora) + '</tr>';
+      linhas += '<tr class="total"><td>Total</td>' + cels(totalUsd()) + '</tr>';
       $('gDias').innerHTML = linhas;
 
       var lista = st.gastos.slice().sort(function (a, b) { return a.data < b.data ? 1 : a.data > b.data ? -1 : b.id - a.id; });
@@ -993,7 +1003,13 @@
     $('gCompTeto').oninput = function () { st.compras = { teto: num(this.value) }; salvar(); render(); };
     $('gCat').onchange = function () { if (this.value === 'Compras') $('gPag').value = 'Outro'; else if (st.ultPag && st.ultPag !== 'Outro') $('gPag').value = st.ultPag; };
     $('gOrcValor').oninput = function () { st.orc.valor = num(this.value); syncInicial(); salvar(); render(); };
-    $('gOrcMoeda').onchange = function () { st.orc.moeda = this.value; syncInicial(); salvar(); render(); };
+    $('gOrcMoeda').onchange = function () {
+      // troca a moeda mantendo o mesmo valor equivalente
+      var nova = this.value, ars = orcArs();
+      st.orc.valor = arred(conv(ars, 'ARS', nova), nova); st.orc.moeda = nova; st.orc.ars = ars;
+      $('gOrcValor').value = String(st.orc.valor).replace('.', ',');
+      syncInicial(); salvar(); render();
+    };
     $('gValor').oninput = previa; $('gMoeda').onchange = previa;
     $('cValor').oninput = render; $('cDe').onchange = render;
     $('gCotEdit').oninput = function (e) {
