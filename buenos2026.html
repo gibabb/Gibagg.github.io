@@ -67,6 +67,10 @@
   .periodo .rotulo { color: var(--suave); font-size: .85rem; font-weight: 600; }
   ul.check { list-style: none; padding: 0; margin: 0; }
   ul.check li { padding: 6px 0; border-bottom: 1px dashed var(--borda); }
+  .aviso-cartoes { border-left: 4px solid #e9b949; }
+  .aviso-cartoes th { text-align: left; width: 1%; white-space: nowrap; padding-right: 10px; }
+  .st-ok { display: inline-block; background: #e3f4e8; color: #1d6b3a; font-weight: 700; border-radius: 999px; padding: 1px 8px; margin-right: 4px; font-size: .85rem; }
+  .st-pend { display: inline-block; background: #fdecea; color: #b3261e; font-weight: 700; border-radius: 999px; padding: 1px 8px; font-size: .85rem; }
   ul.check li::before { content: "☐  "; color: var(--azul); }
   .abas { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 4px; -webkit-overflow-scrolling: touch; }
   .aba { flex: 0 0 auto; border: 1px solid var(--borda); background: #fff; border-radius: 10px; padding: 6px 10px; cursor: pointer; font: inherit; color: var(--azul-escuro); text-align: center; line-height: 1.15; }
@@ -632,6 +636,15 @@
 
   <section id="checklist">
     <h2>Checklist antes de viajar</h2>
+    <div class="card aviso-cartoes">
+      <strong>💳 Aviso de viagem nos cartões</strong>
+      <table>
+        <tr><th>Gilberto</th><td><span class="st-ok">✅ Feito</span> Bradesco, XP, Inter e Itaú</td></tr>
+        <tr><th>Wilisa</th><td><span class="st-pend">⏳ Falta fazer</span></td></tr>
+        <tr><th>Ana Letícia</th><td><span class="st-pend">⏳ Falta fazer</span></td></tr>
+      </table>
+      <p class="obs">Avisar o banco de cada cartão que vai ser usado fora do Brasil (26/12 a 02/01, Argentina e Uruguai), pelo app do banco, para o cartão não ser bloqueado na viagem.</p>
+    </div>
     <div class="card">
       <ul class="check">
         <li>Documentos de todos (RG recente ou passaporte) — valem para Argentina e Uruguai</li>
@@ -644,7 +657,7 @@
         <li>Reservar mesa para jantar no Uptown (30/12, 20:00, 3 pessoas): noite do aniversário</li><li>Reservar o jantar no El Preferido de Palermo (26/12, 20:30, 3 pessoas)</li><li>Reservar o jantar no Sorrento de Puerto Madero (28/12, 19:30, 3 pessoas)</li>
         <li>Reservas: Salón 1923 (27, 19:15), Florería Atlántico (29, 19:30)</li>
         <li>Seguro viagem</li>
-        <li>Cartões habilitados para uso no exterior</li>
+        <li>Aviso de viagem nos cartões: Gilberto ✅ feito · Wilisa e Ana Letícia ⏳ falta (ver quadro acima)</li>
         <li>Chip / eSIM ou plano de roaming</li>
         <li>Colocar o cartão Wise no Apple Pay/Google Pay de cada um (metrô por aproximação, um cartão por pessoa)</li>
         <li>Reservas e tickets salvos offline</li>
