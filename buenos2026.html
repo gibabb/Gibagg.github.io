@@ -588,6 +588,7 @@
 
     <div class="card">
       <strong>🧾 Lançamentos</strong>
+      <div id="gDemo"></div>
       <div id="gLista"></div>
       <div class="g-linha" style="margin-top:12px">
         <button class="g-btn g-sec" id="gExpJson" type="button">Salvar backup</button>
@@ -805,7 +806,17 @@
     // v11: folga (imprevistos e folga, US$ 533) fica guardada; o teto diário não conta com ela
     if (st.orc.reservaArs == null) st.orc.reservaArs = 863000;
     if (['ARS', 'USD', 'BRL'].indexOf(st.orc.moeda) < 0) { st.orc.valor = Math.round(st.orc.valor / st.cot[st.orc.moeda] * st.cot.ARS); st.orc.moeda = 'ARS'; }
-    syncInicial(); if (st.v < 11) st.v = 11; salvar();
+    // v12: dados de exemplo (fictícios) para ilustrar um dia dentro do teto e outro 15% acima; removíveis pelo botão
+    if (st.v < 12) {
+      [['2026-12-26', 'Transporte', 'Uber até Palermo Soho', 25000], ['2026-12-26', 'Alimentação', 'Almoço no Burger Joint', 68000],
+       ['2026-12-26', 'Alimentação', "Sorvete no Lucciano's", 18000], ['2026-12-26', 'Alimentação', 'Jantar no El Preferido', 99000],
+       ['2026-12-27', 'Alimentação', 'Lanche na feira de San Telmo', 42000], ['2026-12-27', 'Alimentação', 'Café no Las Violetas', 61000],
+       ['2026-12-27', 'Transporte', 'Uber até Almagro', 14000], ['2026-12-27', 'Alimentação', 'Tapas no Salón 1923', 194850]
+      ].forEach(function (x, k) {
+        st.gastos.push({ id: 900000 + k, demo: true, data: x[0], cat: x[1], desc: '[exemplo] ' + x[2], pag: 'Wise', valor: x[3], moeda: 'ARS', usd: x[3] / st.cot.ARS, cot: st.cot.ARS });
+      });
+    }
+    syncInicial(); if (st.v < 12) st.v = 12; salvar();
 
     function ler() { try { var s = localStorage.getItem(CHAVE); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
     function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch (e) {} }
@@ -945,7 +956,7 @@
       function desvio(u) {
         var v = u * st.cot[base], dif = v - tetoDia;
         if (!u) return '<td class="num s-zero">—</td>';
-        if (dif > 0.5) { acima++; return '<td class="num neg" title="' + refs(dif, base) + '">+' + fmt(dif, base) + '</td>'; }
+        if (dif > 0.5) { acima++; return '<td class="num neg" title="' + refs(dif, base) + '">+' + fmt(dif, base) + '<br><small>+' + (tetoDia > 0 ? Math.round(dif / tetoDia * 100) : 100) + '%</small></td>'; }
         return '<td class="num ok-teto">✓</td>';
       }
       var linhas = '<tr><th>Dia</th>' + cols.map(function (m) { return '<th style="text-align:right">' + SIMB[m] + '</th>'; }).join('') + '<th style="text-align:right" title="Quanto passou do teto do dia">Desvio</th></tr>';
@@ -956,6 +967,9 @@
       linhas += '<tr><td colspan="' + (cols.length + 2) + '" class="s-sub">Teto por dia: ' + fmt(tetoDia, base) + ' (' + refs(tetoDia, base) + '), o orçamento sem a folga dividido pelos ' + DIAS.length + ' dias</td></tr>';
       $('gDias').innerHTML = linhas;
 
+      var nDemo = st.gastos.filter(function (g) { return g.demo; }).length;
+      $('gDemo').innerHTML = nDemo ? '<p class="obs">🧪 Há ' + nDemo + ' gastos fictícios de exemplo (26 e 27/12). <button type="button" id="gDemoDel" class="mapa-abrir">Remover dados de exemplo</button></p>' : '';
+      if (nDemo) $('gDemoDel').onclick = function () { st.gastos = st.gastos.filter(function (g) { return !g.demo; }); salvar(); render(); };
       var lista = st.gastos.slice().sort(function (a, b) { return a.data < b.data ? 1 : a.data > b.data ? -1 : b.id - a.id; });
       $('gLista').innerHTML = lista.length ? lista.map(function (g) {
         var dd = g.data.split('-');
