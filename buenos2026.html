@@ -189,6 +189,25 @@
   #gDias td.neg { color: #b3261e; font-weight: 700; }
   .dia-nav { display: inline-flex; gap: 6px; margin-left: 6px; flex-wrap: wrap; vertical-align: top; }
   .dia-nav-btn { padding: 6px 12px; border-radius: 999px; background: #eaf2fb; color: var(--azul-escuro); font-weight: 700; font-size: .85rem; border: 1px solid #c3d6ec; cursor: pointer; margin-bottom: 6px; }
+  .cl-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .cl-dia { border-top: 1px dashed var(--borda); padding: 10px 0; }
+  .cl-dia:first-child { border-top: 0; }
+  .cl-cab { display: flex; align-items: center; gap: 10px; }
+  .cl-ico { font-size: 30px; line-height: 1; width: 40px; text-align: center; }
+  .cl-cab b { display: block; }
+  .cl-cab small { color: var(--suave); font-size: .8rem; }
+  .cl-temp { margin-left: auto; text-align: right; font-weight: 700; white-space: nowrap; }
+  .cl-temp small { display: block; font-weight: 400; }
+  .cl-chuva { margin: 6px 0 4px 50px; font-size: .88rem; }
+  .cl-chuva.sim { color: #1a5fa8; font-weight: 600; }
+  .cl-chuva.nao { color: #1d6b3a; }
+  .cl-curva { margin-left: 50px; }
+  .cl-curva svg { width: 100%; height: auto; display: block; }
+  .cl-tag { display: inline-block; font-size: .7rem; padding: 1px 6px; border-radius: 999px; background: #eef1f5; color: #556; margin-left: 4px; vertical-align: 1px; font-weight: 600; }
+  .cl-tag.longe { background: #fff4d6; color: #7a4b00; }
+  .cl-colonia { margin: 6px 0 0 50px; padding: 8px 10px; border-radius: 10px; background: #f3f7fc; }
+  .cl-colonia .cl-chuva, .cl-colonia .cl-curva { margin-left: 0; }
+  @media (max-width: 420px) { .cl-chuva, .cl-curva, .cl-colonia { margin-left: 0; } }
   .mapa-dia { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--borda); }
   .mapa-abrir { display: inline-block; padding: 6px 12px; border-radius: 999px; background: #e8f1ea; color: #1d6b3a; font-weight: 700; font-size: .85rem; border: 1px solid #b9d9c3; margin-bottom: 6px; }
   .mapa-box { position: relative; height: 280px; overflow: hidden; border-radius: 10px; background: #dfe7ee; border: 1px solid #c9d6e2; touch-action: pan-y; }
@@ -243,6 +262,7 @@
   <a href="#orcamento">Orçamento</a>
   <a href="#gastos">Gastos</a>
   <a href="#checklist">Checklist</a>
+  <a href="#clima">Clima</a>
   <a href="#notas">Notas</a>
   </div>
 </nav>
@@ -679,6 +699,18 @@
         <li>Reservas e tickets salvos offline</li>
         <li>Roupas de verão + traje para o Réveillon</li>
       </ul>
+    </div>
+  </section>
+
+  <section id="clima">
+    <h2>Clima</h2>
+    <div class="card">
+      <div class="cl-topo">
+        <span id="clStatus" class="obs">Carregando a previsão…</span>
+        <button type="button" class="g-btn g-sec" id="clAtualizar">🔄 Atualizar previsão</button>
+      </div>
+      <div id="clDias"></div>
+      <p class="obs">Fonte: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (serviço aberto, sem cadastro). A previsão hora a hora alcança 16 dias à frente; para as datas ainda fora desse alcance, aparece como o tempo costuma ser nessa data (últimos 10 anos), e a previsão entra sozinha quando ficar disponível. Previsões com mais de uma semana de antecedência mudam bastante: atualize perto da data.</p>
     </div>
   </section>
 
@@ -1395,6 +1427,173 @@
     if (bt) bt.insertAdjacentElement('afterend', nav); else linha.insertBefore(nav, linha.firstChild);
     nav.addEventListener('click', function (e) { var b = e.target.closest('.dia-nav-btn'); if (b) ir(+b.dataset.k); });
   });
+})();
+</script>
+
+<script>
+// clima: previsão da Open-Meteo (aberta, sem chave), com cache no aparelho e botão de atualizar
+(function () {
+  var DIAS = ['2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02'];
+  var SEM = ['dom','seg','ter','qua','qui','sex','sáb'];
+  var LOCAIS = {
+    ba: { nome: 'Buenos Aires', lat: -34.6037, lon: -58.3816, tz: 'America/Argentina/Buenos_Aires', dias: DIAS },
+    co: { nome: 'Colonia del Sacramento', lat: -34.4626, lon: -57.8400, tz: 'America/Montevideo', dias: ['2026-12-28'] }
+  };
+  var CHAVE = 'viagemBA2026_clima', VALIDADE = 3 * 3600 * 1000, cache = null;
+  try { cache = JSON.parse(localStorage.getItem(CHAVE)); } catch (e) {}
+  function $(i) { return document.getElementById(i); }
+  function ico(c, dia) {
+    if (c == null) return '❔';
+    if (c === 0) return dia === false ? '🌙' : '☀️';
+    if (c === 1) return dia === false ? '🌙' : '🌤️';
+    if (c === 2) return '⛅'; if (c === 3) return '☁️';
+    if (c === 45 || c === 48) return '🌫️';
+    if (c >= 51 && c <= 57) return '🌦️';
+    if (c >= 61 && c <= 67) return '🌧️';
+    if (c >= 71 && c <= 77) return '❄️';
+    if (c >= 80 && c <= 82) return '🌦️';
+    if (c >= 95) return '⛈️';
+    return '☁️';
+  }
+  function txt(c) {
+    if (c == null) return '';
+    if (c <= 1) return 'Sol'; if (c === 2) return 'Sol entre nuvens'; if (c === 3) return 'Nublado';
+    if (c === 45 || c === 48) return 'Neblina'; if (c >= 51 && c <= 57) return 'Garoa';
+    if (c >= 61 && c <= 67) return 'Chuva'; if (c >= 80 && c <= 82) return 'Pancadas de chuva'; if (c >= 95) return 'Trovoadas';
+    return 'Nublado';
+  }
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function rotulo(d) { var p = d.split('-'), dt = new Date(+p[0], +p[1] - 1, +p[2]); return SEM[dt.getDay()] + ', ' + p[2] + '/' + p[1]; }
+  function getJson(u) { return fetch(u).then(function (r) { return r.json().then(function (d) { if (!r.ok || d.error) throw new Error(d.reason || r.status); return d; }); }); }
+
+  function previsao(L) {
+    return getJson('https://api.open-meteo.com/v1/forecast?latitude=' + L.lat + '&longitude=' + L.lon +
+      '&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,is_day' +
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum' +
+      '&timezone=' + encodeURIComponent(L.tz) + '&forecast_days=16');
+  }
+  // como costuma ser: últimos 10 anos, mesmas datas (arquivo histórico da Open-Meteo)
+  function normal(L) {
+    var ano = new Date().getFullYear() - 1;
+    return getJson('https://archive-api.open-meteo.com/v1/archive?latitude=' + L.lat + '&longitude=' + L.lon +
+      '&start_date=' + (ano - 10) + '-12-20&end_date=' + ano + '-01-08' +
+      '&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=' + encodeURIComponent(L.tz)).then(function (d) {
+      var out = {};
+      L.dias.forEach(function (dia) {
+        var md = dia.slice(5), mx = [], mn = [], chuva = 0, n = 0;
+        d.daily.time.forEach(function (t, i) {
+          if (t.slice(5) !== md || d.daily.temperature_2m_max[i] == null) return;
+          n++; mx.push(d.daily.temperature_2m_max[i]); mn.push(d.daily.temperature_2m_min[i]);
+          if ((d.daily.precipitation_sum[i] || 0) >= 1) chuva++;
+        });
+        if (n) out[dia] = { n: n, chuva: chuva, max: mx.reduce(function (a, b) { return a + b; }, 0) / n, min: mn.reduce(function (a, b) { return a + b; }, 0) / n };
+      });
+      return out;
+    });
+  }
+  function resumir(L, d) {
+    var out = {};
+    if (!d || !d.daily) return out;
+    L.dias.forEach(function (dia) {
+      var k = d.daily.time.indexOf(dia); if (k < 0) return;
+      var horas = [];
+      d.hourly.time.forEach(function (t, i) {
+        if (t.slice(0, 10) !== dia) return;
+        horas.push({ h: +t.slice(11, 13), p: d.hourly.precipitation_probability[i], mm: d.hourly.precipitation[i], c: d.hourly.weather_code[i], dia: d.hourly.is_day[i] === 1, t: d.hourly.temperature_2m[i] });
+      });
+      out[dia] = { c: d.daily.weather_code[k], max: d.daily.temperature_2m_max[k], min: d.daily.temperature_2m_min[k], pmax: d.daily.precipitation_probability_max[k], mm: d.daily.precipitation_sum[k], horas: horas };
+    });
+    return out;
+  }
+  function faixasChuva(horas) {
+    var f = [], cur = null;
+    horas.forEach(function (x) {
+      var molha = (x.p != null && x.p >= 40) || (x.mm || 0) >= 0.3;
+      if (molha) { if (!cur) { cur = { de: x.h, ate: x.h + 1, pmax: x.p || 0 }; f.push(cur); } else { cur.ate = x.h + 1; cur.pmax = Math.max(cur.pmax, x.p || 0); } }
+      else cur = null;
+    });
+    return f;
+  }
+  function periodo(h) { return h < 6 ? 'madrugada' : h < 12 ? 'manhã' : h < 18 ? 'tarde' : 'noite'; }
+  function curva(horas) {
+    if (!horas.length) return '';
+    var W = 360, H = 110, bw = W / 24, base = 94, topo = 62, svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Temperatura e chance de chuva hora a hora">';
+    for (var g = 0; g <= 24; g += 6) svg += '<line x1="' + (g * bw) + '" y1="16" x2="' + (g * bw) + '" y2="' + base + '" stroke="#e3e8ef" stroke-width="1"/>' + '<text x="' + Math.min(W - 8, Math.max(8, g * bw)) + '" y="' + (base + 13) + '" font-size="9" text-anchor="middle" fill="#778">' + (g === 24 ? '24h' : g + 'h') + '</text>';
+    // chuva: barras na parte de baixo
+    horas.forEach(function (x) {
+      var p = x.p || 0, hgt = Math.max(1, p / 100 * (base - topo)), cor = p >= 60 ? '#1a5fa8' : p >= 40 ? '#4a8fd6' : p >= 20 ? '#a9c9ec' : '#e3edf8';
+      svg += '<rect x="' + (x.h * bw + 1).toFixed(1) + '" y="' + (base - hgt).toFixed(1) + '" width="' + (bw - 2).toFixed(1) + '" height="' + hgt.toFixed(1) + '" rx="2" fill="' + cor + '"><title>' + x.h + 'h: ' + p + '% de chance de chuva' + (x.mm ? ', ' + x.mm + ' mm' : '') + ' · ' + Math.round(x.t) + '°C</title></rect>';
+    });
+    // temperatura: linha laranja na faixa do meio, com o valor a cada 3 horas
+    var ts = horas.map(function (x) { return x.t; }).filter(function (v) { return v != null; });
+    if (ts.length) {
+      var tmx = Math.max.apply(null, ts), tmn = Math.min.apply(null, ts), y0 = 30, y1 = 54;
+      function ty(v) { return tmx === tmn ? (y0 + y1) / 2 : y1 - (v - tmn) / (tmx - tmn) * (y1 - y0); }
+      svg += '<polyline fill="none" stroke="#e08a1e" stroke-width="2" points="' + horas.filter(function (x) { return x.t != null; }).map(function (x) { return (x.h * bw + bw / 2).toFixed(1) + ',' + ty(x.t).toFixed(1); }).join(' ') + '"/>';
+      [3, 6, 9, 12, 15, 18, 21].forEach(function (h) {
+        var x = horas.filter(function (y) { return y.h === h; })[0]; if (!x || x.t == null) return;
+        var cx = h * bw + bw / 2, cy = ty(x.t);
+        svg += '<circle cx="' + cx + '" cy="' + cy.toFixed(1) + '" r="2.5" fill="#e08a1e"/><text x="' + cx + '" y="' + (cy - 5).toFixed(1) + '" font-size="9" font-weight="700" text-anchor="middle" fill="#a85f0a">' + Math.round(x.t) + '°</text>';
+      });
+    }
+    [3, 9, 15, 21].forEach(function (h) { var x = horas.filter(function (y) { return y.h === h; })[0]; if (x) svg += '<text x="' + (h * bw + bw / 2) + '" y="12" font-size="11" text-anchor="middle">' + ico(x.c, x.dia) + '</text>'; });
+    return svg + '</svg><small class="obs"><span style="color:#e08a1e">━</span> temperatura ao longo do dia · <span style="color:#1a5fa8">▮</span> chance de chuva em cada hora (mais escuro, mais provável)</small>';
+  }
+  function bloco(dia, f, nml, hoje) {
+    var dist = Math.round((new Date(dia + 'T12:00') - new Date(hoje + 'T12:00')) / 864e5);
+    if (f) {
+      var fx = faixasChuva(f.horas), chuva;
+      if (fx.length) chuva = '<div class="cl-chuva sim">🌧️ Chuva provável ' + fx.map(function (x) { return 'das ' + x.de + 'h às ' + x.ate + 'h (' + periodo(x.de) + ', até ' + x.pmax + '%)'; }).join(' e ') + '</div>';
+      else chuva = '<div class="cl-chuva nao">☀️ Sem chuva prevista' + (f.pmax ? ' (chance máxima de ' + f.pmax + '%)' : '') + '</div>';
+      return { ico: ico(f.c), tit: txt(f.c), tag: dist > 7 ? '<span class="cl-tag longe">previsão de longo prazo</span>' : '<span class="cl-tag">previsão</span>',
+        temp: Math.round(f.max) + '° <small>mín ' + Math.round(f.min) + '°</small>', corpo: chuva + '<div class="cl-curva">' + curva(f.horas) + '</div>' };
+    }
+    if (nml) {
+      var pc = Math.round(nml.chuva / nml.n * 100);
+      return { ico: pc >= 50 ? '🌦️' : '🌤️', tit: 'Como costuma ser', tag: '<span class="cl-tag">previsão sai a partir de ' + rotulo(iso(new Date(new Date(dia + 'T12:00') - 15 * 864e5))) + '</span>',
+        temp: Math.round(nml.max) + '° <small>mín ' + Math.round(nml.min) + '°</small>',
+        corpo: '<div class="cl-chuva ' + (pc >= 50 ? 'sim' : 'nao') + '">Choveu nessa data em ' + nml.chuva + ' dos últimos ' + nml.n + ' anos (' + pc + '%)</div>' };
+    }
+    return { ico: '❔', tit: 'Sem dados ainda', tag: '', temp: '', corpo: '<div class="cl-chuva">Toque em “Atualizar previsão” com internet.</div>' };
+  }
+  function desenhar() {
+    var hoje = iso(new Date()), html = '';
+    if (!cache) { $('clDias').innerHTML = ''; return; }
+    DIAS.forEach(function (dia) {
+      var b = bloco(dia, cache.prev.ba[dia], cache.norm.ba[dia], hoje);
+      html += '<div class="cl-dia" data-dia="' + dia + '"><div class="cl-cab"><span class="cl-ico">' + b.ico + '</span><div><b>' + rotulo(dia) + ' · Buenos Aires' + b.tag + '</b><small>' + b.tit + '</small></div><div class="cl-temp">' + b.temp + '</div></div>' + b.corpo;
+      if (LOCAIS.co.dias.indexOf(dia) >= 0) {
+        var c = bloco(dia, cache.prev.co[dia], cache.norm.co[dia], hoje);
+        html += '<div class="cl-colonia"><div class="cl-cab"><span class="cl-ico">' + c.ico + '</span><div><b>🇺🇾 Colonia del Sacramento' + c.tag + '</b><small>' + c.tit + '</small></div><div class="cl-temp">' + c.temp + '</div></div>' + c.corpo + '</div>';
+      }
+      html += '</div>';
+    });
+    $('clDias').innerHTML = html;
+    var em = new Date(cache.em);
+    $('clStatus').textContent = 'Atualizado em ' + em.toLocaleDateString('pt-BR') + ' às ' + em.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  }
+  var rodando = false;
+  function atualizar(forcar) {
+    if (rodando) return;
+    if (!forcar && cache && Date.now() - cache.em < VALIDADE) { desenhar(); return; }
+    rodando = true; $('clStatus').textContent = 'Buscando a previsão…'; $('clAtualizar').disabled = true;
+    var precisaNormal = !cache || !cache.norm || Date.now() - (cache.normEm || 0) > 30 * 864e5;
+    Promise.all([previsao(LOCAIS.ba), previsao(LOCAIS.co),
+      precisaNormal ? normal(LOCAIS.ba) : Promise.resolve(cache.norm.ba), precisaNormal ? normal(LOCAIS.co) : Promise.resolve(cache.norm.co)])
+      .then(function (r) {
+        cache = { em: Date.now(), normEm: precisaNormal ? Date.now() : cache.normEm, prev: { ba: resumir(LOCAIS.ba, r[0]), co: resumir(LOCAIS.co, r[1]) }, norm: { ba: r[2], co: r[3] } };
+        try { localStorage.setItem(CHAVE, JSON.stringify(cache)); } catch (e) {}
+        desenhar();
+      })
+      .catch(function (e) {
+        desenhar();
+        $('clStatus').textContent = 'Não deu para atualizar agora (' + (e && e.message || 'sem conexão') + ')' + (cache ? '; mostrando a última previsão salva.' : '.');
+      })
+      .then(function () { rodando = false; $('clAtualizar').disabled = false; });
+  }
+  $('clAtualizar').addEventListener('click', function () { atualizar(true); });
+  if (cache) desenhar();
+  atualizar(false);
 })();
 </script>
 </body>
