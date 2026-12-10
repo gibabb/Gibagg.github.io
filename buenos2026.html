@@ -239,6 +239,29 @@
   .an-acoes button { border: 1px solid var(--borda); background: #fff; border-radius: 8px; padding: 3px 7px; cursor: pointer; font-size: .85rem; }
   a.tel { white-space: nowrap; font-weight: 600; }
   .preco { display: inline-block; font-size: .78rem; font-weight: 600; color: #1d6b3a; background: #e8f5ec; border-radius: 999px; padding: 0 7px; margin-left: 2px; white-space: nowrap; }
+  /* abas agrupadas: atalhos para as partes de cada grupo e separador leve entre elas */
+  .sub-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 12px; }
+  .sub-nav a { font-size: .8rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #eaf2fb; color: var(--azul-escuro); text-decoration: none; border: 1px solid #c3d6ec; }
+  .sub-nav a.atual { background: var(--azul-escuro); color: #fff; border-color: var(--azul-escuro); }
+  main > section.sub { margin-top: 26px; padding-top: 18px; }
+  main > section.sub::before { height: 0; background: none; box-shadow: none; border-top: 2px dashed #c9d6e2; border-radius: 0; }
+  main > section.sub::after { content: none; }
+  .cl-no-dia { margin: 0 0 10px; padding: 8px 10px; border-radius: 10px; background: #f3f7fc; border: 1px solid #dfe8f3; }
+  .cl-no-dia .cl-chuva, .cl-no-dia .cl-curva { margin-left: 0; }
+  .cl-no-dia .cl-mais { font-size: .78rem; }
+  /* menu de 6 abas: no celular, ícone em cima e nome embaixo, para caber sem rolar */
+  @media (max-width: 600px) {
+    .nav-in { display: flex; justify-content: space-between; width: auto; gap: 2px; padding: 0 4px; }
+    nav a { position: relative; display: inline-flex; flex-direction: column; align-items: center; flex: 1 1 0; margin: 0; padding: 4px 2px; font-size: .66rem; line-height: 1.15; border-radius: 10px; }
+    nav a .nav-ico { font-size: 1.15rem; margin: 0 0 1px; }
+    nav a .farol { position: absolute; top: 3px; right: 8px; width: 9px; height: 9px; margin: 0; }
+  }
+  /* celular: nada passa da largura da tela (códigos e links longos quebram) */
+  @media (max-width: 600px) {
+    .preco, a.tel { white-space: normal; }
+    .card td, .card th { overflow-wrap: anywhere; }
+    .card { overflow-x: auto; }
+  }
   .farol { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0,0,0,.12); }
   .farol.verde { background: #2e9e4f; } .farol.amarelo { background: #f2b705; } .farol.vermelho { background: #d93025; }
   .mapa-dia { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--borda); }
@@ -289,15 +312,9 @@
   <div class="nav-in">
   <a href="#resumo"><span class="nav-ico">📋</span>Resumo</a>
   <a href="#roteiro"><span class="nav-ico">🗺️</span>Roteiro</a>
-  <a href="#gastos" id="navGastos"><span class="nav-ico">💳</span><span class="farol" id="farol" hidden></span>Gastos</a>
-  <a href="#orcamento"><span class="nav-ico">💰</span>Orçamento</a>
-  <a href="#voos"><span class="nav-ico">✈️</span>Voos</a>
-  <a href="#hospedagem"><span class="nav-ico">🏨</span>Hospedagem</a>
-  <a href="#seguros"><span class="nav-ico">🛡️</span>Seguros</a>
-  <a href="#tickets"><span class="nav-ico">🎟️</span>Tickets e Reservas</a>
+  <a href="#gastos" id="navGastos"><span class="nav-ico">💰</span><span class="farol" id="farol" hidden></span>Dinheiro</a>
+  <a href="#voos"><span class="nav-ico">🧳</span>Reservas</a>
   <a href="#checklist"><span class="nav-ico">✅</span>Checklist</a>
-  <a href="#clima"><span class="nav-ico">⛅</span>Clima</a>
-  <a href="#contatos"><span class="nav-ico">📞</span>Contatos</a>
   <a href="#notas"><span class="nav-ico">📝</span>Notas</a>
   </div>
 </nav>
@@ -322,6 +339,7 @@
 
   <section id="roteiro">
     <h2>Roteiro dia a dia</h2>
+    <div class="sub-nav"><a href="#roteiro" class="atual">🗺️ Dia a dia</a><a href="#clima">⛅ Clima</a></div>
     <div class="abas" id="abasDias" role="tablist"></div>
 
     <div class="dia">
@@ -432,8 +450,22 @@
     </div>
   </section>
 
+  <section id="clima" class="sub">
+    <h2>Clima</h2>
+    <div class="sub-nav"><a href="#roteiro">🗺️ Dia a dia</a><a href="#clima" class="atual">⛅ Clima</a></div>
+    <div class="card">
+      <div class="cl-topo">
+        <span id="clStatus" class="obs">Carregando a previsão…</span>
+        <button type="button" class="g-btn g-sec" id="clAtualizar">🔄 Atualizar previsão</button>
+      </div>
+      <div id="clDias"></div>
+      <p class="obs">Fonte: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (serviço aberto, sem cadastro). A previsão hora a hora alcança 16 dias à frente; para as datas ainda fora desse alcance, aparece como o tempo costuma ser nessa data (últimos 10 anos), e a previsão entra sozinha quando ficar disponível. Previsões com mais de uma semana de antecedência mudam bastante: atualize perto da data.</p>
+    </div>
+  </section>
+
   <section id="gastos">
     <h2>Controle de gastos</h2>
+    <div class="sub-nav"><a href="#gastos" class="atual">💳 Gastos</a><a href="#orcamento">💰 Orçamento</a></div>
 
     <div class="card">
       <strong>💰 Orçamento</strong>
@@ -554,8 +586,9 @@
 
   </section>
 
-  <section id="orcamento">
+  <section id="orcamento" class="sub">
     <h2>Orçamento</h2>
+    <div class="sub-nav"><a href="#gastos">💳 Gastos</a><a href="#orcamento" class="atual">💰 Orçamento</a></div>
     <div class="card">
       <strong>Pacote Decolar (voos + hotel, 3 pessoas)</strong>
       <table>
@@ -607,6 +640,7 @@
 
   <section id="voos">
     <h2>Voos · Gol</h2>
+    <div class="sub-nav"><a href="#voos" class="atual">✈️ Voos</a><a href="#hospedagem">🏨 Hotel</a><a href="#seguros">🛡️ Seguro</a><a href="#tickets">🎟️ Tickets</a></div>
     <div class="grid2">
       <div class="card">
         <strong>✈️ Ida · sáb, 26/12/2026</strong>
@@ -644,8 +678,9 @@
     </div>
   </section>
 
-  <section id="hospedagem">
+  <section id="hospedagem" class="sub">
     <h2>Hospedagem</h2>
+    <div class="sub-nav"><a href="#voos">✈️ Voos</a><a href="#hospedagem" class="atual">🏨 Hotel</a><a href="#seguros">🛡️ Seguro</a><a href="#tickets">🎟️ Tickets</a></div>
     <div class="card">
       <strong>🏨 Ker San Telmo Hotel ★★★★</strong>
       <table>
@@ -662,8 +697,9 @@
     </div>
   </section>
 
-  <section id="seguros">
+  <section id="seguros" class="sub">
     <h2>Seguros</h2>
+    <div class="sub-nav"><a href="#voos">✈️ Voos</a><a href="#hospedagem">🏨 Hotel</a><a href="#seguros" class="atual">🛡️ Seguro</a><a href="#tickets">🎟️ Tickets</a></div>
     <div class="card">
       <strong>🛡️ Apólices · seguro viagem dos 3</strong>
       <table>
@@ -714,8 +750,9 @@
     </div>
   </section>
 
-  <section id="tickets">
+  <section id="tickets" class="sub">
     <h2>Tickets e Reservas</h2>
+    <div class="sub-nav"><a href="#voos">✈️ Voos</a><a href="#hospedagem">🏨 Hotel</a><a href="#seguros">🛡️ Seguro</a><a href="#tickets" class="atual">🎟️ Tickets</a></div>
     <div class="card">
       <strong>🚢 Buquebus · seg, 28/12/2026 · Buenos Aires ⇄ Colonia</strong>
       <table>
@@ -777,40 +814,9 @@
     </div>
   </section>
 
-  <section id="clima">
-    <h2>Clima</h2>
-    <div class="card">
-      <div class="cl-topo">
-        <span id="clStatus" class="obs">Carregando a previsão…</span>
-        <button type="button" class="g-btn g-sec" id="clAtualizar">🔄 Atualizar previsão</button>
-      </div>
-      <div id="clDias"></div>
-      <p class="obs">Fonte: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (serviço aberto, sem cadastro). A previsão hora a hora alcança 16 dias à frente; para as datas ainda fora desse alcance, aparece como o tempo costuma ser nessa data (últimos 10 anos), e a previsão entra sozinha quando ficar disponível. Previsões com mais de uma semana de antecedência mudam bastante: atualize perto da data.</p>
-    </div>
-  </section>
-
-  <section id="contatos">
-    <h2>Contatos úteis</h2>
-    <div class="card">
-      <table>
-        <tr><th>Tipo</th><th>Nome</th><th>Telefone / info</th></tr>
-        <tr><td>Hotel</td><td>Ker San Telmo Hotel</td><td>Av. Paseo Colón, 455 · <a href="https://www.google.com/maps/search/?api=1&query=Ker+San+Telmo+Hotel+Av.+Paseo+Colon+455+Buenos+Aires" target="_blank" rel="noopener">📍 mapa</a><br><a class="tel" href="tel:+541152774600">📞 +54 11 5277-4600</a></td></tr>
-        <tr><td>Agência</td><td>Decolar</td><td>App Decolar · Minhas Viagens · reserva 593352400</td></tr>
-        <tr><td>Barco</td><td>Buquebus</td><td>www.buquebus.com · reserva B2602024044</td></tr>
-        <tr><td>Seguro viagem</td><td>My Travel Assist · MTA 120 (<a href="#seguros">ver Seguros</a>)</td><td><a href="https://wa.me/551150399010" target="_blank" rel="noopener">💬 WhatsApp +55 11 5039-9010</a> · <a href="https://app.seguroviagem.srv.br/seu/" target="_blank" rel="noopener">Web App SEU</a></td></tr>
-        <tr><td>Transfer / táxi</td><td class="vazio">—</td><td class="vazio">—</td></tr>
-        <tr><td>Consulado do Brasil 🇦🇷</td><td>Consulado-Geral do Brasil em Buenos Aires</td><td>Carlos Pellegrini 1363, 5º andar (Retiro, perto do Obelisco) · <a href="https://www.google.com/maps/search/?api=1&query=Consulado+General+de+Brasil+Carlos+Pellegrini+1363+Buenos+Aires" target="_blank" rel="noopener">📍 mapa</a><br><a class="tel" href="tel:+541145156500">📞 +54 11 4515-6500</a> · <a href="https://www.gov.br/mre/pt-br/consulado-buenos-aires" target="_blank" rel="noopener">🌐 site</a></td></tr>
-        <tr><td>Consulado do Brasil 🇺🇾</td><td>Consulado-Geral do Brasil em Montevidéu (atende Colonia)</td><td>Convención 1343, 6º andar, Montevidéu · <a href="https://www.google.com/maps/search/?api=1&query=Consulado+General+de+Brasil+Convencion+1343+Montevideo" target="_blank" rel="noopener">📍 mapa</a><br><a class="tel" href="tel:+59829012024">📞 +598 2901 2024</a> · <a href="https://www.gov.br/mre/pt-br/consulado-montevideu" target="_blank" rel="noopener">🌐 site</a></td></tr>
-        <tr><td>Plantão consular 24h</td><td>Itamaraty (Brasília) · só emergências graves: acidente, prisão, desaparecimento, perda do passaporte com urgência</td><td><a class="tel" href="tel:+5561982600610">📞 +55 61 98260-0610</a> · <a href="https://wa.me/5561982600610" target="_blank" rel="noopener">💬 WhatsApp</a></td></tr>
-        <tr><td>Emergência 🇦🇷</td><td>Argentina</td><td><a class="tel" href="tel:911">🚓 911 polícia</a> · <a class="tel" href="tel:107">🚑 107 ambulância (SAME)</a> · <a class="tel" href="tel:100">🚒 100 bombeiros</a></td></tr>
-        <tr><td>Emergência 🇺🇾</td><td>Uruguai (Colonia, dia 28)</td><td><a class="tel" href="tel:911">🚨 911 polícia, ambulância e bombeiros</a></td></tr>
-      </table>
-      <p class="obs">📱 Toque no número para ligar. Os números já estão no formato internacional (+ código do país), que funciona com o celular brasileiro em roaming tanto na Argentina quanto no Uruguai; os de emergência (911, 107, 100) são discados direto. Ligações em roaming podem ser caras: quando houver Wi-Fi, prefira o WhatsApp.</p>
-    </div>
-  </section>
-
   <section id="notas">
     <h2>Notas e ideias</h2>
+    <div class="sub-nav"><a href="#notas" class="atual">📝 Notas e anotações</a><a href="#contatos">📞 Contatos</a></div>
     <div class="card" id="anot">
       <strong>✍️ Anotações, restaurantes e passeios a considerar</strong>
       <div class="an-form">
@@ -878,6 +884,27 @@
         <li>Atrações: US$ 60. Quase tudo no roteiro é grátis (feiras, igrejas, parques, Barrio Chino, cassino); pagos mesmo só o Farol e os museus de Colonia, mais gorjetas e extras.</li>
         <li>Imprevistos e folga: US$ 533 (o saldo inicial do Wise foi fixado em AR$ 3.032.400, US$ 393 acima da soma das categorias). Compras ficam fora do orçamento.</li>
       </ul>
+    </div>
+  </section>
+
+  <section id="contatos" class="sub">
+    <h2>Contatos úteis</h2>
+    <div class="sub-nav"><a href="#notas">📝 Notas e anotações</a><a href="#contatos" class="atual">📞 Contatos</a></div>
+    <div class="card">
+      <table>
+        <tr><th>Tipo</th><th>Nome</th><th>Telefone / info</th></tr>
+        <tr><td>Hotel</td><td>Ker San Telmo Hotel</td><td>Av. Paseo Colón, 455 · <a href="https://www.google.com/maps/search/?api=1&query=Ker+San+Telmo+Hotel+Av.+Paseo+Colon+455+Buenos+Aires" target="_blank" rel="noopener">📍 mapa</a><br><a class="tel" href="tel:+541152774600">📞 +54 11 5277-4600</a></td></tr>
+        <tr><td>Agência</td><td>Decolar</td><td>App Decolar · Minhas Viagens · reserva 593352400</td></tr>
+        <tr><td>Barco</td><td>Buquebus</td><td>www.buquebus.com · reserva B2602024044</td></tr>
+        <tr><td>Seguro viagem</td><td>My Travel Assist · MTA 120 (<a href="#seguros">ver Seguros</a>)</td><td><a href="https://wa.me/551150399010" target="_blank" rel="noopener">💬 WhatsApp +55 11 5039-9010</a> · <a href="https://app.seguroviagem.srv.br/seu/" target="_blank" rel="noopener">Web App SEU</a></td></tr>
+        <tr><td>Transfer / táxi</td><td class="vazio">—</td><td class="vazio">—</td></tr>
+        <tr><td>Consulado do Brasil 🇦🇷</td><td>Consulado-Geral do Brasil em Buenos Aires</td><td>Carlos Pellegrini 1363, 5º andar (Retiro, perto do Obelisco) · <a href="https://www.google.com/maps/search/?api=1&query=Consulado+General+de+Brasil+Carlos+Pellegrini+1363+Buenos+Aires" target="_blank" rel="noopener">📍 mapa</a><br><a class="tel" href="tel:+541145156500">📞 +54 11 4515-6500</a> · <a href="https://www.gov.br/mre/pt-br/consulado-buenos-aires" target="_blank" rel="noopener">🌐 site</a></td></tr>
+        <tr><td>Consulado do Brasil 🇺🇾</td><td>Consulado-Geral do Brasil em Montevidéu (atende Colonia)</td><td>Convención 1343, 6º andar, Montevidéu · <a href="https://www.google.com/maps/search/?api=1&query=Consulado+General+de+Brasil+Convencion+1343+Montevideo" target="_blank" rel="noopener">📍 mapa</a><br><a class="tel" href="tel:+59829012024">📞 +598 2901 2024</a> · <a href="https://www.gov.br/mre/pt-br/consulado-montevideu" target="_blank" rel="noopener">🌐 site</a></td></tr>
+        <tr><td>Plantão consular 24h</td><td>Itamaraty (Brasília) · só emergências graves: acidente, prisão, desaparecimento, perda do passaporte com urgência</td><td><a class="tel" href="tel:+5561982600610">📞 +55 61 98260-0610</a> · <a href="https://wa.me/5561982600610" target="_blank" rel="noopener">💬 WhatsApp</a></td></tr>
+        <tr><td>Emergência 🇦🇷</td><td>Argentina</td><td><a class="tel" href="tel:911">🚓 911 polícia</a> · <a class="tel" href="tel:107">🚑 107 ambulância (SAME)</a> · <a class="tel" href="tel:100">🚒 100 bombeiros</a></td></tr>
+        <tr><td>Emergência 🇺🇾</td><td>Uruguai (Colonia, dia 28)</td><td><a class="tel" href="tel:911">🚨 911 polícia, ambulância e bombeiros</a></td></tr>
+      </table>
+      <p class="obs">📱 Toque no número para ligar. Os números já estão no formato internacional (+ código do país), que funciona com o celular brasileiro em roaming tanto na Argentina quanto no Uruguai; os de emergência (911, 107, 100) são discados direto. Ligações em roaming podem ser caras: quando houver Wi-Fi, prefira o WhatsApp.</p>
     </div>
   </section>
 
@@ -1693,6 +1720,16 @@
       html += '</div>';
     });
     $('clDias').innerHTML = html;
+    // o mesmo bloco do tempo aparece no alto de cada dia do roteiro
+    var diasR = document.querySelectorAll('#roteiro .dia');
+    DIAS.forEach(function (dia, k) {
+      var d = diasR[k]; if (!d) return;
+      var corpo = d.querySelector('.dia-corpo'), box = corpo.querySelector('.cl-no-dia');
+      if (!box) { box = document.createElement('div'); box.className = 'cl-no-dia'; corpo.insertBefore(box, corpo.firstChild); }
+      var b = bloco(dia, cache.prev.ba[dia], cache.norm.ba[dia], hoje), extra = '';
+      if (LOCAIS.co.dias.indexOf(dia) >= 0) { var c = bloco(dia, cache.prev.co[dia], cache.norm.co[dia], hoje); extra = '<div class="cl-cab" style="margin-top:8px"><span class="cl-ico">' + c.ico + '</span><div><b>🇺🇾 Colonia' + c.tag + '</b><small>' + c.tit + '</small></div><div class="cl-temp">' + c.temp + '</div></div>' + c.corpo; }
+      box.innerHTML = '<div class="cl-cab"><span class="cl-ico">' + b.ico + '</span><div><b>Tempo em Buenos Aires' + b.tag + '</b><small>' + b.tit + '</small></div><div class="cl-temp">' + b.temp + '</div></div>' + b.corpo + extra + '<a class="cl-mais" href="#clima">⛅ ver o clima de todos os dias</a>';
+    });
     var em = new Date(cache.em);
     $('clStatus').textContent = 'Atualizado em ' + em.toLocaleDateString('pt-BR') + ' às ' + em.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
   }
