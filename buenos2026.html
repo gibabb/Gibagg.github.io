@@ -237,6 +237,7 @@
   .an-item textarea { width: 100%; box-sizing: border-box; min-height: 60px; margin-top: 4px; }
   .an-acoes { display: flex; gap: 4px; }
   .an-acoes button { border: 1px solid var(--borda); background: #fff; border-radius: 8px; padding: 3px 7px; cursor: pointer; font-size: .85rem; }
+  a.tel { white-space: nowrap; font-weight: 600; }
   .farol { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0,0,0,.12); }
   .farol.verde { background: #2e9e4f; } .farol.amarelo { background: #f2b705; } .farol.vermelho { background: #d93025; }
   .mapa-dia { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--borda); }
@@ -737,13 +738,17 @@
     <div class="card">
       <table>
         <tr><th>Tipo</th><th>Nome</th><th>Telefone / info</th></tr>
-        <tr><td>Hotel</td><td>Ker San Telmo Hotel</td><td>Av. Paseo Colón, 455</td></tr>
+        <tr><td>Hotel</td><td>Ker San Telmo Hotel</td><td>Av. Paseo Colón, 455 · <a href="https://www.google.com/maps/search/?api=1&query=Ker+San+Telmo+Hotel+Av.+Paseo+Colon+455+Buenos+Aires" target="_blank" rel="noopener">📍 mapa</a><br><a class="tel" href="tel:+541152774600">📞 +54 11 5277-4600</a></td></tr>
         <tr><td>Agência</td><td>Decolar</td><td>App Decolar · Minhas Viagens · reserva 593352400</td></tr>
         <tr><td>Barco</td><td>Buquebus</td><td>www.buquebus.com · reserva B2602024044</td></tr>
         <tr><td>Transfer / táxi</td><td class="vazio">—</td><td class="vazio">—</td></tr>
-        <tr><td>Consulado do Brasil</td><td class="vazio">—</td><td class="vazio">—</td></tr>
-        <tr><td>Emergência</td><td class="vazio">—</td><td class="vazio">—</td></tr>
+        <tr><td>Consulado do Brasil 🇦🇷</td><td>Consulado-Geral do Brasil em Buenos Aires</td><td>Carlos Pellegrini 1363, 5º andar (Retiro, perto do Obelisco) · <a href="https://www.google.com/maps/search/?api=1&query=Consulado+General+de+Brasil+Carlos+Pellegrini+1363+Buenos+Aires" target="_blank" rel="noopener">📍 mapa</a><br><a class="tel" href="tel:+541145156500">📞 +54 11 4515-6500</a> · <a href="https://www.gov.br/mre/pt-br/consulado-buenos-aires" target="_blank" rel="noopener">🌐 site</a></td></tr>
+        <tr><td>Consulado do Brasil 🇺🇾</td><td>Consulado-Geral do Brasil em Montevidéu (atende Colonia)</td><td>Convención 1343, 6º andar, Montevidéu · <a href="https://www.google.com/maps/search/?api=1&query=Consulado+General+de+Brasil+Convencion+1343+Montevideo" target="_blank" rel="noopener">📍 mapa</a><br><a class="tel" href="tel:+59829012024">📞 +598 2901 2024</a> · <a href="https://www.gov.br/mre/pt-br/consulado-montevideu" target="_blank" rel="noopener">🌐 site</a></td></tr>
+        <tr><td>Plantão consular 24h</td><td>Itamaraty (Brasília) · só emergências graves: acidente, prisão, desaparecimento, perda do passaporte com urgência</td><td><a class="tel" href="tel:+5561982600610">📞 +55 61 98260-0610</a> · <a href="https://wa.me/5561982600610" target="_blank" rel="noopener">💬 WhatsApp</a></td></tr>
+        <tr><td>Emergência 🇦🇷</td><td>Argentina</td><td><a class="tel" href="tel:911">🚓 911 polícia</a> · <a class="tel" href="tel:107">🚑 107 ambulância (SAME)</a> · <a class="tel" href="tel:100">🚒 100 bombeiros</a></td></tr>
+        <tr><td>Emergência 🇺🇾</td><td>Uruguai (Colonia, dia 28)</td><td><a class="tel" href="tel:911">🚨 911 polícia, ambulância e bombeiros</a></td></tr>
       </table>
+      <p class="obs">📱 Toque no número para ligar. Os números já estão no formato internacional (+ código do país), que funciona com o celular brasileiro em roaming tanto na Argentina quanto no Uruguai; os de emergência (911, 107, 100) são discados direto. Ligações em roaming podem ser caras: quando houver Wi-Fi, prefira o WhatsApp.</p>
     </div>
   </section>
 
