@@ -871,6 +871,11 @@
     function usar(k) { img.src = srcs[k]; bf.classList.toggle('on', k === 'foto'); bd.classList.toggle('on', k === 'desenho'); }
     bf.onclick = function () { usar('foto'); };
     bd.onclick = function () { usar('desenho'); };
+    // tocar na foto volta ao topo absoluto da página (Home)
+    img.style.cursor = 'pointer'; img.title = 'Voltar ao início'; img.setAttribute('role', 'link'); img.tabIndex = 0;
+    function inicio() { window.scrollTo({ top: 0, behavior: 'smooth' }); if (location.hash) history.replaceState(null, '', location.pathname + location.search); }
+    img.addEventListener('click', inicio);
+    img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inicio(); } });
   })();
 </script>
 
