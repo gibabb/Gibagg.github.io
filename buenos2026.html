@@ -31,12 +31,22 @@
   .hero p { margin: 6px 0 0; opacity: .9; }
   .datas { display: inline-flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
   .pill { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.35); padding: 6px 14px; border-radius: 999px; font-size: .9rem; }
-  nav { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--borda); overflow-x: auto; white-space: nowrap; padding: 10px 12px; }
+  nav { position: relative; z-index: 10; background: #fff; border-bottom: 1px solid var(--borda); overflow-x: auto; white-space: nowrap; padding: 10px 12px; }
   .nav-in { width: max-content; margin: 0 auto; }
   nav a { display: inline-block; margin-right: 6px; padding: 6px 12px; border-radius: 999px; background: var(--fundo); color: var(--azul-escuro); text-decoration: none; font-size: .85rem; font-weight: 600; }
   nav a:hover { background: var(--azul); color: #fff; }
   main { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
-  section { margin-bottom: 28px; scroll-margin-top: 60px; }
+  /* cabeçalho + menu congelados no topo; ao rolar, o cabeçalho encolhe para sobrar tela */
+  .mapa-box, .dia, #abasDias { scroll-margin-top: calc(var(--topo, 60px) + 8px); }
+  #topoFixo { position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  #topoFixo header .hero, #topoFixo header .foto-wrap, #topoFixo header h1 { transition: all .2s ease; }
+  #topoFixo.medindo, #topoFixo.medindo * { transition: none !important; }
+  #topoFixo.compacto .hero { padding: 6px 12px; gap: 10px; justify-content: flex-start; }
+  #topoFixo.compacto .foto-wrap { width: 52px; }
+  #topoFixo.compacto .foto-wrap img { border-width: 2px; border-radius: 8px; }
+  #topoFixo.compacto .foto-btns, #topoFixo.compacto .hero p, #topoFixo.compacto .datas { display: none; }
+  #topoFixo.compacto .hero h1 { font-size: 1.1rem; margin: 0; }
+  section { margin-bottom: 28px; scroll-margin-top: calc(var(--topo, 60px) + 10px); }
   /* separador entre os grandes grupos: faixa nas cores da Argentina com o sol no meio */
   main > section + section { margin-top: 44px; padding-top: 34px; position: relative; }
   main > section + section::before { content: ""; position: absolute; top: 0; left: -8px; right: -8px; height: 6px; border-radius: 3px;
@@ -232,6 +242,7 @@
 </head>
 <body>
 
+<div id="topoFixo">
 <header>
   <div class="hero">
     <div class="foto-wrap">
@@ -268,6 +279,7 @@
   <a href="#notas">Notas</a>
   </div>
 </nav>
+</div>
 
 <main>
 
@@ -1425,7 +1437,7 @@
   function ir(k) {
     if (!abas[k]) return;
     abas[k].click();
-    var alvo = document.getElementById('abasDias'), y = alvo.getBoundingClientRect().top + window.scrollY - 70;
+    var alvo = document.getElementById('abasDias'), y = alvo.getBoundingClientRect().top + window.scrollY - ((window.__alturaTopo ? window.__alturaTopo() : 60) + 8);
     window.scrollTo({ top: y, behavior: 'smooth' });
   }
   dias.forEach(function (d, k) {
@@ -1608,6 +1620,28 @@
   $('clAtualizar').addEventListener('click', function () { atualizar(true); });
   if (cache) desenhar();
   atualizar(false);
+})();
+</script>
+
+<script>
+// topo congelado: mede a altura para as âncoras e encolhe o cabeçalho ao rolar
+(function () {
+  var t = document.getElementById('topoFixo');
+  // as âncoras usam a altura do topo encolhido, que é como ele fica depois de rolar até a seção
+  function medir() {
+    var ja = t.classList.contains('compacto'); t.classList.add('medindo'); if (!ja) t.classList.add('compacto');
+    var h = t.offsetHeight; if (!ja) t.classList.remove('compacto'); void t.offsetHeight; t.classList.remove('medindo');
+    document.documentElement.style.setProperty('--topo', h + 'px');
+  }
+  var raf = null;
+  function aoRolar() {
+    if (raf) return;
+    raf = requestAnimationFrame(function () { raf = null; var y = window.scrollY, ja = t.classList.contains('compacto'), c = ja ? y > 8 : y > 140; if (c !== ja) t.classList.toggle('compacto', c); });
+  }
+  window.addEventListener('scroll', aoRolar, { passive: true });
+  window.addEventListener('resize', medir);
+  medir(); aoRolar();
+  window.__alturaTopo = function () { return parseInt(getComputedStyle(document.documentElement).getPropertyValue('--topo')) || t.offsetHeight; };
 })();
 </script>
 </body>
