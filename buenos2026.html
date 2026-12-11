@@ -110,6 +110,7 @@
   ul.check li.ch-feito { color: var(--suave); }
   ul.check li.ch-grupo:first-child { margin-top: 0; }
   .bh { display: inline-block; margin-left: 4px; padding: 0 7px; border-radius: 999px; font-size: .74rem; font-weight: 600; white-space: nowrap; vertical-align: 1px; }
+  .g-item .v .bh { display: block; width: max-content; margin: 3px 0 0 auto; }
   .bh-ok { background: #eef1f5; color: #3b4a5a; } .bh-mais { background: #fff4d6; color: #7a4b00; } .bh-alto { background: #fde8e6; color: #b3261e; }
   .busca { margin: 0 0 12px; }
   .busca input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px 14px; border-radius: 12px; border: 1px solid #cfd8e3; background: #fff; }
@@ -1720,10 +1721,18 @@
       $('gDemo').innerHTML = nDemo ? '<p class="obs">🧪 Há ' + nDemo + ' gastos fictícios de exemplo (26 e 27/12). <button type="button" id="gDemoDel" class="mapa-abrir">Remover dados de exemplo</button></p>' : '';
       if (nDemo) $('gDemoDel').onclick = function () { st.gastos = st.gastos.filter(function (g) { return !g.demo; }); salvar(); render(); autoCot(); };
       var lista = st.gastos.slice().sort(function (a, b) { return a.data < b.data ? 1 : a.data > b.data ? -1 : b.id - a.id; });
+      // referência de casa nos lançamentos: refeição (Alimentação) a partir de ~R$ 100 ganha o selo 👨‍👩‍👧 comparando com os R$ 250 de uma refeição em família em BH
+      function seloBH(g) {
+        if (g.cat !== 'Alimentação') return '';
+        var brl = conv(g.valor, g.moeda, 'BRL'), x = brl / 250;
+        if (brl < 100) return '';
+        return '<span class="bh ' + (x <= 1.1 ? 'bh-ok' : x <= 1.6 ? 'bh-mais' : 'bh-alto') + '" title="Em BH, uma refeição em família sai ≈ R$ 250">👨‍👩‍👧 ' +
+          (x < 0.95 ? 'abaixo de BH' : x <= 1.05 ? '≈ BH' : x.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '× BH') + '</span>';
+      }
       $('gLista').innerHTML = lista.length ? lista.map(function (g) {
         var dd = g.data.split('-');
         return '<div class="g-item g-item-ico">' + selo(g) + '<div>' + esc(g.desc || g.cat) + '<small>' + dd[2] + '/' + dd[1] + ' · ' + esc(g.cat) + (eCompra(g) ? ' (fora do orçamento)' : '') + ' · ' + esc(NCONTA[g.pag] || g.pag) + '</small></div>' +
-          '<div class="v">' + fmt(g.valor, g.moeda) + '<small>' + refs(g.valor, g.moeda, base) + '</small></div>' +
+          '<div class="v">' + fmt(g.valor, g.moeda) + '<small>' + refs(g.valor, g.moeda, base) + '</small>' + seloBH(g) + '</div>' +
           '<button class="g-del" data-id="' + g.id + '" title="Excluir">✕</button></div>';
       }).join('') : '<p class="vazio">Nenhum gasto lançado ainda.</p>';
 
