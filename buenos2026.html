@@ -2001,7 +2001,12 @@
     caixa.addEventListener('focus', function () { if (caixa.value.trim()) buscar(); });
     caixa.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var b = res.querySelector('button'); if (b) b.click(); caixa.blur(); } if (e.key === 'Escape') { res.hidden = true; } });
     var bt = document.createElement('button'); bt.id = 'btnBusca'; bt.type = 'button'; bt.title = 'Procurar no roteiro'; bt.setAttribute('aria-label', 'Procurar no roteiro'); bt.textContent = '🔎';
-    bt.addEventListener('click', function () { document.getElementById('busca').scrollIntoView({ block: 'start' }); setTimeout(function () { caixa.focus(); caixa.select(); }, 250); });
+    bt.addEventListener('click', function () {
+      // o foco precisa acontecer dentro do toque (sem atraso), senão o iPhone/Android não abre o teclado nem põe o cursor
+      caixa.focus({ preventScroll: true }); caixa.select();
+      document.getElementById('busca').scrollIntoView({ block: 'start' });
+      setTimeout(function () { if (document.activeElement !== caixa) caixa.focus(); }, 300);
+    });
     document.body.appendChild(bt);
   })();
 </script>
