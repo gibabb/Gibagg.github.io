@@ -110,6 +110,7 @@
   ul.check li.ch-feito { color: var(--suave); }
   ul.check li.ch-grupo:first-child { margin-top: 0; }
   .bh { display: inline-block; margin-left: 4px; padding: 0 7px; border-radius: 999px; font-size: .74rem; font-weight: 600; white-space: nowrap; vertical-align: 1px; }
+  .bh-orc { margin: 4px 0 0; white-space: normal; background: #eef1f5; color: #3b4a5a; }
   .g-item .v .bh { display: block; width: max-content; margin: 3px 0 0 auto; }
   .bh-ok { background: #eef1f5; color: #3b4a5a; } .bh-mais { background: #fff4d6; color: #7a4b00; } .bh-alto { background: #fde8e6; color: #b3261e; }
   .busca { margin: 0 0 12px; }
@@ -939,7 +940,7 @@
       <strong>🔄 Variáveis · o que gastarmos lá (controle de gastos)</strong>
       <table>
         <tr><th>Item</th><th class="num">Valor (AR$)</th><th>Situação</th></tr>
-        <tr><td>Alimentação (3 pessoas, já com a noite do aniversário no Uptown)</td><td class="num">AR$ 1.619.000 <small><span class="cv" data-v="1619000" data-de="ARS" data-para="USD" data-pre="">US$ 1.000</span> · <span class="cv" data-v="1619000" data-de="ARS" data-para="BRL" data-pre="~">~R$ 5.700</span></small></td><td>Previsto</td></tr>
+        <tr><td>Alimentação (3 pessoas, já com a noite do aniversário no Uptown)<br><span class="bh bh-orc" data-ars="1619000" data-dias="8" title="Em BH, uma refeição em família sai ≈ R$ 250">👨‍👩‍👧 ≈ 23 refeições de BH · ~2,8× BH por dia</span></td><td class="num">AR$ 1.619.000 <small><span class="cv" data-v="1619000" data-de="ARS" data-para="USD" data-pre="">US$ 1.000</span> · <span class="cv" data-v="1619000" data-de="ARS" data-para="BRL" data-pre="~">~R$ 5.700</span></small></td><td>Previsto</td></tr>
         <tr><td>Réveillon na rua (pizza, espumante)</td><td class="num">AR$ 129.500 <small><span class="cv" data-v="129500" data-de="ARS" data-para="USD" data-pre="">US$ 80</span> · <span class="cv" data-v="129500" data-de="ARS" data-para="BRL" data-pre="~">~R$ 456</span></small></td><td>Previsto</td></tr>
         <tr><td>Transporte local / traslados (Uber, metrô)</td><td class="num">AR$ 323.800 <small><span class="cv" data-v="323800" data-de="ARS" data-para="USD" data-pre="">US$ 200</span> · <span class="cv" data-v="323800" data-de="ARS" data-para="BRL" data-pre="~">~R$ 1.140</span></small></td><td>Previsto</td></tr>
         <tr><td>Atrações e passeios</td><td class="num">AR$ 97.100 <small><span class="cv" data-v="97100" data-de="ARS" data-para="USD" data-pre="">US$ 60</span> · <span class="cv" data-v="97100" data-de="ARS" data-para="BRL" data-pre="~">~R$ 342</span></small></td><td>Previsto</td></tr>
@@ -1614,6 +1615,10 @@
         b.title = 'Família (3) ≈ R$ ' + n0(fam) + '; em BH, uma refeição em família sai ≈ R$ ' + REF.brl;
         b.textContent = '👨‍👩‍👧 ~R$ ' + n0(fam) + ' · ' + (x < 0.95 ? 'abaixo de BH' : x <= 1.05 ? '≈ BH' : x.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '× BH');
         e.after(b);
+      });
+      document.querySelectorAll('.bh-orc').forEach(function (e) {
+        var brl = conv(+e.getAttribute('data-ars'), 'ARS', 'BRL'), dias = +e.getAttribute('data-dias');
+        e.textContent = '👨‍👩‍👧 ≈ ' + Math.round(brl / REF.brl) + ' refeições de BH · ~' + (brl / dias / REF.brl).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '× BH por dia';
       });
       var te = $('totEstr');
       if (te) {
