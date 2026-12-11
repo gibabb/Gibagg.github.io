@@ -1702,7 +1702,7 @@
 
       var nDemo = st.gastos.filter(function (g) { return g.demo; }).length;
       $('gDemo').innerHTML = nDemo ? '<p class="obs">🧪 Há ' + nDemo + ' gastos fictícios de exemplo (26 e 27/12). <button type="button" id="gDemoDel" class="mapa-abrir">Remover dados de exemplo</button></p>' : '';
-      if (nDemo) $('gDemoDel').onclick = function () { st.gastos = st.gastos.filter(function (g) { return !g.demo; }); salvar(); render(); };
+      if (nDemo) $('gDemoDel').onclick = function () { st.gastos = st.gastos.filter(function (g) { return !g.demo; }); salvar(); render(); autoCot(); };
       var lista = st.gastos.slice().sort(function (a, b) { return a.data < b.data ? 1 : a.data > b.data ? -1 : b.id - a.id; });
       $('gLista').innerHTML = lista.length ? lista.map(function (g) {
         var dd = g.data.split('-');
@@ -1773,17 +1773,21 @@
       a.download = nome; document.body.appendChild(a); a.click(); a.remove();
     }
 
+    // atualização automática da cotação: ao abrir a página e sempre que um gasto, movimento ou nota for lançado, editado ou excluído
+    function autoCot() { var agora = Date.now(); if (agora - (autoCot.t || 0) < 30000) return; autoCot.t = agora; atualizar(false); }
+    window.atualizarCotacaoAuto = autoCot;
+
     $('gAdd').onclick = function () {
       var v = num($('gValor').value), m = $('gMoeda').value;
       if (!v) { $('gValor').focus(); return; }
       st.gastos.push({ id: Date.now(), data: $('gData').value || DIAS[0], desc: $('gDesc').value.trim(), cat: $('gCat').value,
         pag: $('gPag').value, valor: v, moeda: m, usd: v / st.cot[m], cot: st.cot[m] });
       st.ultMoeda = m; st.ultPag = $('gPag').value;
-      salvar(); $('gValor').value = ''; $('gDesc').value = ''; render();
+      salvar(); $('gValor').value = ''; $('gDesc').value = ''; render(); autoCot();
     };
     $('gLista').onclick = function (e) {
       var id = e.target.dataset && e.target.dataset.id; if (!id) return;
-      st.gastos = st.gastos.filter(function (g) { return String(g.id) !== id; }); salvar(); render();
+      st.gastos = st.gastos.filter(function (g) { return String(g.id) !== id; }); salvar(); render(); autoCot();
     };
     $('gCompTeto').value = st.compras && st.compras.teto ? String(st.compras.teto).replace('.', ',') : '';
     $('gCompTeto').oninput = function () { st.compras = { teto: num(this.value) }; salvar(); render(); };
@@ -1871,17 +1875,17 @@
         x.desc = x.desc || 'Correção de saldo';
       } else if (!pv) { $('mParaValor').focus(); return; }
       x.para = para; st.movs.push(x); salvar();
-      $('mDeValor').value = ''; $('mParaValor').value = ''; $('mDesc').value = ''; $('mBox').open = false; render(); formMov();
+      $('mDeValor').value = ''; $('mParaValor').value = ''; $('mDesc').value = ''; $('mBox').open = false; render(); formMov(); autoCot();
     };
     $('mLista').onclick = function (e) {
       var id = e.target.dataset && e.target.dataset.mid; if (!id) return;
-      st.movs = st.movs.filter(function (x) { return String(x.id) !== id; }); salvar(); render();
+      st.movs = st.movs.filter(function (x) { return String(x.id) !== id; }); salvar(); render(); autoCot();
     };
 
     formMov(); preencherCot(); render();
     idsAnt = idsDe(st); cfgAnt = cfgDe(st);
 
-    if (!st.cotData || st.cotData.indexOf(new Date().toLocaleDateString('pt-BR')) < 0) atualizar();
+    autoCot();
   })();
 </script>
 
@@ -2205,7 +2209,7 @@
   try { lista = JSON.parse(localStorage.getItem(CHAVE)) || []; } catch (e) {}
   function $(i) { return document.getElementById(i); }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(lista)); } catch (e) {} }
+  function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(lista)); } catch (e) {} if (window.atualizarCotacaoAuto) window.atualizarCotacaoAuto(); }
   var DIAS = ['2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02'];
   var SEM = ['dom','seg','ter','qua','qui','sex','sáb'];
   function dataBr(d) { var p = d.split('-'), dt = new Date(+p[0], +p[1] - 1, +p[2]); return SEM[dt.getDay()] + ' ' + p[2] + '/' + p[1]; }
