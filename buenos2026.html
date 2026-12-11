@@ -293,12 +293,17 @@
   @media (max-width: 600px) {
     table.empilha, table.empilha tbody, table.empilha tr, table.empilha td { display: block; width: auto; }
     table.empilha tr:first-child:has(th) { display: none; }
-    table.empilha tr { padding: 8px 0; border-bottom: 1px solid var(--borda); }
+    table.empilha tr { padding: 6px 0; line-height: 1.45; border-bottom: 1px solid var(--borda); }
     table.empilha td { border: 0; padding: 2px 0; text-align: left !important; }
     table.empilha td:first-child { font-weight: 600; }
     table.empilha td:first-child small { font-weight: 400; display: block; }
     table.empilha td[data-rot]:not(:first-child)::before { content: attr(data-rot) ": "; color: var(--suave); font-size: .72rem; text-transform: uppercase; letter-spacing: .03em; font-weight: 600; }
     table.empilha tr.total td { font-weight: 700; }
+    /* compacto: depois do nome, os outros valores ficam na mesma linha, separados por · */
+    table.empilha td:not(:first-child) { display: inline-block; padding: 0; margin-right: 4px; }
+    table.empilha td:not(:first-child):has(+ td:not(:empty))::after { content: "  ·"; color: var(--suave); }
+    table.empilha td.num small { white-space: nowrap; }
+    table.empilha td:empty { display: none; }
   }
   .farol { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0,0,0,.12); }
   .farol.verde { background: #2e9e4f; } .farol.amarelo { background: #f2b705; } .farol.vermelho { background: #d93025; }
@@ -930,15 +935,15 @@
     <div class="card bloco-var">
       <strong>🔄 Variáveis · o que gastarmos lá (controle de gastos)</strong>
       <table>
-        <tr><th>Item</th><th class="num">Valor</th><th>Situação</th></tr>
-        <tr><td>Alimentação (3 pessoas, já com a noite do aniversário no Uptown)</td><td class="num">US$ 1.000</td><td>Previsto</td></tr>
-        <tr><td>Réveillon na rua (pizza, espumante)</td><td class="num">US$ 80</td><td>Previsto</td></tr>
-        <tr><td>Transporte local / traslados (Uber, metrô)</td><td class="num">US$ 200</td><td>Previsto</td></tr>
-        <tr><td>Atrações e passeios</td><td class="num">US$ 60</td><td>Previsto</td></tr>
-        <tr><td>Imprevistos e folga</td><td class="num">US$ 533</td><td>Previsto</td></tr>
-        <tr class="total"><td>Total variável</td><td class="num">≈ US$ 1.873</td><td>AR$ 3.032.400 · ≈ R$ 10.676</td></tr>
+        <tr><th>Item</th><th class="num">Valor (AR$)</th><th>Situação</th></tr>
+        <tr><td>Alimentação (3 pessoas, já com a noite do aniversário no Uptown)</td><td class="num">AR$ 1.619.000 <small>US$ 1.000 · ~R$ 5.700</small></td><td>Previsto</td></tr>
+        <tr><td>Réveillon na rua (pizza, espumante)</td><td class="num">AR$ 129.500 <small>US$ 80 · ~R$ 456</small></td><td>Previsto</td></tr>
+        <tr><td>Transporte local / traslados (Uber, metrô)</td><td class="num">AR$ 323.800 <small>US$ 200 · ~R$ 1.140</small></td><td>Previsto</td></tr>
+        <tr><td>Atrações e passeios</td><td class="num">AR$ 97.100 <small>US$ 60 · ~R$ 342</small></td><td>Previsto</td></tr>
+        <tr><td>Imprevistos e folga</td><td class="num">AR$ 863.000 <small>US$ 533 · ~R$ 3.038</small></td><td>Previsto</td></tr>
+        <tr class="total"><td>Total variável</td><td class="num">AR$ 3.032.400 <small>≈ US$ 1.873 · ~R$ 10.676</small></td><td></td></tr>
       </table>
-      <p class="obs">É o saldo inicial do Wise e o que o controle de gastos acompanha dia a dia. Compras ficam à parte.</p>
+      <p class="obs">É o saldo inicial do Wise e o que o controle de gastos acompanha dia a dia. Compras ficam à parte. Valores em pesos; dólar e real só como referência (US$ 1 = AR$ 1.619 = R$ 5,70).</p>
     </div>
 
     <div class="card bloco-total">
