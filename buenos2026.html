@@ -345,7 +345,7 @@
   <div class="nav-in">
   <a href="#resumo"><span class="nav-ico">📋</span>Resumo</a>
   <a href="#roteiro"><span class="nav-ico">🗺️</span>Roteiro</a>
-  <a href="#ondeir"><span class="nav-ico">🍽️</span>Onde ir</a>
+  <a href="#ondeir"><span class="nav-ico">🍽️</span>Aonde ir</a>
   <a href="#gastos" id="navGastos"><span class="nav-ico">💰</span><span class="farol" id="farol" hidden></span>Dinheiro</a>
   <a href="#voos"><span class="nav-ico">🧳</span>Reservas e seguros</a>
   <a href="#checklist"><span class="nav-ico">✅</span>Checklist</a>
@@ -2024,7 +2024,7 @@
 </script>
 
 <script>
-  // Onde ir: tocar na data abre o dia no roteiro
+  // Aonde ir: tocar na data abre o dia no roteiro
   document.querySelectorAll('a.od-ir').forEach(function (a) {
     a.addEventListener('click', function () { if (window.ativarDia) window.ativarDia(+a.getAttribute('data-dia')); });
   });
