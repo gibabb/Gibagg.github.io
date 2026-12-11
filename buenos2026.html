@@ -854,7 +854,7 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
         <tr><td>Réveillon na rua (pizza, espumante)</td><td class="num">AR$ 129.500 <small><span class="cv" data-v="129500" data-de="ARS" data-para="USD" data-pre="">US$ 80</span> · <span class="cv" data-v="129500" data-de="ARS" data-para="BRL" data-pre="~">~R$ 456</span></small></td><td>Previsto</td></tr>
         <tr><td>Transporte local / traslados (Uber, metrô)</td><td class="num">AR$ 323.800 <small><span class="cv" data-v="323800" data-de="ARS" data-para="USD" data-pre="">US$ 200</span> · <span class="cv" data-v="323800" data-de="ARS" data-para="BRL" data-pre="~">~R$ 1.140</span></small></td><td>Previsto</td></tr>
         <tr><td>Atrações e passeios</td><td class="num">AR$ 97.100 <small><span class="cv" data-v="97100" data-de="ARS" data-para="USD" data-pre="">US$ 60</span> · <span class="cv" data-v="97100" data-de="ARS" data-para="BRL" data-pre="~">~R$ 342</span></small></td><td>Previsto</td></tr>
-        <tr><td>Imprevistos e folga<br><small>margem de segurança: <b>28%</b> do orçamento variável · ~<span id="margemTotal">10</span>% do custo total da viagem</small></td><td class="num">AR$ 863.000 <small><span class="cv" data-v="863000" data-de="ARS" data-para="USD" data-pre="">US$ 533</span> · <span class="cv" data-v="863000" data-de="ARS" data-para="BRL" data-pre="~">~R$ 3.038</span></small></td><td>Previsto</td></tr>
+        <tr><td>Imprevistos e folga<br><small title="Orçamento variável menos o que o roteiro oficial prevê gastar: soma dos dias do roteiro × 3 pessoas, atrações e os 2 traslados de Ezeiza (estimados em US$ 95 cada enquanto estão a definir)">margem de segurança no roteiro oficial (<span id="margemRot">📗 Wilisa</span>): <b><span id="margemVar">13</span>%</b> do orçamento variável · ~<span id="margemTotal">4</span>% do custo total da viagem · sobra ≈ <span id="margemArs">AR$ 400.000</span> depois do roteiro, atrações e traslados</small></td><td class="num">AR$ 863.000 <small><span class="cv" data-v="863000" data-de="ARS" data-para="USD" data-pre="">US$ 533</span> · <span class="cv" data-v="863000" data-de="ARS" data-para="BRL" data-pre="~">~R$ 3.038</span></small></td><td>Previsto</td></tr>
         <tr class="total"><td>Total variável</td><td class="num">AR$ 3.032.400 <small><span class="cv" data-v="3032400" data-de="ARS" data-para="USD" data-pre="≈ ">≈ US$ 1.873</span> · <span class="cv" data-v="3032400" data-de="ARS" data-para="BRL" data-pre="~">~R$ 10.676</span></small></td><td></td></tr>
       </table>
       <p class="obs">É o saldo inicial do Wise e o que o controle de gastos acompanha dia a dia. Compras ficam à parte. Valores em pesos; dólar e real só como referência (<span class="cot-linha">US$ 1 = AR$ 1.619 = R$ 5,70</span>, <span class="cot-data">cotação de 07/12/2026</span>).</p>
@@ -1171,6 +1171,7 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
       if (OK.indexOf(p) >= 0) localStorage.setItem(CH, p);
       var g = localStorage.getItem(CH); if (OK.indexOf(g) >= 0) v = g;
     } catch (e) {}
+    window.ROTEIRO_OFICIAL = 'wilisa'; // roteiro oficial: a margem de segurança do orçamento é sempre calculada sobre ele
     window.VERSAO_ROTEIRO = v;
     if (v !== 'gilberto') {
       var t = document.getElementById('tplRot_' + v), rot = document.getElementById('roteiro');
@@ -1553,7 +1554,18 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
         te.textContent = '≈ ' + f(estr, 'BRL'); $('totEstr2').textContent = '≈ ' + f(estr, 'BRL');
         $('totEstrUsd').textContent = '≈ ' + f(conv(estr, 'BRL', 'USD'), 'USD');
         $('totViagem').textContent = '≈ ' + f(tot, 'BRL'); $('totViagemUsd').textContent = '≈ ' + f(conv(tot, 'BRL', 'USD'), 'USD');
-        if ($('margemTotal')) $('margemTotal').textContent = Math.round(conv(863000, 'ARS', 'BRL') / tot * 100);
+        // margem de segurança: sempre sobre o roteiro OFICIAL (não sobre a versão aberta na tela)
+        if ($('margemTotal')) {
+          var OF = window.ROTEIRO_OFICIAL || 'gilberto', VAR = 3032400, ATR = 97100, TRASL_USD = 2 * 95, prevPP = 0;
+          var dOf = document.querySelectorAll('#roteiro .dia[data-versao="' + OF + '"] .orc-dia[data-prev]');
+          if (!dOf.length) { var tp = document.getElementById('tplRot_' + OF); if (tp) dOf = tp.content.querySelectorAll('.orc-dia[data-prev]'); }
+          [].forEach.call(dOf, function (e) { prevPP += +e.getAttribute('data-prev') || 0; });
+          var custoRot = prevPP * 3 + ATR + conv(TRASL_USD, 'USD', 'ARS'), sobra = VAR - custoRot;
+          $('margemVar').textContent = Math.round(sobra / VAR * 100);
+          $('margemTotal').textContent = Math.round(conv(sobra, 'ARS', 'BRL') / tot * 100);
+          $('margemArs').textContent = (sobra < 0 ? '−' : '') + f(Math.abs(Math.round(sobra / 1000) * 1000), 'ARS');
+          $('margemRot').textContent = OF === 'wilisa' ? '📗 Wilisa' : '📘 Gilberto';
+        }
       }
       var lin = 'US$ 1 = AR$ ' + n0(st.cot.ARS) + ' = R$ ' + st.cot.BRL.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       document.querySelectorAll('.cot-linha').forEach(function (e) { e.textContent = lin; });
