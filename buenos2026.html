@@ -101,6 +101,9 @@
   .aba.marcado { border-color: var(--sol); }
   .aba.ativa { background: var(--azul-escuro); border-color: var(--azul-escuro); color: #fff; }
   .aba.ativa small { color: rgba(255,255,255,.8); }
+  table.ondeir th { white-space: nowrap; vertical-align: top; width: 1%; }
+  table.ondeir td { line-height: 1.5; }
+  table.ondeir a.od-ir { text-decoration: none; }
   .busca { margin: 0 0 12px; }
   .busca input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px 14px; border-radius: 12px; border: 1px solid #cfd8e3; background: #fff; }
   .busca input:focus { outline: 2px solid var(--azul); border-color: transparent; }
@@ -342,6 +345,7 @@
   <div class="nav-in">
   <a href="#resumo"><span class="nav-ico">📋</span>Resumo</a>
   <a href="#roteiro"><span class="nav-ico">🗺️</span>Roteiro</a>
+  <a href="#ondeir"><span class="nav-ico">🍽️</span>Onde ir</a>
   <a href="#gastos" id="navGastos"><span class="nav-ico">💰</span><span class="farol" id="farol" hidden></span>Dinheiro</a>
   <a href="#voos"><span class="nav-ico">🧳</span>Reservas e seguros</a>
   <a href="#checklist"><span class="nav-ico">✅</span>Checklist</a>
@@ -502,6 +506,14 @@
       </div>
       <div id="clDias"></div>
       <p class="obs">Fonte: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (serviço aberto, sem cadastro). A previsão hora a hora alcança 16 dias à frente; para as datas ainda fora desse alcance, aparece como o tempo costuma ser nessa data (últimos 10 anos), e a previsão entra sozinha quando ficar disponível. Previsões com mais de uma semana de antecedência mudam bastante: atualize perto da data.</p>
+    </div>
+  </section>
+
+  <section id="ondeir">
+    <h2>Bares, restaurantes e atrações</h2>
+    <div class="card">
+      <table class="ondeir"><tr><th><a href="#roteiro" class="od-ir" data-dia="0">26 dez · sáb</a></th><td>🍽️ almoço: <b>Las Cabras</b> · 🍦 <b>Lucciano's</b><br>🌙 noite: <b>La Uat</b><br>📍 feirinha de <b>Palermo Soho</b>, <b>Distrito Arcos</b></td></tr><tr><th><a href="#roteiro" class="od-ir" data-dia="1">27 dez · dom</a></th><td>🍽️ almoço: <b>Villegas</b> · ☕ <b>Las Violetas</b><br>🌙 noite: <b>Salón 1923</b>, um drinque, e cama cedo (Colonia)<br>📍 <b>Feira de San Telmo</b>, <b>Basílica</b> María Auxiliadora, <b>Palacio Raggio</b></td></tr><tr><th><a href="#roteiro" class="od-ir" data-dia="2">28 dez · seg</a></th><td>🍽️ almoço: <b>El Refugio</b>, em Colonia<br>🌙 noite: <b>El Federal</b><br>📍 Colonia: <b>Calle de los Suspiros</b>, <b>Farol</b>, <b>Bastión del Carmen</b></td></tr><tr><th><a href="#roteiro" class="od-ir" data-dia="3">29 dez · ter</a></th><td>🍽️ lanche: <b>Food Truck Store</b> · ☕ <b>1745</b><br>🌙 noite: <b>Florería Atlántico</b><br>📍 <b>Barrio Chino</b>, <b>Barrancas de Belgrano</b>, <b>Galerías Pacífico</b>, <b>Calle Arroyo</b></td></tr><tr><th><a href="#roteiro" class="od-ir" data-dia="4">30 dez · qua</a></th><td>🍽️ almoço de aniversário: <b>El Preferido</b><br>🌙 noite: <b>Uptown</b><br>📍 compras em <b>Palermo Soho</b></td></tr><tr><th><a href="#roteiro" class="od-ir" data-dia="5">31 dez · qui</a></th><td>🍽️ lanche: <b>Croque Madame</b> · ☕ <b>La Ideal</b><br>🌙 noite: pizza cedo na <b>Kentucky</b> e fogos na <b>Puente de la Mujer</b><br>📍 <b>Plaza Francia</b>, <b>Patio Bullrich</b>, <b>Av. Santa Fe</b>, <b>Catedral</b></td></tr><tr><th><a href="#roteiro" class="od-ir" data-dia="6">01 jan · sex</a></th><td>🍽️ lanche: <b>choripán</b> na Costanera Sur<br>🌙 noite: <b>Ciro</b> (malas já prontas)<br>📍 <b>Reserva Ecológica</b>, <b>Casino</b>, <b>Puente de la Mujer</b></td></tr><tr><th><a href="#roteiro" class="od-ir" data-dia="7">02 jan · sáb</a></th><td>✈️ volta: check-out às 10:00 e voo às 14:00</td></tr></table>
+      <p class="obs">Uma coisa só por noite. Toque na data para abrir o dia no roteiro, com horários, preços e mapas.</p>
     </div>
   </section>
 
@@ -2009,6 +2021,13 @@
     });
     document.body.appendChild(bt);
   })();
+</script>
+
+<script>
+  // Onde ir: tocar na data abre o dia no roteiro
+  document.querySelectorAll('a.od-ir').forEach(function (a) {
+    a.addEventListener('click', function () { if (window.ativarDia) window.ativarDia(+a.getAttribute('data-dia')); });
+  });
 </script>
 </body>
 </html>
