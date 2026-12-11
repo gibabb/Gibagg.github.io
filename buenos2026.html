@@ -37,7 +37,7 @@
   nav a:hover { background: var(--azul); color: #fff; }
   main { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
   /* cabeçalho + menu congelados no topo; ao rolar, o cabeçalho encolhe para sobrar tela */
-  .mapa-box, .dia, #abasDias, #anot { scroll-margin-top: calc(var(--topo, 60px) + 8px); }
+  .mapa-box, .dia, #abasDias, #anot, #busca { scroll-margin-top: calc(var(--topo, 60px) + 8px); }
   #topoFixo { position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
   #topoFixo header .hero, #topoFixo header .foto-wrap, #topoFixo header h1 { transition: all .2s ease; }
   #topoFixo.medindo, #topoFixo.medindo * { transition: none !important; }
@@ -101,6 +101,19 @@
   .aba.marcado { border-color: var(--sol); }
   .aba.ativa { background: var(--azul-escuro); border-color: var(--azul-escuro); color: #fff; }
   .aba.ativa small { color: rgba(255,255,255,.8); }
+  .busca { margin: 0 0 12px; }
+  .busca input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px 14px; border-radius: 12px; border: 1px solid #cfd8e3; background: #fff; }
+  .busca input:focus { outline: 2px solid var(--azul); border-color: transparent; }
+  .busca-res { margin-top: 6px; border: 1px solid #e3e8ef; border-radius: 12px; background: #fff; max-height: 60vh; overflow-y: auto; }
+  .busca-res .br-grupo { padding: 6px 12px 2px; font-size: .74rem; font-weight: 700; color: var(--suave); text-transform: uppercase; letter-spacing: .03em; background: #f6f8fb; }
+  .busca-res button { display: block; width: 100%; text-align: left; font: inherit; font-size: .88rem; line-height: 1.35; padding: 8px 12px; border: 0; border-top: 1px solid #eef1f5; background: none; cursor: pointer; color: inherit; }
+  .busca-res button:hover, .busca-res button:focus { background: #eef5ff; }
+  .busca-res button b { color: var(--azul-escuro); }
+  .busca-res mark, mark.achado { background: #ffe58a; color: inherit; border-radius: 3px; padding: 0 1px; }
+  mark.achado { box-shadow: 0 0 0 3px #ffe58a; transition: background 1s, box-shadow 1s; }
+  .busca-vazio { padding: 10px 12px; font-size: .88rem; color: var(--suave); }
+  #btnBusca { position: fixed; right: 14px; bottom: 16px; z-index: 50; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--azul-escuro); color: #fff; font-size: 1.3rem; box-shadow: 0 4px 14px rgba(0,0,0,.3); cursor: pointer; }
+  @media print { #btnBusca, .busca { display: none; } }
   #roteiro .dia { display: none; }
   #roteiro .dia.ativo { display: block; }
   a { color: var(--azul); }
@@ -357,6 +370,10 @@
   <section id="roteiro">
     <h2>Roteiro dia a dia</h2>
     <div class="sub-nav"><a href="#roteiro" class="atual">🗺️ Dia a dia</a><a href="#clima">⛅ Clima</a></div>
+    <div class="busca" id="busca">
+      <input type="search" id="buscaTxt" placeholder="🔎 Procurar no roteiro e no site (ex.: Arroyo, sorvete, Uber)" autocomplete="off" aria-label="Procurar no roteiro e no site">
+      <div id="buscaRes" class="busca-res" hidden></div>
+    </div>
     <div class="abas" id="abasDias" role="tablist"></div>
 
     <div class="dia">
@@ -968,6 +985,7 @@
       });
       botoes[i].scrollIntoView({ block: 'nearest', inline: 'center' });
     }
+    window.ativarDia = ativar;
 
     dias.forEach(function (d, i) {
       var num = d.querySelector('.dia-num b').textContent;
@@ -1904,6 +1922,88 @@
     [].forEach.call(t.rows, function (tr, i) { if (i === 0 || tr.classList.contains('total')) return; [].forEach.call(tr.cells, function (td, k) { if (rot[k] && !td.hasAttribute('colspan')) td.setAttribute('data-rot', rot[k]); }); });
   });
 })();
+</script>
+
+<script>
+  // busca: acha em que dia (e período) está cada lugar, e também nas outras seções
+  (function () {
+    var caixa = document.getElementById('buscaTxt'), res = document.getElementById('buscaRes');
+    function sem(c) { return c.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace('y', 'i').charAt(0) || c; }
+    function norm(t) { var o = ''; for (var k = 0; k < t.length; k++) o += sem(t[k]); return o; }
+    function esc(t) { return t.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+    function txt(h) { var d = document.createElement('div'); d.innerHTML = h; d.querySelectorAll('.links, .preco').forEach(function (x) { x.remove(); }); return d.textContent.replace(/\s+/g, ' ').trim(); }
+    function trecho(t, p) {
+      var n = norm(t), k = n.indexOf(p[0]), ini = Math.max(0, k - 40), fim = Math.min(t.length, k + 90);
+      var s = (ini ? '…' : '') + t.slice(ini, fim) + (fim < t.length ? '…' : ''), ns = norm(s), out = '', pos = 0;
+      var r = new RegExp(p.map(function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|'), 'g'), m;
+      while ((m = r.exec(ns))) { if (!m[0]) break; out += esc(s.slice(pos, m.index)) + '<mark>' + esc(s.slice(m.index, m.index + m[0].length)) + '</mark>'; pos = m.index + m[0].length; }
+      return out + esc(s.slice(pos));
+    }
+    function casa(t, p) { var n = norm(t); return p.every(function (x) { return n.indexOf(x) >= 0; }); }
+    function destacar(raiz, p) {
+      document.querySelectorAll('mark.achado').forEach(function (m) { m.replaceWith(document.createTextNode(m.textContent)); });
+      var w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT), no;
+      while ((no = w.nextNode())) {
+        var k = norm(no.nodeValue).indexOf(p[0]);
+        if (k < 0 || !no.parentNode || no.parentNode.closest('.busca')) continue;
+        var r = document.createRange(); r.setStart(no, k); r.setEnd(no, k + p[0].length);
+        var m = document.createElement('mark'); m.className = 'achado'; r.surroundContents(m);
+        m.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        setTimeout(function () { m.style.background = 'transparent'; m.style.boxShadow = 'none'; }, 4000);
+        return;
+      }
+      raiz.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+    function buscar(soPalavras) {
+      var q = norm(caixa.value.trim()).replace(/\s+/g, ' '), ws = q.split(' ').filter(function (x) { return x.length >= 2; });
+      if (!ws.length) { res.hidden = true; res.innerHTML = ''; return; }
+      // primeiro a expressão inteira ("la uat"); se não achar nada, cada palavra separada
+      var p = soPalavras || ws.length < 2 ? ws : [q];
+      var html = '', n = 0, alvos = [];
+      document.querySelectorAll('#roteiro .dia').forEach(function (d, i) {
+        var cab = d.querySelector('.dia-num b').textContent + ' ' + d.querySelector('.dia-num span').textContent;
+        var tit = d.querySelector('.dia-titulo').childNodes[0].textContent.trim(), linhas = [];
+        d.querySelectorAll('.periodo, .an-dia').forEach(function (per) {
+          var rot = per.querySelector('.rotulo') ? per.querySelector('.rotulo').textContent : 'Anotação';
+          var cont = per.querySelector('.rotulo') ? per.children[1] : per;
+          var partes = cont.querySelector('ul.legs') ? [].map.call(cont.querySelectorAll('li'), function (li) { return li.innerHTML; }) : cont.innerHTML.split(/<br\s*\/?>/i);
+          partes.forEach(function (h) { var t = txt(h); if (t && casa(t, p)) linhas.push([rot, t, per]); });
+        });
+        if (linhas.length) {
+          html += '<div class="br-grupo">📅 ' + esc(cab) + ' · ' + esc(tit) + '</div>';
+          linhas.forEach(function (l) { alvos.push({ dia: i, el: l[2] }); html += '<button data-k="' + (alvos.length - 1) + '"><b>' + esc(l[0]) + ':</b> ' + trecho(l[1], p) + '</button>'; n++; });
+        }
+      });
+      var fora = {};
+      document.querySelectorAll('main section:not(#roteiro):not(#clima)').forEach(function (sec) {
+        var h = sec.querySelector('h2'); if (!h) return;
+        sec.querySelectorAll('tr, li, p, .an-item').forEach(function (el) {
+          if (el.closest('.busca, nav, .sub-nav') || (el.parentNode.closest && el.parentNode.closest('tr, li, p, .an-item'))) return;
+          var t = (el.tagName === 'TR' ? [].map.call(el.cells, function (c) { return c.textContent.trim(); }).filter(Boolean).join(' · ') : el.textContent).replace(/\s+/g, ' ').trim();
+          if (!t || !casa(t, p) || n > 60) return;
+          if (!fora[sec.id]) { fora[sec.id] = 1; html += '<div class="br-grupo">' + esc(h.textContent) + '</div>'; }
+          alvos.push({ el: el }); html += '<button data-k="' + (alvos.length - 1) + '">' + trecho(t, p) + '</button>'; n++;
+        });
+      });
+      if (!n && !soPalavras && ws.length > 1) return buscar(true);
+      res.innerHTML = n ? html : '<div class="busca-vazio">Nada encontrado para “' + esc(caixa.value.trim()) + '”. Tente outra grafia ou uma palavra só.</div>';
+      res.hidden = false;
+      res.querySelectorAll('button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var a = alvos[+b.getAttribute('data-k')];
+          if (a.dia !== undefined && window.ativarDia) window.ativarDia(a.dia);
+          res.hidden = true;
+          setTimeout(function () { destacar(a.el, p); }, 60);
+        });
+      });
+    }
+    var tm; caixa.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(function () { buscar(); }, 150); });
+    caixa.addEventListener('focus', function () { if (caixa.value.trim()) buscar(); });
+    caixa.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var b = res.querySelector('button'); if (b) b.click(); caixa.blur(); } if (e.key === 'Escape') { res.hidden = true; } });
+    var bt = document.createElement('button'); bt.id = 'btnBusca'; bt.type = 'button'; bt.title = 'Procurar no roteiro'; bt.setAttribute('aria-label', 'Procurar no roteiro'); bt.textContent = '🔎';
+    bt.addEventListener('click', function () { document.getElementById('busca').scrollIntoView({ block: 'start' }); setTimeout(function () { caixa.focus(); caixa.select(); }, 250); });
+    document.body.appendChild(bt);
+  })();
 </script>
 </body>
 </html>
