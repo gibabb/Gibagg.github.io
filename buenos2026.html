@@ -1692,6 +1692,7 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
         .then(function (r) { clearTimeout(tm); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
     }
     function atualizar(manual) {
+      if (manual && window.atualizarClima) window.atualizarClima(true); // o botão também atualiza a meteorologia
       var bt = $('gAtualizar'); bt.textContent = 'Buscando…'; bt.disabled = true;
       status('Buscando cotação…');
       function fim() { bt.textContent = '🔄 Atualizar cotação'; bt.disabled = false; }
@@ -1730,9 +1731,10 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
       a.download = nome; document.body.appendChild(a); a.click(); a.remove();
     }
 
-    // atualização automática da cotação: ao abrir a página e sempre que um gasto, movimento ou nota for lançado, editado ou excluído
-    function autoCot() { var agora = Date.now(); if (agora - (autoCot.t || 0) < 30000) return; autoCot.t = agora; atualizar(false); }
+    // atualização automática da cotação E da meteorologia: ao abrir a página e sempre que um gasto, movimento ou nota for lançado, editado ou excluído (no máximo uma vez a cada 30 s)
+    function autoCot() { if (window.atualizarClimaAuto) window.atualizarClimaAuto(); var agora = Date.now(); if (agora - (autoCot.t || 0) < 30000) return; autoCot.t = agora; atualizar(false); }
     window.atualizarCotacaoAuto = autoCot;
+    window.atualizarCotacao = atualizar;
 
     $('gAdd').onclick = function () {
       var v = num($('gValor').value), m = $('gMoeda').value;
@@ -2195,9 +2197,12 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
       })
       .then(function () { rodando = false; $('clAtualizar').disabled = false; });
   }
-  $('clAtualizar').addEventListener('click', function () { atualizar(true); });
+  $('clAtualizar').addEventListener('click', function () { atualizar(true); if (window.atualizarCotacao) window.atualizarCotacao(false); });
+  // mesmos moldes da cotação: busca ao abrir e a cada lançamento, edição ou exclusão (no máximo uma vez a cada 30 s)
+  function auto() { var agora = Date.now(); if (agora - (auto.t || 0) < 30000) return; auto.t = agora; atualizar(true); }
+  window.atualizarClima = atualizar; window.atualizarClimaAuto = auto;
   if (cache) desenhar();
-  atualizar(false);
+  auto();
 })();
 </script>
 
