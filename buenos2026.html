@@ -431,6 +431,35 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
 
   .pub-info { margin: 8px 0 0; font-size: .72rem; opacity: .8; color: #fff; }
   .pub-of { font-weight: 700; }
+
+  /* configurações: árvore de quadros com mostrar/ocultar */
+  .cfg-off { display: none !important; }
+  html.oc-orcdia .orc-dia, html.oc-clima .cl-no-dia, html.oc-alt details.alt.cfg-alt, html.oc-comoir .periodo.cfg-comoir,
+  html.oc-mapa .mapa-abrir, html.oc-mapa .mapa-cont, html.oc-anot .an-dia, html.oc-resumo .dia-resumo, html.oc-drclima .dr-clima, html.oc-festa .dn-festa,
+  html.oc-precos .preco, html.oc-notas .nota-g, html.oc-bh .bh, html.oc-links .links, html.oc-treino .cfg-treino,
+  html.oc-pub #pubInfo, html.oc-busca #btnBusca, html.oc-farol #farol { display: none !important; }
+  .cfg-modo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 4px; }
+  .cfg-modo button { flex: 1 1 140px; padding: 10px 12px; border-radius: 12px; border: 2px solid #c3d6ec; background: #fff; color: var(--azul-escuro); font-weight: 700; font-size: .95rem; cursor: pointer; }
+  .cfg-modo button.on { background: var(--azul-escuro); border-color: var(--azul-escuro); color: #fff; }
+  .cfg-perso { font-size: .8rem; font-weight: 700; color: #a85f0a; background: #fdf1e2; border-radius: 999px; padding: 3px 10px; }
+  .cfg-ess { font-size: .7rem; font-weight: 700; color: #8a6d00; background: #fff4c2; border-radius: 6px; padding: 0 5px; white-space: nowrap; }
+  .cfg-barra { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 12px; }
+  .cfg-barra span { flex: 1 1 100%; font-size: .85rem; color: var(--suave); }
+  .cfg-barra button { padding: 6px 12px; border-radius: 999px; border: 1px solid #c3d6ec; background: #eaf2fb; color: var(--azul-escuro); font-weight: 700; cursor: pointer; }
+  #cfgArvore ul { list-style: none; margin: 0; padding-left: 18px; border-left: 1px dashed #c9d6e2; }
+  #cfgArvore > ul { padding-left: 0; border-left: 0; }
+  #cfgArvore li { margin: 2px 0; }
+  #cfgArvore details > summary { cursor: pointer; list-style: none; }
+  #cfgArvore details > summary::-webkit-details-marker { display: none; }
+  #cfgArvore details > summary::before { content: '▸'; display: inline-block; width: 14px; color: var(--azul-escuro); transition: transform .15s; }
+  #cfgArvore details[open] > summary::before { transform: rotate(90deg); }
+  #cfgArvore label { display: inline-flex; align-items: flex-start; gap: 8px; padding: 4px 0; font-size: .9rem; cursor: pointer; }
+  #cfgArvore label input { width: 18px; height: 18px; margin: 1px 0 0; flex: none; }
+  #cfgArvore .cfg-sec > summary label { font-weight: 700; font-size: .98rem; }
+  #cfgArvore .cfg-tipo { font-size: .7rem; color: var(--suave); border: 1px solid var(--borda); border-radius: 6px; padding: 0 5px; margin-left: 4px; white-space: nowrap; }
+  #cfgArvore .cfg-herda > label { opacity: .45; }
+  #cfgArvore .cfg-folha { padding-left: 14px; }
+  @media (max-width: 600px) { nav a .nav-txt-cfg { font-size: .58rem; letter-spacing: -.02em; } }
 </style>
 </head>
 <body>
@@ -449,7 +478,7 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
       <span class="pill">🏠 Volta: sáb, 02/01/2027</span>
       <span class="pill">👨‍👩‍👧 3 adultos · 7 noites · fuso de Brasília</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 07:04</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 07:25</span></p>
     </div>
   </div>
 </header>
@@ -462,6 +491,7 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
   <a href="#voos"><span class="nav-ico">🧳</span>Reservas</a>
   <a href="#checklist"><span class="nav-ico">✅</span>Checklist</a>
   <a href="#notas"><span class="nav-ico">📝</span>Notas</a>
+  <a href="#config"><span class="nav-ico">⚙️</span><span class="nav-txt-cfg">Configurações</span></a>
   </div>
 </nav>
 </div>
@@ -1164,6 +1194,22 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
       </ul>
       <p class="obs">Fontes: <a href="https://www.viajenaviagem.com/destino/buenos-aires/que-moeda-levar/" target="_blank" rel="noopener">Viaje na Viagem (Argentina)</a> · <a href="https://www.viajenaviagem.com/destino/montevideu/que-moeda-levar" target="_blank" rel="noopener">Viaje na Viagem (Uruguai)</a> · <a href="https://wise.com/br/travel-money/argentine-peso-card" target="_blank" rel="noopener">Wise</a> · <a href="https://www.gub.uy/ministerio-turismo/comunicacion/comunicados/beneficios-para-no-residentes" target="_blank" rel="noopener">Ministerio de Turismo do Uruguai</a></p>
     </details>
+  </section>
+
+  <section id="config">
+    <h2>Configurações</h2>
+    <div class="card">
+      <strong>👁️ O que aparece na página</strong>
+      <div class="cfg-modo" role="radiogroup" aria-label="Modo de exibição">
+        <button type="button" data-modo="tudo">👁️ Exibir tudo</button>
+        <button type="button" data-modo="essencial">⭐ Só o essencial</button>
+        <span class="cfg-perso" id="cfgPerso">✏️ personalizado</span>
+      </div>
+      <p class="obs">⭐ Essencial: o Roteiro e os documentos da viagem (Reservas: voos, hotel, seguro, documentos, tickets e contatos). Todo o resto é opcional: ligue ou desligue abaixo, item por item.</p>
+      <p class="obs">Todos os quadros e componentes, em árvore: o que está dentro de quê. Desmarque para ocultar; o que está dentro de um quadro oculto some junto. Vale só para este aparelho e este navegador; nada é apagado (gastos, saldos e anotações continuam guardados).</p>
+      <div class="cfg-barra"><span id="cfgConta"></span><button type="button" id="cfgAbrir">↕️ Abrir/fechar a árvore</button></div>
+      <div id="cfgArvore"></div>
+    </div>
   </section>
 
 </main>
@@ -2494,6 +2540,157 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
       var d = dias[k]; if (!d) return; var c = d.querySelector('.dr-clima'); if (!c) return;
       c.innerHTML = ico + (temp ? '<small>' + temp + '</small>' : ''); c.title = tit;
     };
+  })();
+</script>
+
+<script>
+  // Configurações: árvore de todos os quadros e componentes, com mostrar/ocultar guardado no aparelho
+  (function () {
+    var CHAVE = 'viagemBA2026_config', off = {};
+    try { (JSON.parse(localStorage.getItem(CHAVE) || '{}').off || []).forEach(function (k) { off[k] = 1; }); } catch (e) {}
+    function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify({ off: Object.keys(off) })); } catch (e) {} }
+    function limpa(t) { return (t || '').replace(/\s+/g, ' ').trim(); }
+    function slug(t) { return limpa(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z ]/g, '').trim().replace(/ +/g, '-').slice(0, 40) || 'x'; }
+    function curto(t, n) { t = limpa(t); return t.length > (n || 70) ? t.slice(0, (n || 70) - 1) + '…' : t; }
+    // marca componentes que se repetem em todos os dias, para os interruptores coletivos
+    document.querySelectorAll('#roteiro .dia').forEach(function (d) {
+      d.querySelectorAll('details.alt').forEach(function (x) { (/trajetos/.test(x.querySelector('summary').textContent) ? x.closest('.periodo') : x).classList.add(/trajetos/.test(x.querySelector('summary').textContent) ? 'cfg-comoir' : 'cfg-alt'); });
+    });
+    // treino: a linha do treino em cada manhã
+    document.querySelectorAll('#roteiro .periodo > div:last-child').forEach(function (div) {
+      var h = div.innerHTML; if (h.indexOf('🏋️') < 0 || div.querySelector('.cfg-treino')) return;
+      div.innerHTML = h.replace(/(🏋️[^<]*?treino na academia do hotel[^<]*)<br>/, '<span class="cfg-treino">$1<br></span>');
+    });
+    function rotulo(el) {
+      if (el.matches('details')) { var sm = el.querySelector(':scope > summary'); if (sm) { var nm = sm.querySelector('.grp-nome'); return limpa((nm ? nm.childNodes[0].textContent : sm.textContent).replace(/[≈~]?\s*(R\$|US\$|AR\$)\s*[\d.,]+/g, '')); } }
+      if (el.classList.contains('sub-nav')) return 'Atalhos do grupo (' + [].map.call(el.querySelectorAll('a'), function (x) { return limpa(x.textContent); }).join(' · ') + ')';
+      if (el.querySelector(':scope > ul.check')) return '⏳ A fazer (pendentes, por importância)';
+      if (el.closest('#contatos') && el.querySelector('table')) return '📞 Contatos (hotel, agência, seguro, consulados, emergência)';
+      if (el.classList.contains('versoes')) return 'Seletor de versão do roteiro';
+      if (el.id === 'busca') return '🔎 Busca no roteiro e no site';
+      if (el.id === 'abasDias') return 'Abas das datas (substituídas pelos grupinhos)';
+      if (el.classList.contains('dia')) { return '📅 ' + limpa(el.querySelector('.dia-num b').textContent + ' ' + el.querySelector('.dia-num span').textContent) + ' · ' + limpa(el.querySelector('.dia-titulo').childNodes[0].textContent); }
+      if (el.classList.contains('grid2')) return 'Ida e volta (dois quadros lado a lado)';
+      if (el.classList.contains('grp-total')) return '🧳 Total da viagem';
+      var t = el.querySelector(':scope > strong, :scope > h3') || el.querySelector('strong, h3');
+      if (t) return limpa(t.textContent);
+      if (el.matches('p.obs')) return 'Texto de apoio: “' + curto(el.textContent, 45) + '”';
+      if (el.querySelector('table.ondeir')) return '📅 Quadro por dia (almoço, noite, atrações)';
+      if (el.querySelector('#clDias, #clStatus')) return '⛅ Previsão por dia';
+      var ths = el.querySelectorAll('table th'); if (ths.length) return '🗂️ ' + [].slice.call(ths, 0, 3).map(function (x) { return limpa(x.textContent); }).join(' · ');
+      return curto(el.textContent, 50);
+    }
+    function tipo(el) { return el.matches('details') ? 'recolhível' : el.classList.contains('dia') ? 'dia' : el.classList.contains('sub-nav') ? 'atalhos' : 'quadro'; }
+    // filhos de um quadro que também são quadros (grupos, recolhíveis, cartões internos)
+    function internos(el) {
+      var out = [];
+      el.querySelectorAll('details.grp, details.dobra, .grp-total, .card, .grid2 > .card').forEach(function (x) {
+        if (x === el || x.classList.contains('alt')) return;
+        var pai = x.parentElement.closest('details.grp, details.dobra, .card, section');
+        if (pai === el || (el.classList.contains('grid2') && x.parentElement === el)) out.push(x);
+      });
+      return out;
+    }
+    var nos = [], usados = {};
+    function no(el, base) {
+      var r = rotulo(el), k = base + '>' + slug(r); while (usados[k]) k += '_'; usados[k] = 1;
+      var n = { el: el, chave: k, rot: r, tipo: tipo(el), filhos: [] };
+      el.setAttribute('data-cfg', k); nos.push(n);
+      internos(el).forEach(function (f) { n.filhos.push(no(f, k)); });
+      return n;
+    }
+    var arvore = [];
+    // geral (elementos fora das seções) e componentes repetidos em todos os dias
+    var GERAL = [['oc-pub', '🕒 Carimbo “versão oficial · publicada em…” no cabeçalho'], ['oc-busca', '🔎 Botão de busca flutuante'], ['oc-farol', '🟡 Farol (bolinha) na aba Dinheiro']];
+    var REPET = [['oc-resumo', 'Resumo de 2 linhas do grupinho fechado'], ['oc-drclima', 'Ícone do clima no grupinho fechado'], ['oc-festa', 'Selo de data comemorativa (🎂 🎆 🥂)'],
+      ['oc-orcdia', '💰 Previsto do dia contra o teto'], ['oc-clima', '⛅ Tempo no alto do dia'], ['oc-treino', '🏋️ Treino da manhã'], ['oc-precos', '💲 Preço por pessoa'], ['oc-notas', '⭐ Nota do Google'],
+      ['oc-bh', '👨‍👩‍👧 Comparação com a refeição de BH'], ['oc-links', '📍 Botões de mapa, site e Instagram'], ['oc-alt', '🔁 Alternativas, trocas e planos B'], ['oc-comoir', '🧭 Como ir (trajetos)'],
+      ['oc-mapa', '🗺️ Mapa do dia'], ['oc-anot', '✍️ Minhas anotações no dia']];
+    document.querySelectorAll('main > section').forEach(function (sec) {
+      if (sec.id === 'config') return;
+      var h = sec.querySelector(':scope > h2'), n = { el: sec, chave: sec.id, rot: limpa(h ? h.childNodes[0].textContent : sec.id), tipo: 'seção', filhos: [], sec: true };
+      sec.setAttribute('data-cfg', sec.id); nos.push(n); usados[sec.id] = 1;
+      var dias = null;
+      [].forEach.call(sec.children, function (c) {
+        if (c.matches('h2, script, template, style') || c.classList.contains('v-aviso')) return;
+        if (c.classList.contains('dia')) {
+          if (!dias) { dias = { chave: sec.id + '>dias', rot: '📅 Dias do roteiro (grupinhos)', tipo: 'grupo', filhos: [], virtual: true }; n.filhos.push(dias); nos.push(dias);
+            REPET.forEach(function (r) { var x = { chave: 'rep:' + r[0], rot: 'Em todos os dias: ' + r[1], tipo: 'em todos', filhos: [], classe: r[0] }; dias.filhos.push(x); nos.push(x); }); }
+          dias.filhos.push(no(c, sec.id + '>dias')); return;
+        }
+        if (c.id === 'abasDias' && document.getElementById('roteiro').classList.contains('sanfona')) return;
+        n.filhos.push(no(c, sec.id));
+      });
+      arvore.push(n);
+    });
+    var geral = { chave: 'geral', rot: '🧩 Geral (fora das abas)', tipo: 'grupo', filhos: [], virtual: true, sec: true };
+    GERAL.forEach(function (r) { var x = { chave: 'rep:' + r[0], rot: r[1], tipo: 'componente', filhos: [], classe: r[0] }; geral.filhos.push(x); nos.push(x); });
+    arvore.unshift(geral); nos.push(geral);
+    // aplicar
+    function aplicar() {
+      nos.forEach(function (n) {
+        var o = !!off[n.chave];
+        if (n.el) n.el.classList.toggle('cfg-off', o);
+        if (n.classe) document.documentElement.classList.toggle(n.classe, o);
+      });
+      // grupo virtual dos dias: oculta todos os dias
+      nos.forEach(function (n) { if (n.virtual && n.chave !== 'geral') n.filhos.forEach(function (f) { if (f.el) f.el.classList.toggle('cfg-off', !!off[n.chave] || !!off[f.chave]); }); });
+      if (off['geral']) GERAL.forEach(function (r) { document.documentElement.classList.add(r[0]); });
+      // menu: a aba some quando todas as seções do grupo estão ocultas
+      document.querySelectorAll('nav a[href^="#"]').forEach(function (a) {
+        var s0 = document.querySelector(a.getAttribute('href')); if (!s0 || s0.id === 'config') return;
+        var grupo = [s0], x = s0.nextElementSibling; while (x && x.matches('section.sub')) { grupo.push(x); x = x.nextElementSibling; }
+        a.classList.toggle('cfg-off', grupo.every(function (g) { return g.classList.contains('cfg-off'); }));
+      });
+      // atalhos de sub-menu que levam a seções ocultas
+      document.querySelectorAll('.sub-nav a').forEach(function (a) { var t = document.querySelector(a.getAttribute('href')); a.classList.toggle('cfg-off', !!(t && t.classList.contains('cfg-off'))); });
+      var q = Object.keys(off).length; var c = document.getElementById('cfgConta');
+      if (c) c.textContent = q ? q + (q === 1 ? ' item oculto' : ' itens ocultos') + ' (o que está dentro deles some junto).' : 'Tudo visível.';
+      if (window.recalcularMapas) try { window.recalcularMapas(); } catch (e) {}
+      if (typeof pintarModo === 'function' && document.getElementById('cfgPerso')) pintarModo();
+    }
+    // desenhar a árvore
+    function li(n, herdado) {
+      var el = document.createElement('li'), cb = '<label><input type="checkbox" data-k="' + n.chave + '"' + (off[n.chave] ? '' : ' checked') + '> <span>' + n.rot.replace(/</g, '&lt;') + ' <span class="cfg-tipo">' + n.tipo + '</span>' + (n.sec && ESSENCIAL.indexOf(n.chave) >= 0 ? ' <span class="cfg-ess">⭐ essencial</span>' : '') + '</span></label>';
+      if (herdado) el.className = 'cfg-herda';
+      if (n.filhos.length) {
+        el.innerHTML = '<details' + (n.sec ? ' class="cfg-sec"' : '') + '><summary>' + cb + '</summary><ul></ul></details>';
+        var ul = el.querySelector('ul'); n.filhos.forEach(function (f) { ul.appendChild(li(f, herdado || !!off[n.chave])); });
+      } else { el.innerHTML = '<div class="cfg-folha">' + cb + '</div>'; }
+      return el;
+    }
+    function desenhar() {
+      var box = document.getElementById('cfgArvore'); if (!box) return;
+      var abertos = {}; box.querySelectorAll('details[open] > summary input').forEach(function (i) { abertos[i.dataset.k] = 1; });
+      var ul = document.createElement('ul'); arvore.forEach(function (n) { ul.appendChild(li(n, false)); });
+      box.innerHTML = ''; box.appendChild(ul);
+      box.querySelectorAll('details > summary input').forEach(function (i) { if (abertos[i.dataset.k]) i.closest('details').open = true; });
+    }
+    document.getElementById('cfgArvore').addEventListener('click', function (e) { if (e.target.matches('summary input, summary label, summary label *')) e.stopPropagation(); if (e.target.closest('summary label')) { e.preventDefault(); var i = e.target.closest('label').querySelector('input'); if (e.target !== i) i.checked = !i.checked; i.dispatchEvent(new Event('change', { bubbles: true })); } });
+    document.getElementById('cfgArvore').addEventListener('change', function (e) {
+      var k = e.target.dataset.k; if (!k) return;
+      if (e.target.checked) delete off[k]; else off[k] = 1;
+      salvar(); aplicar(); desenhar();
+    });
+    var ESSENCIAL = ['roteiro', 'voos', 'hospedagem', 'seguros', 'documentos', 'tickets', 'contatos'];
+    function modoAtual() {
+      var k = Object.keys(off); if (!k.length) return 'tudo';
+      var opc = arvore.filter(function (n) { return !n.virtual && ESSENCIAL.indexOf(n.chave) < 0; }).map(function (n) { return n.chave; });
+      return k.length === opc.length && opc.every(function (c) { return off[c]; }) ? 'essencial' : 'perso';
+    }
+    function pintarModo() {
+      var m = modoAtual();
+      document.querySelectorAll('.cfg-modo button').forEach(function (b) { var on = b.dataset.modo === m; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+      document.getElementById('cfgPerso').hidden = m !== 'perso';
+    }
+    document.querySelectorAll('.cfg-modo button').forEach(function (b) { b.setAttribute('role', 'radio'); b.addEventListener('click', function () {
+      off = {};
+      if (b.dataset.modo === 'essencial') arvore.forEach(function (n) { if (!n.virtual && ESSENCIAL.indexOf(n.chave) < 0) off[n.chave] = 1; });
+      salvar(); aplicar(); desenhar();
+    }); });
+    document.getElementById('cfgAbrir').addEventListener('click', function () { var ds = document.querySelectorAll('#cfgArvore details'), algum = [].some.call(ds, function (d) { return !d.open; }); ds.forEach(function (d) { d.open = algum; }); });
+    window.configArvore = function () { return nos.map(function (n) { return n.chave; }); };
+    aplicar(); desenhar();
   })();
 </script>
 </body>
