@@ -695,6 +695,14 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
   .lac-l li small { display: block; color: var(--suave); font-size: .75rem; }
   .lac-l li button { flex: none; border: 1px solid #2e7d32; color: #2e7d32; background: transparent; border-radius: 999px; padding: 2px 10px; cursor: pointer; font-weight: 700; }
   .lac-n { color: #c62828; font-size: .8rem; }
+
+  /* FAQ do chat */
+  .faq-it p { margin: 6px 0; } .faq-it ul { margin: 6px 0; padding-left: 20px; } .faq-it li { margin: 4px 0; }
+  .faq-teste { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+  .faq-perg { border: 1px solid #b7dcbc; background: #eaf6ec; color: #1d6b3a; border-radius: 999px; padding: 6px 12px; font-size: .85rem; font-weight: 600; cursor: pointer; text-align: left; }
+  html.tema-escuro .faq-perg { background: #18301f; border-color: #2f5a3a; color: #bfe7c8; }
+  nav a.nav-so-ico .nav-ico { font-size: 1.35rem; }
+  @media (max-width: 600px) { nav a.nav-so-ico { flex: 0 0 34px; } nav a { font-size: .6rem !important; letter-spacing: -.02em; } .nav-in { gap: 1px !important; } }
 </style>
 </head>
 <body>
@@ -713,7 +721,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">🏠 Volta: sáb, 02/01/2027</span>
       <span class="pill">👨‍👩‍👧 3 adultos · 7 noites · fuso de Brasília</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 08:56</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 09:01</span></p>
     </div>
   </div>
 </header>
@@ -726,7 +734,8 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
   <a href="#voos"><span class="nav-ico">🧳</span>Reservas</a>
   <a href="#checklist"><span class="nav-ico">✅</span>Checklist</a>
   <a href="#notas"><span class="nav-ico">📝</span>Notas</a>
-  <a href="#config"><span class="nav-ico">⚙️</span><span class="nav-txt-cfg">Configurações</span></a>
+  <a href="#faq"><span class="nav-ico">❓</span>FAQ</a>
+  <a href="#config" class="nav-so-ico" aria-label="Configurações" title="Configurações"><span class="nav-ico">⚙️</span></a>
   </div>
 </nav>
 </div>
@@ -1429,6 +1438,32 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       </ul>
       <p class="obs">Fontes: <a href="https://www.viajenaviagem.com/destino/buenos-aires/que-moeda-levar/" target="_blank" rel="noopener">Viaje na Viagem (Argentina)</a> · <a href="https://www.viajenaviagem.com/destino/montevideu/que-moeda-levar" target="_blank" rel="noopener">Viaje na Viagem (Uruguai)</a> · <a href="https://wise.com/br/travel-money/argentine-peso-card" target="_blank" rel="noopener">Wise</a> · <a href="https://www.gub.uy/ministerio-turismo/comunicacion/comunicados/beneficios-para-no-residentes" target="_blank" rel="noopener">Ministerio de Turismo do Uruguai</a></p>
     </details>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ do chat</h2>
+    <p class="obs">Tudo sobre o 💬 chat da viagem. Toque numa pergunta para abrir. Os botões “💬 …” abrem o chat e já fazem a pergunta de exemplo.</p>
+    <details class="card dobra faq-it" open><summary><strong>💬 O que é o chat da viagem?</strong></summary><p>Um jeito rápido de achar qualquer coisa da viagem perguntando, em vez de procurar nas abas: horários, restaurantes, voos, hotel, reservas, documentos, seguro, gastos e checklist. Ele responde com o trecho exato da agenda e mostra de onde veio.</p></details>
+    <details class="card dobra faq-it"><summary><strong>📍 Onde fica o chat?</strong></summary><p>No botão verde <b>💬</b>, no canto de baixo da tela, ao lado da lupa 🔎. Ele aparece em qualquer aba. Para fechar, toque no ✕ do alto do chat.</p></details>
+    <details class="card dobra faq-it"><summary><strong>📒 De onde vêm as respostas?</strong></summary><p><b>Só da sua agenda</b>, o conteúdo deste site: roteiro (na versão aberta, hoje a oficial, da Wilisa), Comer e sair, Reservas, Checklist, Orçamento, Notas e os gastos lançados neste celular. Ele não pesquisa na internet e não inventa: se não estiver na agenda, ele diz que não achou.</p><p>Toda resposta termina com <b>📌 Origem</b>, que diz em que parte da agenda está a informação (ex.: “📒 Reservas · Voos”, “📒 Roteiro · 30 dez · Tarde”).</p></details>
+    <details class="card dobra faq-it"><summary><strong>↗ Para que serve o botão “ver”?</strong></summary><p>Leva você até o lugar de onde veio a resposta: o chat fecha, o dia ou o quadro abre sozinho, a página rola até lá e o trecho fica destacado em amarelo por alguns segundos. Assim dá para ver o resto (mapa, links, reservas) sem procurar.</p></details>
+    <details class="card dobra faq-it"><summary><strong>❓ Que tipo de pergunta ele responde?</strong></summary><p>Perguntas diretas, do jeito que você falaria. Alguns exemplos (toque para testar):</p><p><b>Dias e programação</b></p><div class="faq-teste"><button type="button" class="faq-perg" data-q="O que temos no dia 29?">💬 O que temos no dia 29?</button><button type="button" class="faq-perg" data-q="Que dia vamos a Colonia?">💬 Que dia vamos a Colonia?</button><button type="button" class="faq-perg" data-q="Irei ao Dante?">💬 Irei ao Dante?</button><button type="button" class="faq-perg" data-q="Tem treino no dia 28?">💬 Tem treino no dia 28?</button></div><p><b>Refeições e lugares</b></p><div class="faq-teste"><button type="button" class="faq-perg" data-q="Onde almoçamos no dia 30 e quanto custa?">💬 Onde almoçamos no dia 30 e quanto custa?</button><button type="button" class="faq-perg" data-q="Onde jantamos no dia 31?">💬 Onde jantamos no dia 31?</button><button type="button" class="faq-perg" data-q="Qual a nota do Villegas?">💬 Qual a nota do Villegas?</button><button type="button" class="faq-perg" data-q="Qual o endereço do El Preferido?">💬 Qual o endereço do El Preferido?</button></div><p><b>Voos, hotel e barco</b></p><div class="faq-teste"><button type="button" class="faq-perg" data-q="Qual o número do voo de ida?">💬 Qual o número do voo de ida?</button><button type="button" class="faq-perg" data-q="A que horas sai o voo de volta?">💬 A que horas sai o voo de volta?</button><button type="button" class="faq-perg" data-q="Qual o telefone do hotel?">💬 Qual o telefone do hotel?</button><button type="button" class="faq-perg" data-q="Que horas é o barco?">💬 Que horas é o barco?</button></div><p><b>Reservas, documentos e seguro</b></p><div class="faq-teste"><button type="button" class="faq-perg" data-q="Quais reservas ainda faltam?">💬 Quais reservas ainda faltam?</button><button type="button" class="faq-perg" data-q="Qual o código do Buquebus?">💬 Qual o código do Buquebus?</button><button type="button" class="faq-perg" data-q="Qual a validade do passaporte do Gilberto?">💬 Qual a validade do passaporte do Gilberto?</button><button type="button" class="faq-perg" data-q="Qual o bilhete do seguro da Wilisa?">💬 Qual o bilhete do seguro da Wilisa?</button></div><p><b>Dinheiro</b></p><div class="faq-teste"><button type="button" class="faq-perg" data-q="Como estamos de gastos?">💬 Como estamos de gastos?</button><button type="button" class="faq-perg" data-q="Precisa de pesos uruguaios?">💬 Precisa de pesos uruguaios?</button><button type="button" class="faq-perg" data-q="Onde trocar dinheiro em espécie?">💬 Onde trocar dinheiro em espécie?</button></div></details>
+    <details class="card dobra faq-it"><summary><strong>✍️ Como perguntar para ele acertar mais?</strong></summary><ul><li>Uma coisa por pergunta: “qual o telefone do hotel?” funciona melhor que “me fala tudo do hotel e do voo”.</li><li>Diga o dia quando importar: “dia 30”, “30/12”, “no aniversário”, “no Réveillon”, “em Colonia”.</li><li>Use o nome do lugar como está no roteiro (Hierro, Villegas, Uptown, Buquebus…). Erro de uma letra ele entende (“bario chino”).</li><li>Para saber de uma pessoa, diga o nome: “passaporte da Ana”, “bilhete do seguro da Wilisa”.</li></ul></details>
+    <details class="card dobra faq-it"><summary><strong>🤔 E quando ele não entende a pergunta?</strong></summary><p>Ele pergunta de volta, com botões, até achar o que você quer. Ex.: “Que dia vou?” → “Que dia vamos aonde?” com Buenos Aires, Colonia e os passeios. Toque numa opção ou escreva a resposta (“Recoleta”). Se você mudar de assunto e fizer outra pergunta, ele esquece a anterior.</p><div class="faq-teste"><button type="button" class="faq-perg" data-q="Que dia vou?">💬 Que dia vou?</button></div></details>
+    <details class="card dobra faq-it"><summary><strong>🔍 “Não achei isso na sua agenda”: e agora?</strong></summary><p>Quer dizer que a informação ainda não está no site. A pergunta vai automaticamente para o <b>📋 relatório de lacunas</b>, para a agenda ser completada depois. Se você acha que a informação está lá, tente perguntar de outro jeito (com o nome do lugar ou o dia) e, se mesmo assim não der, mande um print: é ajuste no chat.</p></details>
+    <details class="card dobra faq-it"><summary><strong>📋 O que é o relatório de lacunas?</strong></summary><p>A lista das perguntas que a agenda não soube responder, das mais repetidas para as menos, com a data da última vez. Fica em <b>⚙️ Configurações › 📋 Relatório de lacunas</b> e também no botão “📋 Lacunas” do chat.</p><ul><li><b>📋 Copiar relatório</b>: copia a lista para mandar ao Claude e completar a agenda.</li><li><b>✓</b> ao lado de cada pergunta: tira da lista o que já foi resolvido.</li><li><b>🗑️ Limpar</b>: apaga a lista toda.</li></ul><p>Cada celular tem a sua lista.</p></details>
+    <details class="card dobra faq-it"><summary><strong>🎤 Dá para falar em vez de digitar?</strong></summary><p>Sim. Toque no <b>🎤</b> ao lado do campo, fale a pergunta e espere: o texto aparece enquanto você fala e a pergunta é enviada quando você para. Toque de novo para parar antes.</p><ul><li>Na primeira vez o navegador pede licença para usar o microfone: toque em Permitir.</li><li>Se o navegador não reconhecer voz (ou o microfone estiver bloqueado), o chat avisa: use o microfone do próprio teclado do celular (ditado) dentro do campo.</li><li>Pergunta falada é respondida em voz.</li></ul></details>
+    <details class="card dobra faq-it"><summary><strong>🔊 Ele lê as respostas em voz alta?</strong></summary><p>Sim: o botão <b>🔇/🔊</b> no alto do chat liga e desliga a leitura de todas as respostas. Cada resposta também tem um 🔊 para ouvir só aquela. Códigos e links não são lidos.</p></details>
+    <details class="card dobra faq-it"><summary><strong>📅 Posso perguntar “hoje” e “amanhã”?</strong></summary><p>Sim, durante a viagem (26/12 a 02/01): “o que temos amanhã?” responde o dia seguinte. Antes de 26/12 ele avisa que a viagem ainda não começou e pede o dia.</p></details>
+    <details class="card dobra faq-it"><summary><strong>📘📗 Ele responde por qual roteiro?</strong></summary><p>Pela versão aberta no Roteiro. Por padrão é a oficial, da Wilisa. Se você trocar para a do Gilberto, o chat passa a responder por ela.</p></details>
+    <details class="card dobra faq-it"><summary><strong>💳 E os gastos que ele mostra?</strong></summary><p>São os lançamentos feitos neste celular, em Dinheiro. Os que têm “[exemplo]” são fictícios: dá para tirar em Dinheiro › Lançamentos › “Remover dados de exemplo”.</p></details>
+    <details class="card dobra faq-it"><summary><strong>📶 Funciona sem internet?</strong></summary><p>Sim, sem chave da API: a busca é feita no próprio celular, com a página já aberta. Só a conversa com chave da API precisa de internet.</p></details>
+    <details class="card dobra faq-it"><summary><strong>🔒 O que fica guardado? É privado?</strong></summary><p>As perguntas e respostas ficam só neste celular, neste navegador (o botão <b>🧹 Limpar</b> apaga). Sem chave da API, nada sai do celular. Com chave, a pergunta e a agenda são enviadas à Anthropic para o Claude responder.</p></details>
+    <details class="card dobra faq-it"><summary><strong>🔑 Para que serve a chave da API do Claude?</strong></summary><p>É opcional. Com ela, o chat vira uma conversa de verdade com o Claude (entende perguntas mais soltas, compara dias, sugere), ainda <b>só com a agenda</b> como base. Sem ela, funciona a busca na agenda, que já responde as perguntas diretas.</p><ul><li>Onde conseguir: platform.claude.com › Settings › API keys (é preciso comprar créditos antes; o plano do app Claude não inclui a API).</li><li>Onde colar: ⚙️ Configurações › 💬 Chat da viagem › Salvar chave, em cada celular.</li><li>Custo: alguns centavos de dólar por pergunta, descontados dos créditos.</li><li>Segurança: a chave fica só no celular, nunca vai para o site. Não salve em aparelho de outra pessoa; dá para apagar a qualquer hora.</li></ul></details>
+    <details class="card dobra faq-it"><summary><strong>✍️ Ele muda o roteiro?</strong></summary><p>Não. O chat só lê a agenda. Com chave da API, quando você pede para incluir algo, ele sugere o melhor dia e mostra o botão “✍️ Incluir no roteiro”, que grava como <b>anotação</b> daquele dia (aparece no dia, e dá para editar em Notas). Mudança definitiva no roteiro é pedida ao Claude, que publica a nova versão do site.</p></details>
+    <details class="card dobra faq-it"><summary><strong>📱 Por que no celular da Wilisa as respostas são diferentes?</strong></summary><p>O roteiro é o mesmo para todos, mas histórico do chat, gastos lançados, anotações e relatório de lacunas ficam guardados em cada celular. Para o mesmo resultado, os lançamentos precisam ser feitos no mesmo aparelho (ou passados por backup, em Dinheiro).</p></details>
+    <details class="card dobra faq-it"><summary><strong>👓 O chat segue a letra grande e o modo escuro?</strong></summary><p>Sim. O que você escolher em ⚙️ Configurações › Leitura e acessibilidade (tamanho do texto, “Estou sem óculos”, contraste, tema claro ou escuro) vale também para o chat. O botão <b>Aa</b> troca o tamanho do texto de qualquer tela.</p></details>
+    <details class="card dobra faq-it"><summary><strong>🙈 Como esconder o botão do chat?</strong></summary><p>Em ⚙️ Configurações › O que aparece na página › 🧩 Geral, desmarque “💬 Botão de chat”. Para trazer de volta, marque de novo.</p></details>
   </section>
 
   <section id="config">
@@ -2897,6 +2932,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       S('orcamento', '💰 Orçamento'),
       C('🧳 Reservas', null, { chave: 'reservas', sec: true, virtual: true, ess: true, filhos: [S('seguros', '🛡️ Seguro', [K('seguros', '📋 Principais coberturas', '📋 Coberturas do seguro')]), S('documentos', '🪪 Documentos (passaportes)'), K('tickets', '🍽️ Reservas de restaurantes', '🍽️ Reservas de restaurantes'), S('contatos', '📞 Contatos')] }),
       S('checklist', '✅ Checklist', [K('checklist', '✅ Já feito', '✅ Já feito')]),
+      S('faq', '❓ FAQ do chat'),
       S('notas', '📝 Notas', [K('notas', '🚇 Metrô', '🚇 Guia do metrô'), K('notas', '🚗 Uber', '🚗 Guia do Uber'), K('notas', '🇺🇾 Colonia', '🇺🇾 Guia de Colonia'), K('notas', '💱 Estratégia', '💱 Estratégia de câmbio')])
     ];
     function limparNulos(l) { return l.filter(Boolean).map(function (n) { n.filhos = limparNulos(n.filhos || []); return n; }); }
@@ -2904,7 +2940,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     var nos = []; (function andar(l) { l.forEach(function (n) { nos.push(n); if (n.el) n.el.setAttribute('data-cfg', n.chave); andar(n.filhos); }); })(ARV);
     var validas = {}; nos.forEach(function (n) { validas[n.chave] = 1; }); Object.keys(off).forEach(function (k) { if (!validas[k]) delete off[k]; });
     var DEP = { 'rep:oc-clima': 'clima', 'rep:oc-drclima': 'clima' };
-    var OPCIONAIS = ['clima', 'ondeir', 'gastos', 'orcamento', 'checklist', 'notas'];
+    var OPCIONAIS = ['clima', 'ondeir', 'gastos', 'orcamento', 'checklist', 'notas', 'faq'];
     function aplicar() {
       document.querySelectorAll('.cfg-off').forEach(function (e) { e.classList.remove('cfg-off'); });
       R.className = R.className.replace(/\boc-[\w-]+/g, '').trim();
@@ -3237,7 +3273,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
         if (p.tipo === 'quando') { var r0 = quandoVou(objeto(q)); if (r0) return r0; var pa = parecidos(objeto(q)); if (pa.length && (p.n || 0) < 2) { pendente = { tipo: 'quando', n: (p.n || 0) + 1 }; return { txt: 'Não achei “' + q + '” no roteiro. É algum destes?\n' + opcoes(pa.concat(['Outro lugar…'])), ori: '📒 Roteiro', pergunta: true }; } return null; }
         if (p.tipo === 'refinar') { var r1 = responderLocal(p.q + ' ' + q) || responderLocal(q); if (r1) return r1; if ((p.n || 0) < 1) { pendente = { tipo: 'refinar', q: p.q + ' ' + q, n: 1 }; return { txt: 'Ainda não achei. Pode dizer de outro jeito, ou o nome do lugar, do dia ou da reserva?\n' + opcoes(['Voos', 'Hotel', 'Reservas que faltam', 'O que temos amanhã?']), ori: '📒 Agenda', pergunta: true }; } return null; }
       }
-      if (ehQuando && qualDia(q) < 0) {
+      if (ehQuando && (qualDia(q) < 0 || !/\d|hoje|amanha/.test(n))) {
         var obj = objeto(q), r2 = quandoVou(obj);
         if (r2) return r2;
         pendente = { tipo: 'quando', n: 0 };
@@ -3371,6 +3407,8 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     $('lacLimpar').onclick = function () { if (!lac.length || !confirm('Limpar o relatório de lacunas?')) return; lac = []; gravar(CL, lac); pintarLacunas(); };
     $('chatLacunas').onclick = function () { pn.hidden = true; var c = document.getElementById('cfgLacunas'); c.classList.remove('cfg-off'); var topo = document.getElementById('topoFixo'), h = topo ? topo.getBoundingClientRect().height : 120; setTimeout(function () { window.scrollTo({ top: c.getBoundingClientRect().top + window.scrollY - h - 12, behavior: 'smooth' }); setTimeout(function () { var h2 = topo ? topo.getBoundingClientRect().height : h; window.scrollTo({ top: c.getBoundingClientRect().top + window.scrollY - h2 - 12 }); c.classList.add('ch-destaque'); setTimeout(function () { c.classList.remove('ch-destaque'); }, 2500); }, 700); }, 50); };
     window.chatContexto = contexto;
+    window.chatPerguntar = function (q) { if (pn.hidden) abrir(); $('chatTxt').value = q; enviar(); };
+    document.addEventListener('click', function (e) { var b = e.target.closest('.faq-perg'); if (b) window.chatPerguntar(b.dataset.q); });
   })();
 </script>
 </body>
