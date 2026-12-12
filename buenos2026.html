@@ -616,6 +616,58 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
   html.tema-escuro.lt-contraste { --suave: #d6e0ea; --texto: #ffffff; --borda: #5f7286; }
   html.tema-escuro.lt-contraste .obs, html.tema-escuro.lt-contraste .dia-resumo, html.tema-escuro.lt-contraste th { color: #d6e0ea !important; }
   html.tema-escuro.lt-contraste .card, html.tema-escuro.lt-contraste .dia { border-color: #5f7286; }
+
+  /* chat da viagem */
+  #btnChat { position: fixed; right: 72px; bottom: 16px; z-index: 50; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #2e7d32; color: #fff; font-size: 1.3rem; box-shadow: 0 4px 14px rgba(0,0,0,.3); cursor: pointer; }
+  html.oc-chat #btnChat { display: none !important; }
+  #chatPainel { position: fixed; inset: auto 0 0 0; z-index: 80; height: min(78vh, 680px); background: var(--card); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 30px rgba(0,0,0,.25); display: flex; flex-direction: column; max-width: 720px; margin: 0 auto; }
+  #chatPainel[hidden] { display: none; }
+  .ch-cab { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--borda); }
+  .ch-cab b { flex: 1; }
+  .ch-cab small { display: block; font-weight: 400; color: var(--suave); font-size: .75rem; }
+  .ch-cab button { border: 1px solid var(--borda); background: transparent; color: var(--texto); border-radius: 999px; padding: 4px 10px; cursor: pointer; font-size: .8rem; }
+  #chatMsgs { flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .ch-m { max-width: 88%; padding: 8px 12px; border-radius: 14px; line-height: 1.45; font-size: .95rem; overflow-wrap: break-word; }
+  .ch-eu { align-self: flex-end; background: #dcefff; color: #10263d; border-bottom-right-radius: 4px; }
+  .ch-ia { align-self: flex-start; background: #f1f4f8; color: var(--texto); border-bottom-left-radius: 4px; }
+  .ch-ia p { margin: 0 0 6px; } .ch-ia p:last-child { margin: 0; } .ch-ia ul { margin: 4px 0; padding-left: 18px; }
+  .ch-aviso { align-self: center; font-size: .8rem; color: var(--suave); text-align: center; max-width: 95%; }
+  .ch-sug { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ch-sug button { border: 1px solid #c3d6ec; background: #eaf2fb; color: var(--azul-escuro); border-radius: 999px; padding: 5px 10px; font-size: .82rem; cursor: pointer; text-align: left; }
+  .ch-pe { display: flex; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--borda); }
+  .ch-pe textarea { flex: 1; resize: none; font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--borda); background: var(--fundo); color: var(--texto); max-height: 120px; }
+  .ch-pe button { border: 0; border-radius: 14px; padding: 0 16px; background: #2e7d32; color: #fff; font-weight: 700; cursor: pointer; }
+  .ch-pe button:disabled { opacity: .5; }
+  html.tema-escuro .ch-eu { background: #1f4a73; color: #eef5ff; } html.tema-escuro .ch-ia { background: #243242; }
+  html.tema-escuro .ch-sug button { background: #1f2d3b; border-color: #34475b; color: var(--texto); }
+  html.tema-escuro #btnChat { background: #2b6a2f; }
+  @media print { #btnChat, #chatPainel { display: none !important; } }
+
+  .ch-web { border: 1px solid var(--borda) !important; background: transparent !important; color: var(--texto) !important; padding: 0 10px !important; font-size: 1.1rem; }
+  .ch-web[aria-pressed="true"] { background: #1a5fa8 !important; border-color: #1a5fa8 !important; }
+  .ch-tag { font-size: .7rem; font-weight: 700; background: #1a5fa8; color: #fff; border-radius: 6px; padding: 0 5px; }
+  .ch-orig { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--borda); font-size: .8rem; color: var(--suave); }
+  .ch-fontes { margin-top: 4px; font-size: .8rem; } .ch-fontes a { overflow-wrap: anywhere; }
+  .ch-incl { display: block; margin-top: 8px; border: 0; border-radius: 10px; padding: 8px 12px; background: #2e7d32; color: #fff; font-weight: 700; cursor: pointer; }
+  .ch-incl:disabled { background: #8fb894; }
+  .ch-incl-txt { font-size: .78rem; color: var(--suave); margin-top: 3px; }
+
+  .ch-modo { display: flex; align-items: center; gap: 6px; padding: 8px 12px 0; border-top: 1px solid var(--borda); }
+  .ch-modo button { border: 1px solid #c3d6ec; background: transparent; color: var(--texto); border-radius: 999px; padding: 5px 12px; font-weight: 700; font-size: .85rem; cursor: pointer; }
+  .ch-modo button.on { background: #1f3b57; border-color: #1f3b57; color: #fff; }
+  .ch-modo button[data-m="web"].on { background: #1a5fa8; border-color: #1a5fa8; }
+  .ch-modo span { font-size: .75rem; color: var(--suave); }
+  .ch-pe { border-top: 0 !important; }
+  .ch-tag.ag { background: #1f3b57; }
+  .ch-achado { margin-top: 8px; padding: 8px 10px; border-radius: 10px; border: 1px dashed #1a5fa8; font-size: .85rem; }
+  .ch-add, .ch-add-ok, .ch-add-melhor { margin-top: 6px; border: 0; border-radius: 10px; padding: 6px 10px; background: #1a5fa8; color: #fff; font-weight: 700; cursor: pointer; font-size: .82rem; }
+  .ch-add-box { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; } .ch-add-box[hidden] { display: none; }
+  .ch-add-box select { font: inherit; font-size: 16px; padding: 4px 6px; border-radius: 8px; }
+  .ch-add-melhor { background: #2e7d32; }
+
+  .ch-int-tit, .ch-ext-tit { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; color: #1f3b57; }
+  .ch-ext { border: 1px solid #1a5fa8; background: #eef5ff !important; } .ch-ext-tit { color: #1a5fa8; }
+  html.tema-escuro .ch-ext { background: #17304a !important; } html.tema-escuro .ch-ext-tit { color: #8cc4ff; } html.tema-escuro .ch-int-tit { color: #9cc3ea; }
 </style>
 </head>
 <body>
@@ -634,7 +686,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">🏠 Volta: sáb, 02/01/2027</span>
       <span class="pill">👨‍👩‍👧 3 adultos · 7 noites · fuso de Brasília</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 08:04</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 08:14</span></p>
     </div>
   </div>
 </header>
@@ -1374,6 +1426,19 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <strong>🔒 Privacidade</strong>
       <label class="cfg-sw"><input type="checkbox" id="cfgSens"> <span>Esconder códigos de reserva, e-tickets, bilhetes e passaportes<small>ficam embaçados; um toque mostra por 10 segundos (bom para usar o celular em público)</small></span></label>
       <label class="cfg-sw"><input type="checkbox" id="cfgValores"> <span>Esconder valores em dinheiro<small>saldos, gastos e orçamento embaçados; um toque mostra por 10 segundos</small></span></label>
+    </div>
+    <div class="card" id="cfgChat">
+      <strong>💬 Chat da viagem (Claude)</strong>
+      <p class="obs">O 💬 no canto da tela abre uma conversa sobre o roteiro, as reservas, o orçamento e os gastos. Funciona de dois jeitos:</p>
+      <p class="obs">A pesquisa é sempre primeiro na sua agenda (📒 interna). Se a resposta não estiver lá, o chat busca na web e mostra numa resposta separada, marcada 🌐 Externo, com os sites de origem; as duas bases nunca se misturam na mesma resposta. Para ir direto à web: botão “🌐 Só na web” ou “pesquise na web…”. O que vier de fora pode ser adicionado ao roteiro com um toque, no dia que você escolher ou no melhor dia (escolhido pela agenda).</p>
+      <p class="obs"><b>Sem chave:</b> a pergunta vai, junto com o resumo da viagem, para o Claude (site ou app), numa conversa nova.<br><b>Com chave da API do Claude:</b> a conversa acontece aqui dentro, com a agenda inteira como contexto. A chave fica só neste aparelho (nunca vai para o site) e o uso é cobrado na sua conta da Anthropic (centavos por pergunta). Crie a chave em console.anthropic.com › API Keys. Não salve a chave em aparelho de outra pessoa.</p>
+      <div class="g-linha">
+        <label class="g-larga">Chave da API (começa com sk-ant-)<input id="chatChave" type="password" autocomplete="off" placeholder="sk-ant-…"></label>
+      </div>
+      <div class="g-linha">
+        <label>Modelo<select id="chatModelo"><option value="claude-sonnet-5-5">Sonnet 5.5 (equilíbrio)</option><option value="claude-haiku-5-5">Haiku 5.5 (mais rápido e barato)</option><option value="claude-opus-5-5">Opus 5.5 (mais caprichado)</option></select></label>
+      </div>
+      <div class="cfg-barra"><button type="button" id="chatSalvar">💾 Salvar chave</button><button type="button" id="chatApagar">🗑️ Apagar chave</button><span id="chatStatus"></span></div>
     </div>
     <div class="card">
       <strong>👁️ O que aparece na página</strong>
@@ -2544,6 +2609,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     noRoteiro();
     if (editando) { var t = $('anLista').querySelector('.an-ed'); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }
   }
+  window.adicionarAnotacao = function (tipo, texto, data) { lista.unshift({ id: Date.now(), tipo: ICO[tipo] ? tipo : 'nota', texto: texto, data: DIAS.indexOf(data) >= 0 ? data : '', criado: Date.now() }); salvar(); desenhar(); };
   $('anAdd').addEventListener('click', function () {
     var t = $('anTexto').value.trim(); if (!t) { $('anTexto').focus(); return; }
     lista.unshift({ id: Date.now(), tipo: $('anTipo').value, texto: t, data: $('anData').value || '', criado: Date.now() });
@@ -2786,7 +2852,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     function K(sec, ini, rot, filhos) { var el = card(sec, ini); return el ? C(rot || ini, el, { chave: sec + '>' + ini.replace(/[^\wÀ-ú]+/g, '-').toLowerCase(), filhos: filhos || [] }) : null; }
     function E(sel, rot, chave) { var el = document.querySelector(sel); return el ? C(rot, el, { chave: chave }) : null; }
     var ARV = [
-      C('🧩 Geral', null, { chave: 'geral', sec: true, virtual: true, filhos: [rep('oc-pub', '🕒 Carimbo “versão oficial · publicada em…” no cabeçalho'), rep('oc-busca', '🔎 Botão de busca flutuante'), rep('oc-farol', '🟡 Farol (bolinha) na aba Dinheiro')] }),
+      C('🧩 Geral', null, { chave: 'geral', sec: true, virtual: true, filhos: [rep('oc-pub', '🕒 Carimbo “versão oficial · publicada em…” no cabeçalho'), rep('oc-busca', '🔎 Botão de busca flutuante'), rep('oc-chat', '💬 Botão de chat'), rep('oc-farol', '🟡 Farol (bolinha) na aba Dinheiro')] }),
       C('🗺️ Roteiro dia a dia', null, { chave: 'roteiro-fixo', sec: true, fixo: true, filhos: [
         E('#roteiro .versoes', 'Seletor de versão (📘 Gilberto × 📗 Wilisa)', 'roteiro>versoes'), E('#busca', '🔎 Campo de busca no topo do roteiro', 'roteiro>busca'),
         rep('oc-resumo', 'Resumo de 2 linhas nos dias fechados'), rep('oc-orcdia', '💰 Previsto do dia contra o teto'), rep('oc-treino', '🏋️ Treino da manhã'),
@@ -2847,6 +2913,159 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     document.querySelectorAll('.cfg-modo button[data-modo]').forEach(function (b) { b.addEventListener('click', function () { off = {}; if (b.dataset.modo === 'essencial') OPCIONAIS.forEach(function (k) { off[k] = 1; }); aplicar(); desenhar(); }); });
     window.configArvore = function () { return nos.map(function (n) { return n.chave; }); };
     aplicarLeitura(); aplicarPriv(); aplicar(); desenhar();
+  })();
+</script>
+
+<script>
+  // chat da viagem: pergunta ao Claude com a agenda como contexto (API com chave guardada no aparelho, ou abrindo o Claude)
+  (function () {
+    var CK = 'viagemBA2026_chat', CH = 'viagemBA2026_chatHist';
+    function ler(k, d) { try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch (e) { return d; } }
+    function gravar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    var cfg = ler(CK, { modelo: 'claude-sonnet-5-5' }), hist = ler(CH, []);
+    function limpa(t) { return (t || '').replace(/[ \t ]+/g, ' ').replace(/\s*\n\s*/g, '\n').replace(/\n{3,}/g, '\n\n').trim(); }
+    function texto(el) {
+      if (!el) return '';
+      var c = el.cloneNode(true);
+      c.querySelectorAll('script, template, style, .links, .rc-lk, .sub-nav, .versoes, .busca, #abasDias, .mapa-dia, .mapa-cont, button, input, select, textarea, .cl-no-dia').forEach(function (x) { x.remove(); });
+      c.querySelectorAll('br').forEach(function (b) { b.replaceWith('\n'); });
+      c.querySelectorAll('div, p, li, tr, h2, h3, summary, details').forEach(function (x) { x.append('\n'); });
+      c.querySelectorAll('td, th').forEach(function (x) { x.append(' | '); });
+      return limpa(c.textContent);
+    }
+    function hojeBA() { try { return new Date().toLocaleString('pt-BR', { timeZone: 'America/Argentina/Buenos_Aires', weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return new Date().toString(); } }
+    function contexto() {
+      var v = window.VERSAO_ROTEIRO || 'wilisa', partes = [];
+      partes.push('ROTEIRO (versão aberta: ' + (v === 'wilisa' ? 'Wilisa, a OFICIAL' : 'Gilberto, alternativa; a oficial é a da Wilisa') + ')');
+      document.querySelectorAll('#roteiro .dia').forEach(function (d) { partes.push('--- ' + texto(d.querySelector('.dia-topo')) + '\n' + texto(d.querySelector('.dia-corpo'))); });
+      [['ondeir', 'COMER E SAIR'], ['voos', 'VOOS'], ['hospedagem', 'HOTEL'], ['seguros', 'SEGURO'], ['tickets', 'TICKETS E RESERVAS'], ['contatos', 'CONTATOS'], ['checklist', 'CHECKLIST'], ['orcamento', 'ORÇAMENTO'], ['notas', 'NOTAS E GUIAS']].forEach(function (x) { partes.push('=== ' + x[1] + '\n' + texto(document.getElementById(x[0]))); });
+      var g = ['gResumo', 'gPorDia', 'gDias', 'gCats', 'sLista', 'gLista'].map(function (id) { return texto(document.getElementById(id)); }).join('\n');
+      partes.push('=== GASTOS LANÇADOS NESTE APARELHO (itens "[exemplo]" são fictícios)\n' + g);
+      return partes.join('\n\n').slice(0, 120000);
+    }
+    function resumoCurto() {
+      var l = ['Viagem em família a Buenos Aires de 26/12/2026 a 02/01/2027 (Gilberto, Wilisa e Ana Letícia; hotel Ker San Telmo; voos Gol CNF↔EZE; dia 28 bate-volta a Colonia de Buquebus). Roteiro oficial (da Wilisa), resumo por dia:'];
+      document.querySelectorAll('#roteiro .dia').forEach(function (d) { var r = d.querySelector('.dia-resumo'); l.push('• ' + limpa(d.querySelector('.dia-num').textContent).replace(/\n/g, ' ') + ' · ' + limpa(d.querySelector('.dia-titulo').textContent) + (r ? ': ' + r.textContent : '')); });
+      return l.join('\n');
+    }
+    var REGRAS = 'Regras da família para escolher dia e lugar: custo-benefício (nem o mais barato, nem sofisticado demais), peso maior aos mais bem avaliados no Google, preço estimado por pessoa, caminhada de até 45 min de dia e 20 min à noite, uma coisa só por noite (um bar OU um restaurante), bares só à tarde/noite e cafés só à tarde, treino de 1 h na academia do hotel antes do café (menos 26, 28 e 1º), a Wilisa prefere milanesas e parrillas e não curte comida chinesa, a Ana anda menos e às vezes volta de Uber. O roteiro oficial é o da Wilisa.';
+    var SIS_AGENDA = 'Você é o assistente da agenda de viagem da família do Gilberto (Gilberto, a esposa Wilisa e a filha Ana Letícia) em Buenos Aires, Réveillon 2026/27. Responda em português do Brasil, curto e direto (é lido no celular). Use o horário de Buenos Aires.\n' +
+      'MODO 📒 AGENDA: responda EXCLUSIVAMENTE com o que está na agenda abaixo (o conteúdo do site). Não use conhecimento geral nem a web, não complete lacunas e não invente códigos, horários ou preços. Se a agenda não tiver a resposta (ou faltar a parte principal dela), diga em uma frase “Isso não está na sua agenda” e termine com a marcação [[NAO_ESTA]] numa linha sozinha: a página então pesquisa na web, à parte. Se a resposta estiver na agenda, nunca use essa marcação.\n' +
+      'ORIGEM: termine toda resposta com uma linha “Origem:” indicando onde está cada informação na agenda (ex.: 📒 Agenda: dia 29/12, Tarde · 📒 Agenda: Orçamento).\n' +
+      'INCLUIR NO ROTEIRO: quando pedirem para incluir um item no roteiro (num dia dado ou “no melhor dia”), escolha o dia pelo que está na agenda (região do dia, horários livres, teto diário) e pelas regras abaixo, explique em uma frase e acrescente, numa linha sozinha, [[INCLUIR|AAAA-MM-DD|tipo|texto]] (tipo: nota, rest, passeio ou compra; texto curto com horário sugerido e os dados do item, incluindo a origem dele). A página transforma isso num botão que grava como anotação daquele dia.\n' + REGRAS;
+    var SIS_WEB = 'Você pesquisa na web para a família do Gilberto, que estará em Buenos Aires de 26/12/2026 a 02/01/2027 (hotel em San Telmo; dia 28 em Colonia del Sacramento, Uruguai). Responda em português do Brasil, curto e direto (é lido no celular).\n' +
+      'MODO 🌐 WEB (base externa): responda EXCLUSIVAMENTE com o que encontrar na busca na web desta conversa. Não use a agenda da viagem nem conhecimento próprio para afirmar fatos; não misture as duas bases. Para cada fato, cite o site.\n' +
+      'Para cada lugar ou atividade que possa entrar na viagem, acrescente, numa linha sozinha, [[ACHADO|texto]] com nome, bairro/endereço, horário de funcionamento nas datas da viagem, preço estimado por pessoa, nota do Google se a busca mostrar, e o site de origem. A página transforma isso num botão para adicionar à agenda.\n' +
+      'Termine com uma linha “Origem: 🌐 Web: <sites>”.\n' + REGRAS;
+
+    // ---------- interface ----------
+    var bt = document.createElement('button'); bt.id = 'btnChat'; bt.type = 'button'; bt.textContent = '💬'; bt.title = 'Conversar sobre a viagem'; bt.setAttribute('aria-label', 'Abrir o chat da viagem');
+    document.body.appendChild(bt);
+    var pn = document.createElement('div'); pn.id = 'chatPainel'; pn.hidden = true; pn.setAttribute('role', 'dialog'); pn.setAttribute('aria-label', 'Chat da viagem');
+    pn.innerHTML = '<div class="ch-cab"><b>💬 Chat da viagem<small id="chatModo"></small></b><button type="button" id="chatLimpar">🧹 Limpar</button><button type="button" id="chatFechar" aria-label="Fechar">✕</button></div>' +
+      '<div id="chatMsgs"></div><div class="ch-modo" role="radiogroup" aria-label="Onde pesquisar"><button type="button" data-m="agenda" class="on">📒 Agenda primeiro</button><button type="button" data-m="web">🌐 Só na web</button><span id="chatModoTxt">se não achar, busca na web</span></div><div class="ch-pe"><textarea id="chatTxt" rows="1" placeholder="Pergunte sobre o roteiro…"></textarea><button type="button" id="chatEnviar">Enviar</button></div>';
+    document.body.appendChild(pn);
+    var $ = function (id) { return document.getElementById(id); };
+    function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function md(t) {
+      var h = esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|\s)\*(.+?)\*(?=\s|$)/g, '$1<i>$2</i>');
+      return h.split(/\n{2,}/).map(function (b) {
+        if (/^\s*[-•*] /m.test(b) && b.split('\n').every(function (l) { return /^\s*([-•*] |$)/.test(l) || !l.trim(); })) return '<ul>' + b.split('\n').filter(function (l) { return l.trim(); }).map(function (l) { return '<li>' + l.replace(/^\s*[-•*] /, '') + '</li>'; }).join('') + '</ul>';
+        return '<p>' + b.replace(/\n/g, '<br>') + '</p>';
+      }).join('');
+    }
+    var SUG = ['O que temos amanhã?', 'Onde almoçamos no dia 30 e quanto custa?', 'Quais reservas ainda faltam fazer?', 'Como estamos de gastos?', 'Sugira um café perto do hotel para a tarde'];
+    function desenhar(pensando) {
+      var m = $('chatMsgs'), h = '';
+      if (!hist.length) h += '<div class="ch-aviso">Pergunte qualquer coisa sobre a viagem. ' + (cfg.chave ? 'A conversa usa a agenda inteira como contexto.' : 'Sem chave da API, a pergunta abre no Claude, já com o resumo da viagem (dá para pôr a chave em Configurações e conversar aqui).') + '</div><div class="ch-sug">' + SUG.map(function (x) { return '<button type="button">' + x + '</button>'; }).join('') + '</div>';
+      hist.forEach(function (x, i) {
+        if (x.oculto) return;
+        if (x.role === 'user') { h += '<div class="ch-m ch-eu">' + (x.web ? '<span class="ch-tag">🌐 só web</span> ' : '') + esc(x.content).replace(/\n/g, '<br>') + '</div>'; return; }
+        var acoes = [], corpo = x.content.replace(/\[\[INCLUIR\|(\d{4}-\d{2}-\d{2})\|(\w+)\|([^\]]+)\]\]/g, function (m0, d, t, tx) { acoes.push([d, t, tx]); return ''; });
+        var achados = []; corpo = corpo.replace(/\[\[ACHADO\|([^\]]+)\]\]/g, function (m0, tx) { achados.push(tx.trim()); return ''; });
+        var orig = '', mo = corpo.match(/\n?\s*Origem:([\s\S]*)$/i); if (mo) { orig = mo[1].trim(); corpo = corpo.slice(0, mo.index); }
+        h += '<div class="ch-m ch-ia' + (x.web ? ' ch-ext' : '') + '">' + (x.web ? '<div class="ch-ext-tit">🌐 Externo · da web' + (x.auto ? ' (não estava na sua agenda)' : '') + '</div>' : '<div class="ch-int-tit">📒 Da sua agenda</div>') + md(corpo.trim()) +
+          (orig ? '<div class="ch-orig">📌 Origem: ' + md(orig).replace(/^<p>|<\/p>$/g, '') + '</div>' : '') +
+          (x.fontes && x.fontes.length ? '<div class="ch-fontes">🌐 Fontes: ' + x.fontes.map(function (f) { return '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.titulo || f.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + '</a>'; }).join(' · ') + '</div>' : '') +
+          achados.map(function (tx) { return '<div class="ch-achado">' + esc(tx) + '<button type="button" class="ch-add">➕ Adicionar à minha agenda</button><div class="ch-add-box" hidden data-t="' + esc(tx) + '"><select aria-label="Dia"><option value="">sem data (só em Notas)</option>' + DIAS.map(function (d) { return '<option value="' + d[0] + '">' + d[1] + '</option>'; }).join('') + '</select><button type="button" class="ch-add-ok">Adicionar</button><button type="button" class="ch-add-melhor">🤖 Escolher o melhor dia</button></div></div>'; }).join('') +
+          acoes.map(function (a, k) { var p = a[0].split('-'), feito = (x.feitos || {})[k]; return '<button type="button" class="ch-incl" data-i="' + i + '" data-k="' + k + '"' + (feito ? ' disabled' : '') + '>' + (feito ? '✅ Incluído no dia ' : '✍️ Incluir no roteiro de ') + p[2] + '/' + p[1] + '</button><div class="ch-incl-txt">' + esc(a[2]) + '</div>'; }).join('') + '</div>';
+        x._acoes = acoes;
+      });
+      if (pensando) h += '<div class="ch-m ch-ia">💭 ' + (typeof pensando === 'string' ? pensando : 'pensando…') + '</div>';
+      m.innerHTML = h; m.scrollTop = m.scrollHeight;
+      m.querySelectorAll('.ch-sug button').forEach(function (b) { b.onclick = function () { $('chatTxt').value = b.textContent; enviar(); }; });
+      m.querySelectorAll('.ch-incl').forEach(function (b) { b.onclick = function () {
+        var x = hist[+b.dataset.i], a = x && x._acoes && x._acoes[+b.dataset.k]; if (!a || !window.adicionarAnotacao) return;
+        window.adicionarAnotacao(a[1], a[2] + ' (via chat)', a[0]); x.feitos = x.feitos || {}; x.feitos[b.dataset.k] = 1; gravar(CH, hist.map(function (y) { var c = Object.assign({}, y); delete c._acoes; return c; })); desenhar(); }; });
+      $('chatModo').textContent = cfg.chave ? 'conversa aqui · ' + ($('chatModelo').selectedOptions[0] || {}).textContent : 'abre no Claude (sem chave da API)';
+    }
+    function abrir() { pn.hidden = false; desenhar(); setTimeout(function () { $('chatTxt').focus(); }, 50); }
+    bt.addEventListener('click', function () { if (pn.hidden) abrir(); else pn.hidden = true; });
+    $('chatFechar').onclick = function () { pn.hidden = true; };
+    $('chatLimpar').onclick = function () { hist = []; gravar(CH, hist); desenhar(); };
+    $('chatTxt').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); enviar(); } });
+    var ocupado = false;
+    function salvarHist() { gravar(CH, hist.map(function (y) { var c = Object.assign({}, y); delete c._acoes; return c; })); }
+    function chamar(web) {
+      // nunca mistura as bases: só vão para o modelo as mensagens do mesmo modo
+      var msgs = hist.filter(function (x) { return !!x.web === web; }).slice(-20).map(function (x) { return { role: x.role, content: x.content || '…' }; });
+      while (msgs.length && msgs[0].role !== 'user') msgs.shift();
+      return fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': cfg.chave, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+        body: JSON.stringify({ model: cfg.modelo || 'claude-sonnet-5-5', max_tokens: 1200, system: web ? [{ type: 'text', text: SIS_WEB + '\nHoje: ' + hojeBA() + '.' }] : [{ type: 'text', text: SIS_AGENDA + '\nAgora em Buenos Aires: ' + hojeBA() + '.' }, { type: 'text', text: 'AGENDA DA VIAGEM:\n' + contexto(), cache_control: { type: 'ephemeral' } }], messages: msgs, tools: web ? [{ type: 'web_search_20250305', name: 'web_search', max_uses: 5 }] : undefined }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error((j.error && j.error.message) || ('erro ' + r.status)); return j; }); })
+        .then(function (j) {
+          var blocos = (j.content || []).filter(function (c) { return c.type === 'text'; }), t = blocos.map(function (c) { return c.text; }).join('').trim(), fontes = [], vistos = {};
+          blocos.forEach(function (c) { (c.citations || []).forEach(function (ci) { if (ci.url && !vistos[ci.url]) { vistos[ci.url] = 1; fontes.push({ url: ci.url, titulo: ci.title }); } }); });
+          var falta = /\[\[NAO_ESTA\]\]/.test(t); t = t.replace(/\[\[NAO_ESTA\]\]/g, '').trim();
+          hist.push({ role: 'assistant', content: t || '(sem resposta)', fontes: fontes, web: web });
+          return falta;
+        })
+        .catch(function (e) { hist.push({ role: 'assistant', web: web, content: '⚠️ Não consegui responder: ' + (e && e.message || 'sem conexão') + '. Confira a internet e a chave em Configurações' + (web ? ' (a busca na web precisa estar liberada na sua conta da API)' : '') + '.' }); return false; });
+    }
+    function enviar() {
+      var q = $('chatTxt').value.trim(); if (!q || ocupado) return;
+      var soWeb = modoAtual === 'web' || /\b(pesquis\w*|busqu\w*|procur\w*|olh\w*)\b[^.?!]{0,25}\b(web|internet|google|on-?line)\b/i.test(q);
+      if (!cfg.chave) {
+        var txt = soWeb ? 'Pesquise na web e cite o site de cada informação. Viagem em família a Buenos Aires de 26/12/2026 a 02/01/2027, hotel em San Telmo. Responda curto, em português. Pergunta: ' + q
+          : 'Responda primeiro só com o contexto da nossa viagem abaixo, dizendo em que parte dele está cada informação. Se a resposta não estiver no contexto, diga isso claramente e então pesquise na web, numa parte separada chamada "🌐 Externo", citando os sites. Responda curto, em português. Pergunta: ' + q + '\n\n' + resumoCurto() + '\n\nHoje (Buenos Aires): ' + hojeBA();
+        try { navigator.clipboard && navigator.clipboard.writeText(txt); } catch (e) {}
+        window.open('https://claude.ai/new?q=' + encodeURIComponent(txt.slice(0, 6000)), '_blank', 'noopener');
+        hist.push({ role: 'user', content: q, web: soWeb }, { role: 'assistant', web: soWeb, content: 'Abri a pergunta no Claude, numa conversa nova, com o resumo da viagem (também copiei o texto, se precisar colar). Para conversar aqui dentro com a agenda inteira, coloque a chave da API em ⚙️ Configurações › 💬 Chat da viagem.' });
+        salvarHist(); $('chatTxt').value = ''; desenhar(); return;
+      }
+      $('chatTxt').value = ''; ocupado = true; $('chatEnviar').disabled = true;
+      function fim() { ocupado = false; $('chatEnviar').disabled = false; salvarHist(); desenhar(); }
+      if (soWeb) { hist.push({ role: 'user', content: q, web: true }); desenhar('🌐 pesquisando na web…'); chamar(true).then(fim); return; }
+      hist.push({ role: 'user', content: q, web: false }); desenhar('📒 procurando na sua agenda…');
+      chamar(false).then(function (falta) {
+        if (!falta) return fim();
+        // não está na agenda: busca na web, à parte, marcada como externa
+        hist.push({ role: 'user', content: q, web: true, oculto: true }); desenhar('🌐 não está na agenda; pesquisando na web…');
+        return chamar(true).then(function () { var u = hist[hist.length - 1]; if (u && u.role === 'assistant') u.auto = true; fim(); });
+      });
+    }
+    $('chatEnviar').onclick = enviar;
+    var modoAtual = 'agenda';
+    function modo(m) {
+      modoAtual = m; document.querySelectorAll('.ch-modo button').forEach(function (b) { var on = b.dataset.m === m; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+      $('chatModoTxt').textContent = m === 'web' ? 'só a base externa, com os sites' : 'se não achar, busca na web';
+      $('chatTxt').placeholder = m === 'web' ? 'Pesquisar na web…' : 'Pergunte sobre o roteiro…';
+    }
+    document.querySelectorAll('.ch-modo button').forEach(function (b) { b.setAttribute('role', 'radio'); b.onclick = function () { modo(b.dataset.m); $('chatTxt').focus(); }; });
+    // adicionar achado da web à agenda: dia escolhido por ele ou o melhor dia (pergunta nova no modo agenda)
+    var DIAS = [['2026-12-26', 'sáb 26/12'], ['2026-12-27', 'dom 27/12'], ['2026-12-28', 'seg 28/12'], ['2026-12-29', 'ter 29/12'], ['2026-12-30', 'qua 30/12'], ['2026-12-31', 'qui 31/12'], ['2027-01-01', 'sex 01/01'], ['2027-01-02', 'sáb 02/01']];
+    $('chatMsgs').addEventListener('click', function (e) {
+      var b = e.target.closest('.ch-add'); if (b) { var box = b.nextElementSibling; box.hidden = !box.hidden; return; }
+      var ok = e.target.closest('.ch-add-ok'); if (ok) { var bx = ok.closest('.ch-add-box'), d = bx.querySelector('select').value, tx = bx.dataset.t; if (window.adicionarAnotacao) window.adicionarAnotacao('passeio', tx + ' (da web, via chat)', d); bx.innerHTML = '✅ Adicionado ' + (d ? 'ao dia ' + d.slice(8) + '/' + d.slice(5, 7) + ' no roteiro' : 'às anotações (sem data)') + '. Dá para editar em Notas.'; return; }
+      var mel = e.target.closest('.ch-add-melhor'); if (mel) { modo('agenda'); $('chatTxt').value = 'Escolha o melhor dia do roteiro para incluir este item, que veio da web: ' + mel.closest('.ch-add-box').dataset.t; enviar(); }
+    });
+    // ---------- configurações ----------
+    function pintarCfg() { $('chatChave').value = ''; $('chatChave').placeholder = cfg.chave ? 'chave salva: sk-ant-…' + cfg.chave.slice(-4) : 'sk-ant-…'; $('chatModelo').value = cfg.modelo || 'claude-sonnet-5-5'; $('chatStatus').textContent = cfg.chave ? '✅ chave salva neste aparelho' : 'sem chave: o chat abre no Claude'; }
+    $('chatSalvar').onclick = function () { var v = $('chatChave').value.trim(); if (v && !/^sk-ant-/.test(v)) { $('chatStatus').textContent = '⚠️ a chave começa com sk-ant-'; return; } if (v) cfg.chave = v; cfg.modelo = $('chatModelo').value; gravar(CK, cfg); pintarCfg(); };
+    $('chatApagar').onclick = function () { delete cfg.chave; gravar(CK, cfg); pintarCfg(); };
+    $('chatModelo').onchange = function () { cfg.modelo = $('chatModelo').value; gravar(CK, cfg); };
+    pintarCfg();
+    window.chatContexto = contexto;
   })();
 </script>
 </body>
