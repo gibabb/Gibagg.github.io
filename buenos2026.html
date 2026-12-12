@@ -1128,7 +1128,7 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
       <ul style="margin:6px 0 0; padding-left:18px">
         <li><b>Referência de casa:</b> em Belo Horizonte, uma refeição em família num restaurante sai ≈ R$ 250 (≈ R$ 83 por pessoa, <span class="cv" data-v="250" data-de="BRL" data-para="ARS" data-pre="≈ ">≈ AR$ 71.000</span> para os 3). No roteiro, cada almoço ou jantar de verdade mostra ao lado 👨‍👩‍👧 quanto sai para a família e quantas vezes isso é a refeição de BH (cinza: até ~1×; amarelo: até 1,6×; vermelho: acima).</li>
         <li>Alimentação: US$ 1.000. Nos dias 29, 31 e 1º o café da manhã reforçado do hotel substitui o almoço (só lanche); nos dias 26, 27 e 30 há almoço de verdade (Las Cabras, Villegas e El Preferido). Conta feita restaurante por restaurante: jantares como El Preferido, Sorrento e Uptown a uns US$ 40 a 50 por pessoa; Florería e Salón 1923 a uns US$ 25 a 35; lanches e meriendas a uns US$ 10 a 15. Parrilla boa: AR$ 35.000 a 45.000 por pessoa.</li>
-        <li><b>Restaurantes cabem no teto do dia:</b> cada dia do roteiro mostra o previsto por pessoa (refeição principal, cafés, lanches e Uber) contra o teto de ≈ AR$ 90.400 por pessoa. Uma refeição de verdade por dia (almoço tardio ou jantar) e o resto leve. No roteiro oficial (o da Wilisa), somando os 8 dias dá ≈ AR$ 743.000 por pessoa, contra AR$ 723.000 de teto: passa ≈ AR$ 20.000 por pessoa (≈ AR$ 60.000 para os 3, uns 3%), e os traslados de Ezeiza vêm à parte; o excesso e os traslados saem da folga de imprevistos. Os dias 26 (+21%), 27 (+25%), 28 (+26%) e 30 (aniversário, +56%) passam do teto; 29, 31, 1º e 2 ficam abaixo. No roteiro do Gilberto (alternativa) daria ≈ AR$ 665.000, com sobra de ≈ AR$ 58.000 por pessoa.</li>
+        <li><b>Restaurantes cabem no teto do dia:</b> cada dia do roteiro mostra o previsto por pessoa (refeição principal, cafés, lanches e Uber) contra o teto de ≈ AR$ 90.400 por pessoa. Uma refeição de verdade por dia (almoço tardio ou jantar) e o resto leve. <span id="orcOfFrase">No roteiro oficial (o da Wilisa), somando os 8 dias dá ≈ AR$ 743.000 por pessoa, contra AR$ 723.000 de teto: passa ≈ AR$ 20.000 por pessoa (≈ AR$ 60.000 para os 3, uns 3%), e os traslados de Ezeiza vêm à parte; o excesso e os traslados saem da folga de imprevistos. Os dias 26 (+21%), 27 (+25%), 28 (+26%) e 30 (aniversário, +56%) passam do teto; 29, 31, 1º e 2 ficam abaixo. No roteiro do Gilberto (alternativa) daria ≈ AR$ 665.000, com sobra de ≈ AR$ 58.000 por pessoa.</span></li>
         <li>Réveillon: US$ 80. Virada na rua, na Puente de la Mujer, depois de uma pizza cedo; espumante comprado no mercado. Os eventos pagos de Puerto Madero custavam de US$ 238 a 365 por pessoa.</li>
         <li>Transporte: US$ 200, somando os cerca de 20 Ubers do roteiro (os dois traslados de Ezeiza, com carro maior, são os mais caros) e as passagens de metrô.</li>
         <li>Atrações: US$ 60. Quase tudo no roteiro é grátis (feiras, igrejas, parques, Barrio Chino, cassino); pagos mesmo só o Farol e os museus de Colonia, mais gorjetas e extras.</li>
@@ -1554,6 +1554,45 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
         te.textContent = '≈ ' + f(estr, 'BRL'); $('totEstr2').textContent = '≈ ' + f(estr, 'BRL');
         $('totEstrUsd').textContent = '≈ ' + f(conv(estr, 'BRL', 'USD'), 'USD');
         $('totViagem').textContent = '≈ ' + f(tot, 'BRL'); $('totViagemUsd').textContent = '≈ ' + f(conv(tot, 'BRL', 'USD'), 'USD');
+        // previsões do roteiro (data-prev de cada dia): custo por versão, botões, frase do orçamento e margem saem daqui
+        (function () {
+          var VARX = 3032400, FOLGA = 863000, TETO = (VARX - FOLGA) / 3 / 8, OFV = window.ROTEIRO_OFICIAL || 'gilberto';
+          function dias(v) {
+            var l = document.querySelectorAll('#roteiro .dia[data-versao="' + v + '"] .orc-dia[data-prev]');
+            if (!l.length) { var tp = document.getElementById('tplRot_' + v); if (tp) l = tp.content.querySelectorAll('.orc-dia[data-prev]'); }
+            return [].map.call(l, function (e) { return +e.getAttribute('data-prev') || 0; });
+          }
+          function pc(x, ref) { var p = Math.round((x / ref - 1) * 100); return '<span class="' + (p > 0 ? 'pc-up' : 'pc-down') + '">' + (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p) + '%</span>'; }
+          function mil(x) { return 'AR$ ' + Math.round(x / 1000).toLocaleString('pt-BR') + ' mil'; }
+          var tab = document.querySelector('table.cmp-custo'), rotulos = [];
+          if (tab) [].forEach.call(tab.rows, function (r, i) { if (i && !r.classList.contains('total')) rotulos.push(r.cells[0].textContent.split(' ')[0]); });
+          var tot = {};
+          ['gilberto', 'wilisa'].forEach(function (v) {
+            var d = dias(v); if (!d.length) return;
+            var t = d.reduce(function (a, b) { return a + b; }, 0); tot[v] = { d: d, t: t };
+            var nomeTab = v === 'wilisa' ? 'Wilisa' : 'Gilberto';
+            if (tab) {
+              var col = -1; [].forEach.call(tab.rows[0].cells, function (h, k) { if (h.textContent.indexOf(nomeTab) >= 0) col = k; });
+              var cs = col < 0 ? [] : [].slice.call(tab.rows, 1).map(function (r) { return r.cells[col]; }).filter(Boolean);
+              [].forEach.call(cs, function (c, k) {
+                if (k < d.length) c.innerHTML = f(d[k], 'ARS') + ' <small>(' + pc(d[k], TETO) + ')</small>';
+                else c.innerHTML = f(t, 'ARS') + '/pessoa <small>(~' + f(conv(t, 'ARS', 'BRL'), 'BRL') + ' · ' + pc(t, TETO * 8) + ' do teto)</small><br><small>família (3): ' + f(t * 3, 'ARS') + ' · ~' + f(conv(t * 3, 'ARS', 'BRL'), 'BRL') + '</small>';
+              });
+            }
+            document.querySelectorAll('.versoes button[data-v="' + v + '"] small').forEach(function (sm) { sm.textContent = '≈ ' + mil(t) + '/pessoa' + (v === OFV ? '' : ' · alternativa'); });
+          });
+          var o = tot[OFV], fr = $('orcOfFrase');
+          if (o && fr) {
+            var dif = o.t - TETO * 8, acima = [], abaixo = [];
+            o.d.forEach(function (x, k) { var p = Math.round((x / TETO - 1) * 100), r = rotulos[k] || String(k + 1); if (p > 0) acima.push(r + ' (+' + p + '%)'); else abaixo.push(r); });
+            var alt = OFV === 'wilisa' ? tot.gilberto : tot.wilisa, nAlt = OFV === 'wilisa' ? 'Gilberto' : 'Wilisa', nOf = OFV === 'wilisa' ? 'Wilisa' : 'Gilberto';
+            fr.innerHTML = 'No roteiro oficial (o d' + (OFV === 'wilisa' ? 'a ' : 'o ') + nOf + '), somando os ' + o.d.length + ' dias dá ≈ ' + f(Math.round(o.t / 1000) * 1000, 'ARS') + ' por pessoa, contra ' + f(Math.round(TETO * 8 / 1000) * 1000, 'ARS') + ' de teto: ' +
+              (dif > 0 ? 'passa ≈ ' + f(Math.round(dif / 1000) * 1000, 'ARS') + ' por pessoa (≈ ' + f(Math.round(dif * 3 / 1000) * 1000, 'ARS') + ' para os 3, uns ' + Math.round(dif / (TETO * 8) * 100) + '%), e os traslados de Ezeiza vêm à parte; o excesso e os traslados saem da folga de imprevistos.'
+                       : 'sobram ≈ ' + f(Math.round(-dif / 1000) * 1000, 'ARS') + ' por pessoa (≈ ' + f(Math.round(-dif * 3 / 1000) * 1000, 'ARS') + ' para os 3) para os traslados de Ezeiza.') +
+              (acima.length ? ' Passam do teto: ' + acima.join(', ') + '; ficam abaixo: ' + abaixo.join(', ') + '.' : '') +
+              (alt ? ' No roteiro ' + (OFV === 'wilisa' ? 'do ' : 'da ') + nAlt + ' (alternativa) daria ≈ ' + f(Math.round(alt.t / 1000) * 1000, 'ARS') + ' por pessoa.' : '');
+          }
+        })();
         // margem de segurança: sempre sobre o roteiro OFICIAL (não sobre a versão aberta na tela)
         if ($('margemTotal')) {
           var OF = window.ROTEIRO_OFICIAL || 'gilberto', VAR = 3032400, ATR = 97100, TRASL_USD = 2 * 95, prevPP = 0;
@@ -1747,6 +1786,7 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
     function autoCot() { if (window.atualizarClimaAuto) window.atualizarClimaAuto(); var agora = Date.now(); if (agora - (autoCot.t || 0) < 30000) return; autoCot.t = agora; atualizar(false); }
     window.atualizarCotacaoAuto = autoCot;
     window.atualizarCotacao = atualizar;
+    window.recalcular = render; // refaz conversões, custos do roteiro e margem
 
     $('gAdd').onclick = function () {
       var v = num($('gValor').value), m = $('gMoeda').value;
