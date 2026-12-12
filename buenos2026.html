@@ -668,6 +668,16 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
   .ch-int-tit, .ch-ext-tit { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; color: #1f3b57; }
   .ch-ext { border: 1px solid #1a5fa8; background: #eef5ff !important; } .ch-ext-tit { color: #1a5fa8; }
   html.tema-escuro .ch-ext { background: #17304a !important; } html.tema-escuro .ch-ext-tit { color: #8cc4ff; } html.tema-escuro .ch-int-tit { color: #9cc3ea; }
+
+  .ch-mic { border: 1px solid var(--borda) !important; background: transparent !important; color: var(--texto) !important; padding: 0 12px !important; font-size: 1.2rem; }
+  .ch-mic[aria-pressed="true"] { background: #c62828 !important; border-color: #c62828 !important; animation: chPulso 1.2s infinite; }
+  @keyframes chPulso { 0%, 100% { box-shadow: 0 0 0 0 rgba(198,40,40,.5); } 50% { box-shadow: 0 0 0 8px rgba(198,40,40,0); } }
+  #chatVoz { font-size: 1rem; }
+  .ch-ia { position: relative; padding-right: 34px; }
+  .ch-ouvir { position: absolute; top: 4px; right: 4px; border: 0; background: transparent; cursor: pointer; font-size: .95rem; opacity: .7; padding: 2px; }
+
+  .ch-de { color: var(--suave); font-size: .78em; }
+  .ch-gweb { display: inline-block; margin-top: 6px; padding: 6px 12px; border-radius: 10px; background: #1a5fa8; color: #fff !important; font-weight: 700; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -686,7 +696,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">🏠 Volta: sáb, 02/01/2027</span>
       <span class="pill">👨‍👩‍👧 3 adultos · 7 noites · fuso de Brasília</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 08:14</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 08:22</span></p>
     </div>
   </div>
 </header>
@@ -1431,7 +1441,8 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <strong>💬 Chat da viagem (Claude)</strong>
       <p class="obs">O 💬 no canto da tela abre uma conversa sobre o roteiro, as reservas, o orçamento e os gastos. Funciona de dois jeitos:</p>
       <p class="obs">A pesquisa é sempre primeiro na sua agenda (📒 interna). Se a resposta não estiver lá, o chat busca na web e mostra numa resposta separada, marcada 🌐 Externo, com os sites de origem; as duas bases nunca se misturam na mesma resposta. Para ir direto à web: botão “🌐 Só na web” ou “pesquise na web…”. O que vier de fora pode ser adicionado ao roteiro com um toque, no dia que você escolher ou no melhor dia (escolhido pela agenda).</p>
-      <p class="obs"><b>Sem chave:</b> a pergunta vai, junto com o resumo da viagem, para o Claude (site ou app), numa conversa nova.<br><b>Com chave da API do Claude:</b> a conversa acontece aqui dentro, com a agenda inteira como contexto. A chave fica só neste aparelho (nunca vai para o site) e o uso é cobrado na sua conta da Anthropic (centavos por pergunta). Crie a chave em console.anthropic.com › API Keys. Não salve a chave em aparelho de outra pessoa.</p>
+      <p class="obs">🎤 Dá para falar a pergunta em vez de digitar: toque no microfone, fale, e ela é enviada ao terminar (o navegador pede licença para o microfone na primeira vez). O 🔊 no alto do chat lê as respostas em voz alta; perguntas faladas já são respondidas em voz. Se o navegador não reconhecer voz, use o microfone do teclado do celular.</p>
+      <p class="obs"><b>Sem chave:</b> o chat procura a resposta na sua agenda e responde aqui mesmo, com a origem (sem sair do site); se não achar, oferece abrir a busca na web.<br><b>Com chave da API do Claude:</b> a conversa acontece aqui dentro, com a agenda inteira como contexto. A chave fica só neste aparelho (nunca vai para o site) e o uso é cobrado na sua conta da Anthropic (centavos por pergunta). Crie a chave em console.anthropic.com › API Keys. Não salve a chave em aparelho de outra pessoa.</p>
       <div class="g-linha">
         <label class="g-larga">Chave da API (começa com sk-ant-)<input id="chatChave" type="password" autocomplete="off" placeholder="sk-ant-…"></label>
       </div>
@@ -2962,13 +2973,13 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     var bt = document.createElement('button'); bt.id = 'btnChat'; bt.type = 'button'; bt.textContent = '💬'; bt.title = 'Conversar sobre a viagem'; bt.setAttribute('aria-label', 'Abrir o chat da viagem');
     document.body.appendChild(bt);
     var pn = document.createElement('div'); pn.id = 'chatPainel'; pn.hidden = true; pn.setAttribute('role', 'dialog'); pn.setAttribute('aria-label', 'Chat da viagem');
-    pn.innerHTML = '<div class="ch-cab"><b>💬 Chat da viagem<small id="chatModo"></small></b><button type="button" id="chatLimpar">🧹 Limpar</button><button type="button" id="chatFechar" aria-label="Fechar">✕</button></div>' +
-      '<div id="chatMsgs"></div><div class="ch-modo" role="radiogroup" aria-label="Onde pesquisar"><button type="button" data-m="agenda" class="on">📒 Agenda primeiro</button><button type="button" data-m="web">🌐 Só na web</button><span id="chatModoTxt">se não achar, busca na web</span></div><div class="ch-pe"><textarea id="chatTxt" rows="1" placeholder="Pergunte sobre o roteiro…"></textarea><button type="button" id="chatEnviar">Enviar</button></div>';
+    pn.innerHTML = '<div class="ch-cab"><b>💬 Chat da viagem<small id="chatModo"></small></b><button type="button" id="chatVoz" aria-pressed="false" title="Ler as respostas em voz alta">🔇</button><button type="button" id="chatLimpar">🧹 Limpar</button><button type="button" id="chatFechar" aria-label="Fechar">✕</button></div>' +
+      '<div id="chatMsgs"></div><div class="ch-modo" role="radiogroup" aria-label="Onde pesquisar"><button type="button" data-m="agenda" class="on">📒 Agenda primeiro</button><button type="button" data-m="web">🌐 Só na web</button><span id="chatModoTxt">se não achar, busca na web</span></div><div class="ch-pe"><button type="button" id="chatMic" class="ch-mic" aria-pressed="false" title="Falar a pergunta" aria-label="Falar a pergunta">🎤</button><textarea id="chatTxt" rows="1" placeholder="Pergunte sobre o roteiro…"></textarea><button type="button" id="chatEnviar">Enviar</button></div>';
     document.body.appendChild(pn);
     var $ = function (id) { return document.getElementById(id); };
     function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
     function md(t) {
-      var h = esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|\s)\*(.+?)\*(?=\s|$)/g, '$1<i>$2</i>');
+      var h = esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|\s)\*(.+?)\*(?=\s|$)/g, '$1<i>$2</i>').replace(/(^|\s)_\((.+?)\)_/g, '$1<small class="ch-de">($2)</small>');
       return h.split(/\n{2,}/).map(function (b) {
         if (/^\s*[-•*] /m.test(b) && b.split('\n').every(function (l) { return /^\s*([-•*] |$)/.test(l) || !l.trim(); })) return '<ul>' + b.split('\n').filter(function (l) { return l.trim(); }).map(function (l) { return '<li>' + l.replace(/^\s*[-•*] /, '') + '</li>'; }).join('') + '</ul>';
         return '<p>' + b.replace(/\n/g, '<br>') + '</p>';
@@ -2977,33 +2988,113 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     var SUG = ['O que temos amanhã?', 'Onde almoçamos no dia 30 e quanto custa?', 'Quais reservas ainda faltam fazer?', 'Como estamos de gastos?', 'Sugira um café perto do hotel para a tarde'];
     function desenhar(pensando) {
       var m = $('chatMsgs'), h = '';
-      if (!hist.length) h += '<div class="ch-aviso">Pergunte qualquer coisa sobre a viagem. ' + (cfg.chave ? 'A conversa usa a agenda inteira como contexto.' : 'Sem chave da API, a pergunta abre no Claude, já com o resumo da viagem (dá para pôr a chave em Configurações e conversar aqui).') + '</div><div class="ch-sug">' + SUG.map(function (x) { return '<button type="button">' + x + '</button>'; }).join('') + '</div>';
+      if (!hist.length) h += '<div class="ch-aviso">Pergunte qualquer coisa sobre a viagem. ' + (cfg.chave ? 'A conversa usa a agenda inteira como contexto.' : 'Sem chave da API, eu procuro a resposta na sua agenda, aqui mesmo. Com a chave (⚙️ Configurações), viro uma conversa completa, com busca na web quando não estiver na agenda.') + '</div><div class="ch-sug">' + SUG.map(function (x) { return '<button type="button">' + x + '</button>'; }).join('') + '</div>';
       hist.forEach(function (x, i) {
         if (x.oculto) return;
         if (x.role === 'user') { h += '<div class="ch-m ch-eu">' + (x.web ? '<span class="ch-tag">🌐 só web</span> ' : '') + esc(x.content).replace(/\n/g, '<br>') + '</div>'; return; }
         var acoes = [], corpo = x.content.replace(/\[\[INCLUIR\|(\d{4}-\d{2}-\d{2})\|(\w+)\|([^\]]+)\]\]/g, function (m0, d, t, tx) { acoes.push([d, t, tx]); return ''; });
+        corpo = corpo.replace(/\[\[WEB\|([^\]]+)\]\]/g, function (m0, u) { return '§WEB§' + encodeURIComponent(u) + '§'; });
         var achados = []; corpo = corpo.replace(/\[\[ACHADO\|([^\]]+)\]\]/g, function (m0, tx) { achados.push(tx.trim()); return ''; });
         var orig = '', mo = corpo.match(/\n?\s*Origem:([\s\S]*)$/i); if (mo) { orig = mo[1].trim(); corpo = corpo.slice(0, mo.index); }
-        h += '<div class="ch-m ch-ia' + (x.web ? ' ch-ext' : '') + '">' + (x.web ? '<div class="ch-ext-tit">🌐 Externo · da web' + (x.auto ? ' (não estava na sua agenda)' : '') + '</div>' : '<div class="ch-int-tit">📒 Da sua agenda</div>') + md(corpo.trim()) +
+        h += '<div class="ch-m ch-ia' + (x.web ? ' ch-ext' : '') + '" data-i="' + i + '"><button type="button" class="ch-ouvir" title="Ouvir esta resposta" aria-label="Ouvir esta resposta">🔊</button>' + (x.web ? '<div class="ch-ext-tit">🌐 Externo · da web' + (x.auto ? ' (não estava na sua agenda)' : '') + '</div>' : '<div class="ch-int-tit">📒 Da sua agenda</div>') + md(corpo.trim()) +
           (orig ? '<div class="ch-orig">📌 Origem: ' + md(orig).replace(/^<p>|<\/p>$/g, '') + '</div>' : '') +
           (x.fontes && x.fontes.length ? '<div class="ch-fontes">🌐 Fontes: ' + x.fontes.map(function (f) { return '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.titulo || f.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + '</a>'; }).join(' · ') + '</div>' : '') +
           achados.map(function (tx) { return '<div class="ch-achado">' + esc(tx) + '<button type="button" class="ch-add">➕ Adicionar à minha agenda</button><div class="ch-add-box" hidden data-t="' + esc(tx) + '"><select aria-label="Dia"><option value="">sem data (só em Notas)</option>' + DIAS.map(function (d) { return '<option value="' + d[0] + '">' + d[1] + '</option>'; }).join('') + '</select><button type="button" class="ch-add-ok">Adicionar</button><button type="button" class="ch-add-melhor">🤖 Escolher o melhor dia</button></div></div>'; }).join('') +
           acoes.map(function (a, k) { var p = a[0].split('-'), feito = (x.feitos || {})[k]; return '<button type="button" class="ch-incl" data-i="' + i + '" data-k="' + k + '"' + (feito ? ' disabled' : '') + '>' + (feito ? '✅ Incluído no dia ' : '✍️ Incluir no roteiro de ') + p[2] + '/' + p[1] + '</button><div class="ch-incl-txt">' + esc(a[2]) + '</div>'; }).join('') + '</div>';
         x._acoes = acoes;
       });
+      h = h.replace(/§WEB§([^§]+)§/g, function (m0, u) { return '<a class="ch-gweb" href="' + decodeURIComponent(u) + '" target="_blank" rel="noopener">🌐 Pesquisar no Google</a>'; });
       if (pensando) h += '<div class="ch-m ch-ia">💭 ' + (typeof pensando === 'string' ? pensando : 'pensando…') + '</div>';
       m.innerHTML = h; m.scrollTop = m.scrollHeight;
       m.querySelectorAll('.ch-sug button').forEach(function (b) { b.onclick = function () { $('chatTxt').value = b.textContent; enviar(); }; });
       m.querySelectorAll('.ch-incl').forEach(function (b) { b.onclick = function () {
         var x = hist[+b.dataset.i], a = x && x._acoes && x._acoes[+b.dataset.k]; if (!a || !window.adicionarAnotacao) return;
         window.adicionarAnotacao(a[1], a[2] + ' (via chat)', a[0]); x.feitos = x.feitos || {}; x.feitos[b.dataset.k] = 1; gravar(CH, hist.map(function (y) { var c = Object.assign({}, y); delete c._acoes; return c; })); desenhar(); }; });
-      $('chatModo').textContent = cfg.chave ? 'conversa aqui · ' + ($('chatModelo').selectedOptions[0] || {}).textContent : 'abre no Claude (sem chave da API)';
+      $('chatModo').textContent = cfg.chave ? 'conversa com o Claude · ' + ($('chatModelo').selectedOptions[0] || {}).textContent : 'busca na sua agenda (sem chave da API)';
     }
     function abrir() { pn.hidden = false; desenhar(); setTimeout(function () { $('chatTxt').focus(); }, 50); }
     bt.addEventListener('click', function () { if (pn.hidden) abrir(); else pn.hidden = true; });
     $('chatFechar').onclick = function () { pn.hidden = true; };
     $('chatLimpar').onclick = function () { hist = []; gravar(CH, hist); desenhar(); };
     $('chatTxt').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); enviar(); } });
+    // ---------- respostas sem chave: busca local na agenda (fica no chat, sem sair do site) ----------
+    var STOP = ' a o as os um uma uns umas de do da dos das no na nos nas em e ou que qual quais quando onde como quanto quantos quanta para pra por pelo pela com sem se eu nos nós a gente gente vamos vai vou ser é sao são esta está estao estão tem temos ter ha há me minha meu nossa nosso nossas nossos sobre ao aos à às isso isto esse essa este esta lá la aqui hoje amanha amanhã dia dias hora horas horario horário qual tal tem favor por me diga mostre fale quero saber estamos estou tem algum alguma bom boa bons boas ainda falta faltam fazer precisa preciso '.split(' ').reduce(function (o, w) { if (w) o[norm(w)] = 1; return o; }, {});
+    function norm(t) { return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/y/g, 'i'); }
+    var SIN = { voo: ['voo', 'gol', 'aereo', 'aviao'], ida: ['ida', 'saida'], volta: ['volta', 'retorno'], hotel: ['hotel', 'ker', 'hospedagem'], almoco: ['almoco', 'almocamos'], jantar: ['jantar', 'janta', 'noite'], gasto: ['gasto', 'gastos', 'gastei', 'gastamos', 'saldo', 'orcamento'], reserva: ['reserva', 'reservas', 'reservar'], seguro: ['seguro', 'apolice', 'bilhete'], passaporte: ['passaporte', 'documento', 'documentos'], barco: ['barco', 'buquebus', 'colonia'], codigo: ['codigo', 'codigos', 'localizador', 'reserva', 'eticket', 'checkin', 'check'], telefone: ['telefone', 'fone', 'ligar', 'contato', 'whatsapp'] };
+    function unidades() {
+      var u = [], NOMES = ['Manhã', 'Tarde', 'Noite', 'Como ir'];
+      document.querySelectorAll('#roteiro .dia').forEach(function (d, k) {
+        var dl = limpa(d.querySelector('.dia-num').textContent).replace(/\n/g, ' '), tit = limpa(d.querySelector('.dia-titulo').childNodes[0].textContent);
+        var r = d.querySelector('.dia-resumo'); u.push({ dia: k, ori: '📒 Roteiro · ' + dl, txt: dl + ' · ' + tit + (r ? ': ' + r.textContent : ''), resumo: true });
+        d.querySelectorAll('.periodo').forEach(function (per) {
+          var rot = per.querySelector('.rotulo'), nome = rot ? limpa(rot.textContent) : '';
+          var c = per.querySelector(':scope > div:last-child'); if (!c) return; c = c.cloneNode(true); c.querySelectorAll('.links, details.alt, .mapa-btn').forEach(function (x) { x.remove(); });
+          c.innerHTML.split(/<br\s*\/?>/i).forEach(function (h) { var t = document.createElement('div'); t.innerHTML = h; var tx = limpa(t.textContent); if (tx.length > 3) u.push({ dia: k, ori: '📒 Roteiro · ' + dl + ' · ' + nome, txt: tx }); });
+        });
+      });
+      [['voos', '📒 Reservas · Voos'], ['hospedagem', '📒 Reservas · Hotel'], ['seguros', '📒 Reservas · Seguro'], ['documentos', '📒 Reservas · Documentos'], ['tickets', '📒 Reservas · Tickets']].forEach(function (x) {
+        var sec = document.getElementById(x[0]); if (!sec) return;
+        sec.querySelectorAll(':scope > .card, :scope > .grid2 > .card, :scope > details.dobra').forEach(function (c) {
+          var tt = c.querySelector('strong, h3, summary'), titulo = tt ? limpa(tt.textContent) : (x[0] === 'voos' ? 'Reserva, check-in e bagagem' : '');
+          var linhas = [].map.call(c.querySelectorAll('tr'), function (tr) { return [].map.call(tr.cells, function (td) { return limpa(td.textContent); }).filter(Boolean).join(': '); }).filter(Boolean);
+          u.push({ ori: x[1] + (titulo ? ' · ' + titulo : ''), txt: (titulo ? '**' + titulo + '** — ' : '') + linhas.join(' · '), cartao: true });
+        });
+      });
+      [['contatos', '📒 Reservas · Contatos'], ['orcamento', '📒 Orçamento']].forEach(function (x) {
+        var sec = document.getElementById(x[0]); if (!sec) return;
+        sec.querySelectorAll('.card, details.dobra, details.grp').forEach(function (c) {
+          var tt = c.querySelector('strong, h3, summary'), titulo = tt ? limpa(tt.textContent) : '';
+          c.querySelectorAll('tr').forEach(function (tr) { if (tr.closest('details') && tr.closest('details') !== c && c.matches('.card')) return; var tx = [].map.call(tr.cells, function (td) { return limpa(td.textContent); }).filter(Boolean).join(': '); if (tx) u.push({ ori: x[1] + (titulo ? ' · ' + titulo : ''), txt: (titulo ? titulo + ' — ' : '') + tx }); });
+        });
+      });
+      document.querySelectorAll('#checklist li:not(.ch-grupo)').forEach(function (li) { u.push({ ori: '📒 Checklist', txt: limpa(li.textContent) }); });
+      document.querySelectorAll('#checklist .aviso-cartoes tr').forEach(function (tr) { u.push({ ori: '📒 Checklist · cartões', txt: limpa(tr.textContent) }); });
+      document.querySelectorAll('#notas li').forEach(function (li) { var c = li.closest('.card, details'), t = c && c.querySelector('strong'); u.push({ ori: '📒 Notas' + (t ? ' · ' + limpa(t.textContent) : ''), txt: limpa(li.textContent) }); });
+      document.querySelectorAll('#ondeir table.ondeir tr').forEach(function (tr) { u.push({ ori: '📒 Comer e sair', txt: limpa(tr.textContent) }); });
+      var g = document.getElementById('gResumo'), gd = document.getElementById('gPorDia');
+      if (g) u.push({ ori: '📒 Dinheiro · Gastos', txt: [].map.call(g.querySelectorAll(':scope > div'), function (d) { var sm = d.querySelector('small'), b = d.querySelector('b'), em = d.querySelector('em'); return '- **' + (sm ? limpa(sm.textContent) : '') + ':** ' + (b ? limpa(b.textContent) : '') + (em ? ' (' + limpa(em.textContent).replace(/\n/g, ' · ').replace(/(\d)(R\$)/g, '$1 · $2') + ')' : ''); }).join('\n') + (gd ? '\n\n' + limpa(gd.textContent) : '') + '\n\n_Os itens “[exemplo]” lançados são fictícios._', gasto: true });
+      return u;
+    }
+    function qualDia(q) {
+      var n = norm(q), hoje = new Date(), iso = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+      var DS = ['2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02'];
+      if (/\bamanha\b/.test(n)) { var a = new Date(hoje.getTime() + 864e5); return DS.indexOf(iso(a)) >= 0 ? DS.indexOf(iso(a)) : (iso(hoje) < DS[0] ? -2 : -1); }
+      if (/\bhoje\b/.test(n)) return DS.indexOf(iso(hoje)) >= 0 ? DS.indexOf(iso(hoje)) : -2;
+      var m = n.match(/\b(?:dia\s*)?(26|27|28|29|30|31|0?1|0?2)(?:\s*\/\s*(12|01|1))?\b/); if (m && (/dia|\//.test(m[0]) || m[2])) { var d = +m[1]; return d >= 26 ? d - 26 : (d === 1 ? 6 : 7); }
+      if (/aniversario/.test(n)) return 4; if (/reveillon|virada/.test(n)) return 5; if (/ano novo/.test(n)) return 6; if (/colonia|uruguai/.test(n)) return 2;
+      return -1;
+    }
+    function responderLocal(q) {
+      var dia = qualDia(q), n = norm(q), toks = n.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(function (w) { return w.length > 1 && !STOP[w]; });
+      var grupos = toks.map(function (w) { for (var k in SIN) if (SIN[k].indexOf(w) >= 0) { var g = SIN[k].slice(); g.orig = w; return g; } var g1 = [w]; g1.orig = w; return g1; });
+      function tem(t, w) { var st = w.length >= 6 ? w.slice(0, w.length - 1) : w; return new RegExp('(^|[^a-z0-9])' + st + (w.length >= 6 ? '' : '([^a-z0-9]|s\\b|$)')).test(t); }
+      if (dia === -2) return { txt: 'A viagem começa em 26/12, então “hoje/amanhã” ainda não cai em nenhum dia do roteiro. Pergunte pelo dia (ex.: “o que temos no dia 27?”).', ori: '📒 Roteiro' };
+      var U = unidades(), achados = [];
+      if (dia >= 0 && (!grupos.length || /(\bo que\b|programa|roteiro|previsto|temos|fazer)/.test(n))) {
+        var res = U.filter(function (x) { return x.dia === dia && x.resumo; })[0], linhas = U.filter(function (x) { return x.dia === dia && !x.resumo && !/Como ir/.test(x.ori); }).slice(0, 14);
+        return { txt: '**' + res.txt + '**\n\n' + linhas.map(function (x) { return '- ' + x.txt; }).join('\n'), ori: res.ori };
+      }
+      if (!grupos.length) return null;
+      if (/(falta|pendent|a fazer|ainda nao|checklist)/.test(n)) {
+        var pend = [].filter.call(document.querySelectorAll('#checklist li[class^="imp-"], #checklist li[class*=" imp-"]'), function (li) { return !/reserv/.test(n) || /reserv|check-in|traslado|assento/i.test(li.textContent); });
+        var ic = { 'imp-alta': '🔴', 'imp-media': '🟠', 'imp-baixa': '🔵' };
+        if (pend.length) return { txt: pend.map(function (li) { var c = (li.className.match(/imp-\w+/) || [''])[0]; return '- ' + (ic[c] || '') + ' ' + limpa(li.textContent); }).join('\n'), ori: '📒 Checklist · a fazer' };
+      }
+      if (/\b(gast|saldo|teto|orcament|sobr)/.test(n) && !/estrutur|pacote/.test(n)) { var gg = U.filter(function (x) { return x.gasto; })[0]; if (gg) return { txt: gg.txt, ori: gg.ori }; }
+      U.forEach(function (x) {
+        if (dia >= 0 && x.dia !== undefined && x.dia !== dia) return;
+        var t = norm(x.txt + ' ' + x.ori), m = 0;
+        var ex = 0; grupos.forEach(function (g) { if (g.some(function (w) { return tem(t, w); })) { m++; if (tem(t, g.orig)) ex++; } });
+        if (m) achados.push({ x: x, s: m / grupos.length + ex * .15 + (x.dia === dia ? .3 : 0) - (x.resumo ? .05 : 0) + (x.cartao && m === grupos.length ? .1 : 0) });
+      });
+      if (!achados.length) return null;
+      achados.sort(function (a, b) { return b.s - a.s; });
+      var top = achados[0].s, minimo = grupos.length <= 2 ? .99 : .66; if (top < minimo) return null;
+      achados = achados.filter(function (a) { return a.s >= 1 || grupos.length > 2; });
+      var sel = achados.filter(function (a) { return a.s >= top * .8; }).slice(0, achados[0].x.cartao ? 2 : 5), oris = [];
+      sel.forEach(function (a) { if (oris.indexOf(a.x.ori) < 0) oris.push(a.x.ori); });
+      return { txt: sel.map(function (a) { return '- ' + a.x.txt + (sel.length > 1 ? ' _(' + a.x.ori.replace('📒 ', '') + ')_' : ''); }).join('\n'), ori: oris.join(' · ') };
+    }
     var ocupado = false;
     function salvarHist() { gravar(CH, hist.map(function (y) { var c = Object.assign({}, y); delete c._acoes; return c; })); }
     function chamar(web) {
@@ -3026,12 +3117,18 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       var q = $('chatTxt').value.trim(); if (!q || ocupado) return;
       var soWeb = modoAtual === 'web' || /\b(pesquis\w*|busqu\w*|procur\w*|olh\w*)\b[^.?!]{0,25}\b(web|internet|google|on-?line)\b/i.test(q);
       if (!cfg.chave) {
-        var txt = soWeb ? 'Pesquise na web e cite o site de cada informação. Viagem em família a Buenos Aires de 26/12/2026 a 02/01/2027, hotel em San Telmo. Responda curto, em português. Pergunta: ' + q
-          : 'Responda primeiro só com o contexto da nossa viagem abaixo, dizendo em que parte dele está cada informação. Se a resposta não estiver no contexto, diga isso claramente e então pesquise na web, numa parte separada chamada "🌐 Externo", citando os sites. Responda curto, em português. Pergunta: ' + q + '\n\n' + resumoCurto() + '\n\nHoje (Buenos Aires): ' + hojeBA();
-        try { navigator.clipboard && navigator.clipboard.writeText(txt); } catch (e) {}
-        window.open('https://claude.ai/new?q=' + encodeURIComponent(txt.slice(0, 6000)), '_blank', 'noopener');
-        hist.push({ role: 'user', content: q, web: soWeb }, { role: 'assistant', web: soWeb, content: 'Abri a pergunta no Claude, numa conversa nova, com o resumo da viagem (também copiei o texto, se precisar colar). Para conversar aqui dentro com a agenda inteira, coloque a chave da API em ⚙️ Configurações › 💬 Chat da viagem.' });
-        salvarHist(); $('chatTxt').value = ''; desenhar(); return;
+        // sem chave: responde aqui mesmo, buscando na agenda; a web só com um toque (abre a busca numa aba nova)
+        $('chatTxt').value = '';
+        var gq = 'https://www.google.com/search?q=' + encodeURIComponent(q + ' Buenos Aires');
+        if (soWeb) {
+          hist.push({ role: 'user', content: q, web: true }, { role: 'assistant', web: true, sem: true, content: 'Para pesquisar na web aqui dentro do chat é preciso a chave da API do Claude (⚙️ Configurações › 💬 Chat da viagem). Enquanto isso, dá para abrir a busca: [[WEB|' + gq + ']]' });
+        } else {
+          var r = responderLocal(q);
+          hist.push({ role: 'user', content: q, web: false });
+          if (r) hist.push({ role: 'assistant', web: false, local: true, content: r.txt + '\nOrigem: ' + r.ori });
+          else hist.push({ role: 'assistant', web: false, local: true, content: 'Não achei isso na sua agenda.\nSe quiser procurar fora: [[WEB|' + gq + ']]\nOrigem: 📒 Agenda (busca em todo o site)' });
+        }
+        salvarHist(); desenhar(); return;
       }
       $('chatTxt').value = ''; ocupado = true; $('chatEnviar').disabled = true;
       function fim() { ocupado = false; $('chatEnviar').disabled = false; salvarHist(); desenhar(); }
@@ -3045,6 +3142,35 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       });
     }
     $('chatEnviar').onclick = enviar;
+    // ---------- voz: falar a pergunta (reconhecimento do próprio navegador, em português) e ouvir as respostas ----------
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, ouvindo = false, base = '';
+    function semMarcas(t) { return (t || '').replace(/\[\[[^\]]*\]\]/g, '').replace(/\*\*/g, '').replace(/Origem:[\s\S]*$/i, '').replace(/https?:\/\/\S+/g, '').trim(); }
+    function falar(t) { if (!window.speechSynthesis) return; speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(semMarcas(t)); u.lang = 'pt-BR'; u.rate = 1.02; var v = speechSynthesis.getVoices().filter(function (x) { return /^pt(-|_)BR/i.test(x.lang); })[0]; if (v) u.voice = v; speechSynthesis.speak(u); }
+    function micVisual(on) { ouvindo = on; $('chatMic').setAttribute('aria-pressed', on ? 'true' : 'false'); $('chatMic').textContent = on ? '⏺️' : '🎤'; $('chatTxt').placeholder = on ? 'Ouvindo… fale a pergunta' : (modoAtual === 'web' ? 'Pesquisar na web…' : 'Pergunte sobre o roteiro…'); }
+    if (!SR) { $('chatMic').title = 'Este navegador não reconhece voz aqui: use o microfone do teclado do celular'; }
+    $('chatMic').onclick = function () {
+      if (!SR) { $('chatTxt').focus(); var m = $('chatMsgs'); m.insertAdjacentHTML('beforeend', '<div class="ch-aviso">🎤 Este navegador não liberou o reconhecimento de voz. Toque no campo e use o microfone do teclado do celular (ditado).</div>'); m.scrollTop = m.scrollHeight; return; }
+      if (ouvindo && rec) { rec.stop(); return; }
+      if (window.speechSynthesis) speechSynthesis.cancel();
+      rec = new SR(); rec.lang = 'pt-BR'; rec.interimResults = true; rec.continuous = false; base = $('chatTxt').value ? $('chatTxt').value + ' ' : '';
+      var final = '';
+      rec.onresult = function (e) { var parc = ''; for (var k = e.resultIndex; k < e.results.length; k++) { if (e.results[k].isFinal) final += e.results[k][0].transcript; else parc += e.results[k][0].transcript; } $('chatTxt').value = base + final + parc; };
+      rec.onerror = function (e) { micVisual(false); if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { var m = $('chatMsgs'); m.insertAdjacentHTML('beforeend', '<div class="ch-aviso">🎤 O microfone foi bloqueado. Libere o microfone para gibagg.com.br nos ajustes do navegador, ou use o microfone do teclado.</div>'); m.scrollTop = m.scrollHeight; } };
+      rec.onend = function () { micVisual(false); if (final.trim() && cfgVoz.auto !== false) { voltaPorVoz = true; enviar(); } };
+      try { rec.start(); micVisual(true); } catch (x) { micVisual(false); }
+    };
+    var CV = 'viagemBA2026_chatVoz', cfgVoz = ler(CV, { ler: false, auto: true }), voltaPorVoz = false;
+    function pintarVoz() { $('chatVoz').textContent = cfgVoz.ler ? '🔊' : '🔇'; $('chatVoz').setAttribute('aria-pressed', cfgVoz.ler ? 'true' : 'false'); $('chatVoz').title = cfgVoz.ler ? 'Respostas lidas em voz alta (toque para silenciar)' : 'Ler as respostas em voz alta'; }
+    $('chatVoz').onclick = function () { cfgVoz.ler = !cfgVoz.ler; gravar(CV, cfgVoz); pintarVoz(); if (!cfgVoz.ler && window.speechSynthesis) speechSynthesis.cancel(); };
+    pintarVoz();
+    $('chatMsgs').addEventListener('click', function (e) { var b = e.target.closest('.ch-ouvir'); if (!b) return; var x = hist[+b.closest('.ch-m').dataset.i]; if (x) falar(x.content); });
+    // lê em voz alta as respostas novas quando o 🔊 está ligado, ou quando a pergunta foi falada
+    var nHist = hist.length;
+    window.setInterval(function () {
+      if (hist.length > nHist) { var novas = hist.slice(nHist).filter(function (x) { return x.role === 'assistant'; }); nHist = hist.length;
+        if (novas.length && !ocupado && (cfgVoz.ler || voltaPorVoz)) { falar(novas.map(function (x) { return (x.web ? 'Da web: ' : '') + x.content; }).join('. ')); voltaPorVoz = false; } }
+    }, 400);
+    pn.querySelector('#chatFechar').addEventListener('click', function () { if (rec && ouvindo) rec.stop(); if (window.speechSynthesis) speechSynthesis.cancel(); });
     var modoAtual = 'agenda';
     function modo(m) {
       modoAtual = m; document.querySelectorAll('.ch-modo button').forEach(function (b) { var on = b.dataset.m === m; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
