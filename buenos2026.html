@@ -460,6 +460,35 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
   #cfgArvore .cfg-herda > label { opacity: .45; }
   #cfgArvore .cfg-folha { padding-left: 14px; }
   @media (max-width: 600px) { nav a .nav-txt-cfg { font-size: .58rem; letter-spacing: -.02em; } }
+
+  /* leitura e acessibilidade */
+  html.fs-1 { font-size: 112.5%; } html.fs-2 { font-size: 127%; } html.fs-3 { font-size: 145%; }
+  html.lt-contraste { --suave: #2f3b47; --borda: #9aa8b6; --texto: #0e1620; }
+  html.lt-contraste .obs, html.lt-contraste .dia-resumo, html.lt-contraste th { color: #2f3b47 !important; }
+  html.lt-contraste .card, html.lt-contraste .dia { border-color: #9aa8b6; }
+  html.lt-contraste main a:not(.sub-nav a):not(.od-ir) { text-decoration: underline; }
+  html.fs-1 nav { zoom: .889; } html.fs-2 nav { zoom: .787; } html.fs-3 nav { zoom: .69; }
+  html.fs-1 .dia-resumo, html.fs-2 .dia-resumo, html.fs-3 .dia-resumo { -webkit-line-clamp: unset; display: block; }
+  html.lt-forte body { font-weight: 500; } html.lt-forte b, html.lt-forte strong, html.lt-forte th { font-weight: 800; }
+  html.lt-espaco body, html.lt-espaco .dia-resumo { line-height: 1.75; }
+  html.lt-toque nav a, html.lt-toque .sub-nav a, html.lt-toque details.alt > summary, html.lt-toque .links a, html.lt-toque button { min-height: 44px; }
+  html.lt-toque .links a, html.lt-toque .sub-nav a { display: inline-flex; align-items: center; padding: 6px 12px; }
+  html.lt-calmo *, html.lt-calmo *::before, html.lt-calmo *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  #btnAa { position: fixed; right: 14px; bottom: 74px; z-index: 50; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--azul-escuro); background: #fff; color: var(--azul-escuro); font-weight: 800; font-size: 15px; box-shadow: 0 4px 14px rgba(0,0,0,.2); cursor: pointer; }
+  @media print { #btnAa { display: none; } }
+  .cfg-linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0; font-weight: 600; }
+  .cfg-seg { display: inline-flex; border: 2px solid var(--azul-escuro); border-radius: 10px; overflow: hidden; }
+  .cfg-seg button { border: 0; background: #fff; color: var(--azul-escuro); font-weight: 800; padding: 6px 12px; cursor: pointer; }
+  .cfg-seg button + button { border-left: 1px solid #c3d6ec; }
+  .cfg-seg button:nth-child(2) { font-size: 1.1em; } .cfg-seg button:nth-child(3) { font-size: 1.25em; } .cfg-seg button:nth-child(4) { font-size: 1.4em; }
+  .cfg-seg button.on { background: var(--azul-escuro); color: #fff; }
+  .cfg-sw { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px dashed var(--borda); cursor: pointer; }
+  .cfg-sw input { width: 20px; height: 20px; flex: none; margin-top: 2px; }
+  .cfg-sw small { display: block; color: var(--suave); font-size: .8rem; }
+  .cfg-fixo { font-weight: 700; padding: 4px 0; display: inline-block; }
+  /* privacidade */
+  html.pv-sens .sens:not(.ver), html.pv-valores .sens-v:not(.ver) { filter: blur(6px); cursor: pointer; user-select: none; }
+  html.pv-valores .sens-v:not(.ver) * { pointer-events: none; }
 </style>
 </head>
 <body>
@@ -478,7 +507,7 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
       <span class="pill">🏠 Volta: sáb, 02/01/2027</span>
       <span class="pill">👨‍👩‍👧 3 adultos · 7 noites · fuso de Brasília</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 07:30</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 07:45</span></p>
     </div>
   </div>
 </header>
@@ -1198,6 +1227,26 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
 
   <section id="config">
     <h2>Configurações</h2>
+    <div class="card" id="cfgLeitura">
+      <strong>👓 Leitura e acessibilidade</strong>
+      <div class="cfg-modo cfg-oculos">
+        <button type="button" data-preset="sem">👓 Estou sem óculos</button>
+        <button type="button" data-preset="normal">🙂 Leitura normal</button>
+      </div>
+      <p class="obs">“Sem óculos” liga letra bem maior, contraste alto e texto mais forte de uma vez. Ou ajuste cada um:</p>
+      <div class="cfg-linha"><span>🔠 Tamanho do texto</span><div class="cfg-seg" id="cfgFonte"><button type="button" data-f="0">A</button><button type="button" data-f="1">A+</button><button type="button" data-f="2">A++</button><button type="button" data-f="3">A+++</button></div></div>
+      <label class="cfg-sw"><input type="checkbox" data-l="contraste"> <span>◐ Alto contraste<small>textos cinza ficam escuros, bordas mais visíveis</small></span></label>
+      <label class="cfg-sw"><input type="checkbox" data-l="forte"> <span>𝗕 Texto mais forte<small>letras um pouco mais grossas</small></span></label>
+      <label class="cfg-sw"><input type="checkbox" data-l="espaco"> <span>↕️ Mais espaço entre as linhas</span></label>
+      <label class="cfg-sw"><input type="checkbox" data-l="toque"> <span>👆 Botões e links maiores para tocar</span></label>
+      <label class="cfg-sw"><input type="checkbox" data-l="calmo"> <span>🐢 Sem animações</span></label>
+      <label class="cfg-sw"><input type="checkbox" data-l="aa"> <span>🅰️ Botão “Aa” no canto da tela<small>um toque troca o tamanho do texto, de qualquer aba</small></span></label>
+    </div>
+    <div class="card">
+      <strong>🔒 Privacidade</strong>
+      <label class="cfg-sw"><input type="checkbox" id="cfgSens"> <span>Esconder códigos de reserva, e-tickets, bilhetes e passaportes<small>ficam embaçados; um toque mostra por 10 segundos (bom para usar o celular em público)</small></span></label>
+      <label class="cfg-sw"><input type="checkbox" id="cfgValores"> <span>Esconder valores em dinheiro<small>saldos, gastos e orçamento embaçados; um toque mostra por 10 segundos</small></span></label>
+    </div>
     <div class="card">
       <strong>👁️ O que aparece na página</strong>
       <div class="cfg-modo" role="radiogroup" aria-label="Modo de exibição">
@@ -1205,9 +1254,8 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
         <button type="button" data-modo="essencial">⭐ Só o essencial</button>
         <span class="cfg-perso" id="cfgPerso">✏️ personalizado</span>
       </div>
-      <p class="obs">⭐ Essencial: o Roteiro e os documentos da viagem (Reservas: voos, hotel, seguro, documentos, tickets e contatos). Todo o resto é opcional: ligue ou desligue abaixo, item por item.</p>
-      <p class="obs">Todos os quadros e componentes, em árvore: o que está dentro de quê. Desmarque para ocultar; o que está dentro de um quadro oculto some junto. Vale só para este aparelho e este navegador; nada é apagado (gastos, saldos e anotações continuam guardados).</p>
-      <div class="cfg-barra"><span id="cfgConta"></span><button type="button" id="cfgAbrir">↕️ Abrir/fechar a árvore</button></div>
+      <p class="obs">⭐ Essencial: o Roteiro (sempre visível) e os documentos da viagem (Reservas). Abaixo, só o que pesa na tela ou é mais reservado; o que está dentro de um item desligado some junto. Vale para este aparelho; nada é apagado.</p>
+      <div class="cfg-barra"><span id="cfgConta"></span></div>
       <div id="cfgArvore"></div>
     </div>
   </section>
@@ -2544,156 +2592,129 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
 </script>
 
 <script>
-  // Configurações: árvore de todos os quadros e componentes, com mostrar/ocultar guardado no aparelho
+  // Configurações: leitura/acessibilidade, privacidade e o que aparece (lista curada), tudo guardado no aparelho
   (function () {
+    var R = document.documentElement;
+    function ler(k, d) { try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch (e) { return d; } }
+    function gravar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    // ---------- leitura ----------
+    var CL = 'viagemBA2026_leitura', L = ler(CL, { f: 0, aa: true });
+    var FONTES = ['', 'fs-1', 'fs-2', 'fs-3'], NOMES = ['A', 'A+', 'A++', 'A+++'];
+    function aplicarLeitura() {
+      FONTES.forEach(function (c) { if (c) R.classList.remove(c); }); if (L.f) R.classList.add(FONTES[L.f]);
+      ['contraste', 'forte', 'espaco', 'toque', 'calmo'].forEach(function (k) { R.classList.toggle('lt-' + k, !!L[k]); });
+      document.querySelectorAll('#cfgFonte button').forEach(function (b) { b.classList.toggle('on', +b.dataset.f === (L.f || 0)); });
+      document.querySelectorAll('#cfgLeitura input[data-l]').forEach(function (i) { i.checked = !!L[i.dataset.l]; });
+      var aa = document.getElementById('btnAa'); if (aa) { aa.hidden = !L.aa; aa.textContent = NOMES[L.f || 0].replace('A', 'Aa'); }
+      gravar(CL, L);
+      if (window.recalcularMapas) try { window.recalcularMapas(); } catch (e) {}
+      window.dispatchEvent(new Event('resize'));
+    }
+    document.querySelectorAll('#cfgFonte button').forEach(function (b) { b.addEventListener('click', function () { L.f = +b.dataset.f; aplicarLeitura(); }); });
+    document.querySelectorAll('#cfgLeitura input[data-l]').forEach(function (i) { i.addEventListener('change', function () { L[i.dataset.l] = i.checked; aplicarLeitura(); }); });
+    document.querySelectorAll('[data-preset]').forEach(function (b) { b.addEventListener('click', function () {
+      var sem = b.dataset.preset === 'sem'; L.f = sem ? 2 : 0; L.contraste = sem; L.forte = sem; L.espaco = sem; L.toque = sem; aplicarLeitura(); }); });
+    var aa = document.createElement('button'); aa.id = 'btnAa'; aa.type = 'button'; aa.title = 'Tamanho do texto'; aa.setAttribute('aria-label', 'Trocar o tamanho do texto');
+    aa.addEventListener('click', function () { L.f = ((L.f || 0) + 1) % 4; aplicarLeitura(); });
+    document.body.appendChild(aa);
+    // ---------- privacidade ----------
+    var CP = 'viagemBA2026_privacidade', P = ler(CP, {});
+    var RX = /\b(?=[A-Z0-9]*\d)[A-Z0-9]{6,}\b|[A-Z]{2}•+\d+/g;
+    ['voos', 'seguros', 'documentos', 'tickets', 'contatos'].forEach(function (id) {
+      var sec = document.getElementById(id); if (!sec) return;
+      var w = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT), lista = [], t;
+      while ((t = w.nextNode())) { if (t.parentNode.closest('a, .sub-nav, h2, script') ) continue; RX.lastIndex = 0; if (RX.test(t.nodeValue)) lista.push(t); }
+      lista.forEach(function (t) { var sp = document.createElement('span'); sp.innerHTML = t.nodeValue.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(RX, '<span class="sens">$&</span>'); t.parentNode.replaceChild(sp, t); });
+      sec.querySelectorAll('.cod').forEach(function (c) { c.classList.add('sens'); });
+    });
+    document.querySelectorAll('#gResumo, #sLista, #gLista, #gDias, #gCats, #gCompResumo, #orcamento table, #orcamento .grp > summary b.num, .grp-total b.num, #gPorDia').forEach(function (e) { e.classList.add('sens-v'); });
+    function aplicarPriv() { R.classList.toggle('pv-sens', !!P.sens); R.classList.toggle('pv-valores', !!P.valores); document.getElementById('cfgSens').checked = !!P.sens; document.getElementById('cfgValores').checked = !!P.valores; gravar(CP, P); }
+    document.getElementById('cfgSens').addEventListener('change', function (e) { P.sens = e.target.checked; aplicarPriv(); });
+    document.getElementById('cfgValores').addEventListener('change', function (e) { P.valores = e.target.checked; aplicarPriv(); });
+    document.addEventListener('click', function (e) {
+      if (!R.classList.contains('pv-sens') && !R.classList.contains('pv-valores')) return;
+      var x = e.target.closest('.pv-sens .sens, .pv-valores .sens-v'); if (!x || x.classList.contains('ver')) return;
+      e.preventDefault(); e.stopPropagation(); x.classList.add('ver'); setTimeout(function () { x.classList.remove('ver'); }, 10000);
+    }, true);
+    // ---------- o que aparece (lista curada: só o que pesa na tela ou é reservado) ----------
     var CHAVE = 'viagemBA2026_config', off = {};
-    try { (JSON.parse(localStorage.getItem(CHAVE) || '{}').off || []).forEach(function (k) { off[k] = 1; }); } catch (e) {}
-    function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify({ off: Object.keys(off) })); } catch (e) {} }
+    (ler(CHAVE, {}).off || []).forEach(function (k) { off[k] = 1; });
     function limpa(t) { return (t || '').replace(/\s+/g, ' ').trim(); }
-    function slug(t) { return limpa(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z ]/g, '').trim().replace(/ +/g, '-').slice(0, 40) || 'x'; }
-    function curto(t, n) { t = limpa(t); return t.length > (n || 70) ? t.slice(0, (n || 70) - 1) + '…' : t; }
-    // marca componentes que se repetem em todos os dias, para os interruptores coletivos
-    document.querySelectorAll('#roteiro .dia').forEach(function (d) {
-      d.querySelectorAll('details.alt').forEach(function (x) { (/trajetos/.test(x.querySelector('summary').textContent) ? x.closest('.periodo') : x).classList.add(/trajetos/.test(x.querySelector('summary').textContent) ? 'cfg-comoir' : 'cfg-alt'); });
-    });
-    // treino: a linha do treino em cada manhã
-    document.querySelectorAll('#roteiro .periodo > div:last-child').forEach(function (div) {
-      var h = div.innerHTML; if (h.indexOf('🏋️') < 0 || div.querySelector('.cfg-treino')) return;
-      div.innerHTML = h.replace(/(🏋️[^<]*?treino na academia do hotel[^<]*)<br>/, '<span class="cfg-treino">$1<br></span>');
-    });
-    function rotulo(el) {
-      if (el.matches('details')) { var sm = el.querySelector(':scope > summary'); if (sm) { var nm = sm.querySelector('.grp-nome'); return limpa((nm ? nm.childNodes[0].textContent : sm.textContent).replace(/[≈~]?\s*(R\$|US\$|AR\$)\s*[\d.,]+/g, '')); } }
-      if (el.classList.contains('sub-nav')) return 'Atalhos do grupo (' + [].map.call(el.querySelectorAll('a'), function (x) { return limpa(x.textContent); }).join(' · ') + ')';
-      if (el.querySelector(':scope > ul.check')) return '⏳ A fazer (pendentes, por importância)';
-      if (el.closest('#contatos') && el.querySelector('table')) return '📞 Contatos (hotel, agência, seguro, consulados, emergência)';
-      if (el.classList.contains('versoes')) return 'Seletor de versão do roteiro';
-      if (el.id === 'busca') return '🔎 Busca no roteiro e no site';
-      if (el.id === 'abasDias') return 'Abas das datas (substituídas pelos grupinhos)';
-      if (el.classList.contains('dia')) { return '📅 ' + limpa(el.querySelector('.dia-num b').textContent + ' ' + el.querySelector('.dia-num span').textContent) + ' · ' + limpa(el.querySelector('.dia-titulo').childNodes[0].textContent); }
-      if (el.classList.contains('grid2')) return 'Ida e volta (dois quadros lado a lado)';
-      if (el.classList.contains('grp-total')) return '🧳 Total da viagem';
-      var t = el.querySelector(':scope > strong, :scope > h3') || el.querySelector('strong, h3');
-      if (t) return limpa(t.textContent);
-      if (el.matches('p.obs')) return 'Texto de apoio: “' + curto(el.textContent, 45) + '”';
-      if (el.querySelector('table.ondeir')) return '📅 Quadro por dia (almoço, noite, atrações)';
-      if (el.querySelector('#clDias, #clStatus')) return '⛅ Previsão por dia';
-      var ths = el.querySelectorAll('table th'); if (ths.length) return '🗂️ ' + [].slice.call(ths, 0, 3).map(function (x) { return limpa(x.textContent); }).join(' · ');
-      return curto(el.textContent, 50);
+    function card(sec, ini) {
+      var achou = null; document.querySelectorAll('#' + sec + ' .card, #' + sec + ' details.dobra, #' + sec + ' details.grp').forEach(function (c) {
+        if (achou) return; var t = c.matches('details') ? c.querySelector(':scope > summary') : (c.querySelector(':scope > strong, :scope > h3') || c.querySelector('strong, h3'));
+        if (t && limpa(t.textContent).indexOf(ini) === 0) achou = c; }); return achou;
     }
-    function tipo(el) { return el.matches('details') ? 'recolhível' : el.classList.contains('dia') ? 'dia' : el.classList.contains('sub-nav') ? 'atalhos' : 'quadro'; }
-    // filhos de um quadro que também são quadros (grupos, recolhíveis, cartões internos)
-    function internos(el) {
-      var out = [];
-      el.querySelectorAll('details.grp, details.dobra, .grp-total, .card, .grid2 > .card').forEach(function (x) {
-        if (x === el || x.classList.contains('alt')) return;
-        var pai = x.parentElement.closest('details.grp, details.dobra, .card, section');
-        if (pai === el || (el.classList.contains('grid2') && x.parentElement === el)) out.push(x);
-      });
-      return out;
-    }
-    var nos = [], usados = {};
-    function no(el, base) {
-      var r = rotulo(el), k = base + '>' + slug(r); while (usados[k]) k += '_'; usados[k] = 1;
-      var n = { el: el, chave: k, rot: r, tipo: tipo(el), filhos: [] };
-      el.setAttribute('data-cfg', k); nos.push(n);
-      internos(el).forEach(function (f) { n.filhos.push(no(f, k)); });
-      return n;
-    }
-    var arvore = [];
-    var DEP = { 'rep:oc-clima': 'clima', 'rep:oc-drclima': 'clima' }; // o tempo nos dias do roteiro segue a seção Clima
-    // geral (elementos fora das seções) e componentes repetidos em todos os dias
-    var GERAL = [['oc-pub', '🕒 Carimbo “versão oficial · publicada em…” no cabeçalho'], ['oc-busca', '🔎 Botão de busca flutuante'], ['oc-farol', '🟡 Farol (bolinha) na aba Dinheiro']];
-    var REPET = [['oc-resumo', 'Resumo de 2 linhas do grupinho fechado'], ['oc-drclima', 'Ícone do clima no grupinho fechado (segue o Clima)'], ['oc-festa', 'Selo de data comemorativa (🎂 🎆 🥂)'],
-      ['oc-orcdia', '💰 Previsto do dia contra o teto'], ['oc-clima', '⛅ Tempo no alto do dia (segue o Clima)'], ['oc-treino', '🏋️ Treino da manhã'], ['oc-precos', '💲 Preço por pessoa'], ['oc-notas', '⭐ Nota do Google'],
-      ['oc-bh', '👨‍👩‍👧 Comparação com a refeição de BH'], ['oc-links', '📍 Botões de mapa, site e Instagram'], ['oc-alt', '🔁 Alternativas, trocas e planos B'], ['oc-comoir', '🧭 Como ir (trajetos)'],
-      ['oc-mapa', '🗺️ Mapa do dia'], ['oc-anot', '✍️ Minhas anotações no dia']];
-    document.querySelectorAll('main > section').forEach(function (sec) {
-      if (sec.id === 'config') return;
-      var h = sec.querySelector(':scope > h2'), n = { el: sec, chave: sec.id, rot: limpa(h ? h.childNodes[0].textContent : sec.id) + (sec.id === 'clima' ? ' (também o tempo nos dias do roteiro)' : ''), tipo: 'seção', filhos: [], sec: true };
-      sec.setAttribute('data-cfg', sec.id); nos.push(n); usados[sec.id] = 1;
-      var dias = null;
-      [].forEach.call(sec.children, function (c) {
-        if (c.matches('h2, script, template, style') || c.classList.contains('v-aviso')) return;
-        if (c.classList.contains('dia')) {
-          if (!dias) { dias = { chave: sec.id + '>dias', rot: '📅 Dias do roteiro (grupinhos)', tipo: 'grupo', filhos: [], virtual: true }; n.filhos.push(dias); nos.push(dias);
-            REPET.forEach(function (r) { var x = { chave: 'rep:' + r[0], rot: 'Em todos os dias: ' + r[1], tipo: 'em todos', filhos: [], classe: r[0] }; dias.filhos.push(x); nos.push(x); }); }
-          dias.filhos.push(no(c, sec.id + '>dias')); return;
-        }
-        if (c.id === 'abasDias' && document.getElementById('roteiro').classList.contains('sanfona')) return;
-        n.filhos.push(no(c, sec.id));
-      });
-      arvore.push(n);
-    });
-    var geral = { chave: 'geral', rot: '🧩 Geral (fora das abas)', tipo: 'grupo', filhos: [], virtual: true, sec: true };
-    GERAL.forEach(function (r) { var x = { chave: 'rep:' + r[0], rot: r[1], tipo: 'componente', filhos: [], classe: r[0] }; geral.filhos.push(x); nos.push(x); });
-    arvore.unshift(geral); nos.push(geral);
-    // aplicar
+    // marca componentes repetidos nos dias
+    document.querySelectorAll('#roteiro .dia details.alt').forEach(function (x) { if (/trajetos/.test(x.querySelector('summary').textContent)) x.closest('.periodo').classList.add('cfg-comoir'); else x.classList.add('cfg-alt'); });
+    document.querySelectorAll('#roteiro .periodo > div:last-child').forEach(function (div) { if (div.innerHTML.indexOf('🏋️') >= 0 && !div.querySelector('.cfg-treino')) div.innerHTML = div.innerHTML.replace(/(🏋️[^<]*?treino na academia do hotel[^<]*)<br>/, '<span class="cfg-treino">$1<br></span>'); });
+    function C(rot, el, extra) { var n = { chave: '', rot: rot, el: el, filhos: [] }; for (var k in extra || {}) n[k] = extra[k]; return n; }
+    function rep(cl, rot) { return C(rot, null, { classe: cl, chave: 'rep:' + cl }); }
+    function S(id, rot, filhos, extra) { return C(rot, document.getElementById(id), Object.assign({ chave: id, filhos: filhos || [], sec: true }, extra || {})); }
+    function K(sec, ini, rot, filhos) { var el = card(sec, ini); return el ? C(rot || ini, el, { chave: sec + '>' + ini.replace(/[^\wÀ-ú]+/g, '-').toLowerCase(), filhos: filhos || [] }) : null; }
+    function E(sel, rot, chave) { var el = document.querySelector(sel); return el ? C(rot, el, { chave: chave }) : null; }
+    var ARV = [
+      C('🧩 Geral', null, { chave: 'geral', sec: true, virtual: true, filhos: [rep('oc-pub', '🕒 Carimbo “versão oficial · publicada em…” no cabeçalho'), rep('oc-busca', '🔎 Botão de busca flutuante'), rep('oc-farol', '🟡 Farol (bolinha) na aba Dinheiro')] }),
+      C('🗺️ Roteiro dia a dia', null, { chave: 'roteiro-fixo', sec: true, fixo: true, filhos: [
+        E('#roteiro .versoes', 'Seletor de versão (📘 Gilberto × 📗 Wilisa)', 'roteiro>versoes'), E('#busca', '🔎 Campo de busca no topo do roteiro', 'roteiro>busca'),
+        rep('oc-resumo', 'Resumo de 2 linhas nos dias fechados'), rep('oc-orcdia', '💰 Previsto do dia contra o teto'), rep('oc-treino', '🏋️ Treino da manhã'),
+        rep('oc-precos', '💲 Preço por pessoa'), rep('oc-bh', '👨‍👩‍👧 Comparação com a refeição de BH'), rep('oc-notas', '⭐ Nota do Google'), rep('oc-links', '📍 Botões de mapa, site e Instagram'),
+        rep('oc-alt', '🔁 Alternativas, trocas e planos B'), rep('oc-comoir', '🧭 Como ir (trajetos)'), rep('oc-mapa', '🗺️ Mapa do dia'), rep('oc-anot', '✍️ Minhas anotações no dia')] }),
+      S('clima', '⛅ Clima (também o tempo nos dias do roteiro)'),
+      S('ondeir', '🍽️ Comer e sair', [K('ondeir', '🍽️ Restaurantes e bares', '🍽️ Quadro de restaurantes com mapas')]),
+      S('gastos', '💳 Gastos', [K('gastos', '👛 Controle de saldos', '👛 Saldos'), K('gastos', '🧾 Lançamentos'), K('gastos', '📅 Gastos por dia'), K('gastos', '🗂️ Gastos por categoria'), K('gastos', '🛍️ Compras', '🛍️ Compras'), K('gastos', '💱 Cotação', '💱 Cotação e conversor')]),
+      S('orcamento', '💰 Orçamento'),
+      C('🧳 Reservas', null, { chave: 'reservas', sec: true, virtual: true, ess: true, filhos: [S('seguros', '🛡️ Seguro', [K('seguros', '📋 Principais coberturas', '📋 Coberturas do seguro')]), S('documentos', '🪪 Documentos (passaportes)'), K('tickets', '🍽️ Reservas de restaurantes', '🍽️ Reservas de restaurantes'), S('contatos', '📞 Contatos')] }),
+      S('checklist', '✅ Checklist', [K('checklist', '✅ Já feito', '✅ Já feito')]),
+      S('notas', '📝 Notas', [K('notas', '🚇 Metrô', '🚇 Guia do metrô'), K('notas', '🚗 Uber', '🚗 Guia do Uber'), K('notas', '🇺🇾 Colonia', '🇺🇾 Guia de Colonia'), K('notas', '💱 Estratégia', '💱 Estratégia de câmbio')])
+    ];
+    function limparNulos(l) { return l.filter(Boolean).map(function (n) { n.filhos = limparNulos(n.filhos || []); return n; }); }
+    ARV = limparNulos(ARV);
+    var nos = []; (function andar(l) { l.forEach(function (n) { nos.push(n); if (n.el) n.el.setAttribute('data-cfg', n.chave); andar(n.filhos); }); })(ARV);
+    var validas = {}; nos.forEach(function (n) { validas[n.chave] = 1; }); Object.keys(off).forEach(function (k) { if (!validas[k]) delete off[k]; });
+    var DEP = { 'rep:oc-clima': 'clima', 'rep:oc-drclima': 'clima' };
+    var OPCIONAIS = ['clima', 'ondeir', 'gastos', 'orcamento', 'checklist', 'notas'];
     function aplicar() {
-      nos.forEach(function (n) {
-        var o = !!off[n.chave];
-        if (n.el) n.el.classList.toggle('cfg-off', o);
-        if (n.classe) document.documentElement.classList.toggle(n.classe, o);
-      });
-      // grupo virtual dos dias: oculta todos os dias
-      nos.forEach(function (n) { if (n.virtual && n.chave !== 'geral') n.filhos.forEach(function (f) { if (f.el) f.el.classList.toggle('cfg-off', !!off[n.chave] || !!off[f.chave]); }); });
-      if (off['geral']) GERAL.forEach(function (r) { document.documentElement.classList.add(r[0]); });
-      // desligar uma seção desliga também o que depende dela nos dias (ex.: Clima → tempo no alto do dia e ícone do grupinho)
-      Object.keys(DEP).forEach(function (k) { var c = k.slice(4); if (off[DEP[k]]) document.documentElement.classList.add(c); });
-      // menu: a aba some quando todas as seções do grupo estão ocultas
+      document.querySelectorAll('.cfg-off').forEach(function (e) { e.classList.remove('cfg-off'); });
+      R.className = R.className.replace(/\boc-[\w-]+/g, '').trim();
+      (function andar(l, herd) { l.forEach(function (n) { var o = herd || !!off[n.chave]; if (n.el && o) n.el.classList.add('cfg-off'); if (n.classe && o) R.classList.add(n.classe); andar(n.filhos, o); }); })(ARV, false);
+      // Reservas desligado = as seções do grupo; o grupo Clima leva junto o tempo nos dias
+      if (off['reservas']) ['voos', 'hospedagem', 'seguros', 'documentos', 'tickets', 'contatos'].forEach(function (id) { var e = document.getElementById(id); if (e) e.classList.add('cfg-off'); });
+      Object.keys(DEP).forEach(function (k) { if (off[DEP[k]]) R.classList.add(k.slice(4)); });
       document.querySelectorAll('nav a[href^="#"]').forEach(function (a) {
         var s0 = document.querySelector(a.getAttribute('href')); if (!s0 || s0.id === 'config') return;
         var grupo = [s0], x = s0.nextElementSibling; while (x && x.matches('section.sub')) { grupo.push(x); x = x.nextElementSibling; }
         a.classList.toggle('cfg-off', grupo.every(function (g) { return g.classList.contains('cfg-off'); }));
       });
-      // atalhos de sub-menu que levam a seções ocultas
       document.querySelectorAll('.sub-nav a').forEach(function (a) { var t = document.querySelector(a.getAttribute('href')); a.classList.toggle('cfg-off', !!(t && t.classList.contains('cfg-off'))); });
-      var q = Object.keys(off).length; var c = document.getElementById('cfgConta');
-      if (c) c.textContent = q ? q + (q === 1 ? ' item oculto' : ' itens ocultos') + ' (o que está dentro deles some junto).' : 'Tudo visível.';
+      var q = Object.keys(off).length, c = document.getElementById('cfgConta');
+      if (c) c.textContent = q ? q + (q === 1 ? ' item desligado.' : ' itens desligados.') : 'Tudo visível.';
+      var m = !q ? 'tudo' : (q === OPCIONAIS.length && OPCIONAIS.every(function (k) { return off[k]; }) ? 'essencial' : 'perso');
+      document.querySelectorAll('.cfg-modo button[data-modo]').forEach(function (b) { b.classList.toggle('on', b.dataset.modo === m); });
+      document.getElementById('cfgPerso').hidden = m !== 'perso';
+      gravar(CHAVE, { off: Object.keys(off) });
       if (window.recalcularMapas) try { window.recalcularMapas(); } catch (e) {}
-      if (typeof pintarModo === 'function' && document.getElementById('cfgPerso')) pintarModo();
     }
-    // desenhar a árvore
-    function li(n, herdado) {
-      var el = document.createElement('li'), cb = '<label><input type="checkbox" data-k="' + n.chave + '"' + (off[n.chave] ? '' : ' checked') + '> <span>' + n.rot.replace(/</g, '&lt;') + ' <span class="cfg-tipo">' + n.tipo + '</span>' + (n.sec && ESSENCIAL.indexOf(n.chave) >= 0 ? ' <span class="cfg-ess">⭐ essencial</span>' : '') + '</span></label>';
-      if (herdado || (DEP[n.chave] && off[DEP[n.chave]])) el.className = 'cfg-herda';
-      if (n.filhos.length) {
-        el.innerHTML = '<details' + (n.sec ? ' class="cfg-sec"' : '') + '><summary>' + cb + '</summary><ul></ul></details>';
-        var ul = el.querySelector('ul'); n.filhos.forEach(function (f) { ul.appendChild(li(f, herdado || !!off[n.chave])); });
-      } else { el.innerHTML = '<div class="cfg-folha">' + cb + '</div>'; }
+    function li(n, herd) {
+      var el = document.createElement('li'), esm = herd || (DEP[n.chave] && off[DEP[n.chave]]);
+      var tag = n.fixo ? ' <span class="cfg-ess">⭐ sempre visível</span>' : n.ess ? ' <span class="cfg-ess">⭐ essencial</span>' : '';
+      var cb = n.fixo ? '<span class="cfg-fixo">' + n.rot + tag + '</span>' : '<label><input type="checkbox" data-k="' + n.chave + '"' + (off[n.chave] ? '' : ' checked') + '> <span>' + n.rot + tag + '</span></label>';
+      if (esm) el.className = 'cfg-herda';
+      if (n.filhos.length) { el.innerHTML = '<details' + (n.sec ? ' class="cfg-sec"' : '') + (n.fixo ? ' open' : '') + '><summary>' + cb + '</summary><ul></ul></details>'; var ul = el.querySelector('ul'); n.filhos.forEach(function (f) { ul.appendChild(li(f, esm || (!n.fixo && !!off[n.chave]))); }); }
+      else el.innerHTML = '<div class="cfg-folha">' + cb + '</div>';
       return el;
     }
     function desenhar() {
-      var box = document.getElementById('cfgArvore'); if (!box) return;
-      var abertos = {}; box.querySelectorAll('details[open] > summary input').forEach(function (i) { abertos[i.dataset.k] = 1; });
-      var ul = document.createElement('ul'); arvore.forEach(function (n) { ul.appendChild(li(n, false)); });
-      box.innerHTML = ''; box.appendChild(ul);
-      box.querySelectorAll('details > summary input').forEach(function (i) { if (abertos[i.dataset.k]) i.closest('details').open = true; });
+      var box = document.getElementById('cfgArvore'), ab = {}; box.querySelectorAll('details[open] > summary input').forEach(function (i) { ab[i.dataset.k] = 1; });
+      var ul = document.createElement('ul'); ARV.forEach(function (n) { ul.appendChild(li(n, false)); }); box.innerHTML = ''; box.appendChild(ul);
+      box.querySelectorAll('details > summary input').forEach(function (i) { if (ab[i.dataset.k]) i.closest('details').open = true; });
     }
-    document.getElementById('cfgArvore').addEventListener('click', function (e) { if (e.target.matches('summary input, summary label, summary label *')) e.stopPropagation(); if (e.target.closest('summary label')) { e.preventDefault(); var i = e.target.closest('label').querySelector('input'); if (e.target !== i) i.checked = !i.checked; i.dispatchEvent(new Event('change', { bubbles: true })); } });
-    document.getElementById('cfgArvore').addEventListener('change', function (e) {
-      var k = e.target.dataset.k; if (!k) return;
-      if (e.target.checked) delete off[k]; else off[k] = 1;
-      salvar(); aplicar(); desenhar();
-    });
-    var ESSENCIAL = ['roteiro', 'voos', 'hospedagem', 'seguros', 'documentos', 'tickets', 'contatos'];
-    function modoAtual() {
-      var k = Object.keys(off); if (!k.length) return 'tudo';
-      var opc = arvore.filter(function (n) { return !n.virtual && ESSENCIAL.indexOf(n.chave) < 0; }).map(function (n) { return n.chave; });
-      return k.length === opc.length && opc.every(function (c) { return off[c]; }) ? 'essencial' : 'perso';
-    }
-    function pintarModo() {
-      var m = modoAtual();
-      document.querySelectorAll('.cfg-modo button').forEach(function (b) { var on = b.dataset.modo === m; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
-      document.getElementById('cfgPerso').hidden = m !== 'perso';
-    }
-    document.querySelectorAll('.cfg-modo button').forEach(function (b) { b.setAttribute('role', 'radio'); b.addEventListener('click', function () {
-      off = {};
-      if (b.dataset.modo === 'essencial') arvore.forEach(function (n) { if (!n.virtual && ESSENCIAL.indexOf(n.chave) < 0) off[n.chave] = 1; });
-      salvar(); aplicar(); desenhar();
-    }); });
-    document.getElementById('cfgAbrir').addEventListener('click', function () { var ds = document.querySelectorAll('#cfgArvore details'), algum = [].some.call(ds, function (d) { return !d.open; }); ds.forEach(function (d) { d.open = algum; }); });
+    var box = document.getElementById('cfgArvore');
+    box.addEventListener('click', function (e) { var lb = e.target.closest('summary label'); if (!lb) return; e.preventDefault(); var i = lb.querySelector('input'); i.checked = !i.checked; i.dispatchEvent(new Event('change', { bubbles: true })); });
+    box.addEventListener('change', function (e) { var k = e.target.dataset.k; if (!k) return; if (e.target.checked) delete off[k]; else off[k] = 1; aplicar(); desenhar(); });
+    document.querySelectorAll('.cfg-modo button[data-modo]').forEach(function (b) { b.addEventListener('click', function () { off = {}; if (b.dataset.modo === 'essencial') OPCIONAIS.forEach(function (k) { off[k] = 1; }); aplicar(); desenhar(); }); });
     window.configArvore = function () { return nos.map(function (n) { return n.chave; }); };
-    aplicar(); desenhar();
+    aplicarLeitura(); aplicarPriv(); aplicar(); desenhar();
   })();
 </script>
 </body>
