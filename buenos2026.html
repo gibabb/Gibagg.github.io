@@ -654,6 +654,11 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
   .ch-incl { display: block; margin-top: 8px; border: 0; border-radius: 10px; padding: 8px 12px; background: #2e7d32; color: #fff; font-weight: 700; cursor: pointer; }
   .ch-incl:disabled { background: #8fb894; }
   .ch-incl-txt { font-size: .78rem; color: var(--suave); margin-top: 3px; }
+  .ch-aval { margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--borda); font-size: .78rem; color: var(--suave); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .ch-aval button { font: inherit; font-size: .78rem; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--borda); background: transparent; color: inherit; cursor: pointer; min-height: 30px; }
+  .ch-aval .ch-mot { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+  .ch-aval-ok { color: #1b6b30; font-weight: 600; } .ch-aval-no { color: #b3261e; font-weight: 600; }
+  .lac-mot { display: inline-block; margin-left: 4px; font-size: .72rem; padding: 0 6px; border-radius: 999px; background: #fde8e6; color: #b3261e; }
 
   .ch-modo { display: flex; align-items: center; gap: 6px; padding: 8px 12px 0; border-top: 1px solid var(--borda); }
   .ch-modo button { border: 1px solid #c3d6ec; background: transparent; color: var(--texto); border-radius: 999px; padding: 5px 12px; font-weight: 700; font-size: .85rem; cursor: pointer; }
@@ -724,7 +729,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">🏠 Volta: sáb, 02/01/2027</span>
       <span class="pill">👨‍👩‍👧 3 adultos · 7 noites · fuso de Brasília</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 09:25</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 09:31</span></p>
     </div>
   </div>
 </header>
@@ -1564,6 +1569,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     <details class="card dobra faq-it"><summary><strong>✍️ Como perguntar para ele acertar mais?</strong></summary><ul><li>Uma coisa por pergunta: “qual o telefone do hotel?” funciona melhor que “me fala tudo do hotel e do voo”.</li><li>Diga o dia quando importar: “dia 30”, “30/12”, “no aniversário”, “no Réveillon”, “em Colonia”.</li><li>Use o nome do lugar como está no roteiro (Hierro, Villegas, Uptown, Buquebus…). Erro de uma letra ele entende (“bario chino”).</li><li>Para saber de uma pessoa, diga o nome: “passaporte da Ana”, “bilhete do seguro da Wilisa”.</li></ul></details>
     <details class="card dobra faq-it"><summary><strong>🤔 E quando ele não entende a pergunta?</strong></summary><p>Ele pergunta de volta, com botões, até achar o que você quer. Ex.: “Que dia vou?” → “Que dia vamos aonde?” com Buenos Aires, Colonia e os passeios. Toque numa opção ou escreva a resposta (“Recoleta”). Se você mudar de assunto e fizer outra pergunta, ele esquece a anterior.</p><div class="faq-teste"><button type="button" class="faq-perg" data-q="Que dia vou?">💬 Que dia vou?</button></div></details>
     <details class="card dobra faq-it"><summary><strong>🔍 “Não achei isso na sua agenda”: e agora?</strong></summary><p>Quer dizer que a informação ainda não está no site. A pergunta vai automaticamente para o <b>📋 relatório de lacunas</b>, para a agenda ser completada depois. Se você acha que a informação está lá, tente perguntar de outro jeito (com o nome do lugar ou o dia) e, se mesmo assim não der, mande um print: é ajuste no chat.</p></details>
+    <details class="card dobra faq-it"><summary><strong>👍 👎 Para que serve “Esta resposta atendeu?”</strong></summary><p>Embaixo de cada resposta do chat aparecem <b>👍 Sim</b> e <b>👎 Não</b>. Um toque basta: é assim que a agenda descobre o que ainda falta.</p><ul><li><b>👍 Sim</b>: conta como resposta boa (o placar aparece no relatório de lacunas).</li><li><b>👎 Não</b>: ele pergunta o que faltou (não respondeu, incompleta, informação errada, lugar errado), anota no <b>📋 relatório de lacunas</b> e já tenta corrigir na hora: procura de outro jeito ou pergunta, com botões, o que você queria saber.</li><li><b>Informação errada</b>: ele pede o certo; você escreve e a correção vai para as <b>📝 Notas</b> e para o relatório, até a agenda ser corrigida.</li></ul></details>
     <details class="card dobra faq-it"><summary><strong>📋 O que é o relatório de lacunas?</strong></summary><p>A lista das perguntas que a agenda não soube responder, das mais repetidas para as menos, com a data da última vez. Fica em <b>⚙️ Configurações › 📋 Relatório de lacunas</b> e também no botão “📋 Lacunas” do chat.</p><ul><li><b>📋 Copiar relatório</b>: copia a lista para mandar ao Claude e completar a agenda.</li><li><b>✓</b> ao lado de cada pergunta: tira da lista o que já foi resolvido.</li><li><b>🗑️ Limpar</b>: apaga a lista toda.</li></ul><p>Cada celular tem a sua lista.</p></details>
     <details class="card dobra faq-it"><summary><strong>🎤 Dá para falar em vez de digitar?</strong></summary><p>Sim. Toque no <b>🎤</b> ao lado do campo, fale a pergunta e espere: o texto aparece enquanto você fala e a pergunta é enviada quando você para. Toque de novo para parar antes.</p><ul><li>Na primeira vez o navegador pede licença para usar o microfone: toque em Permitir.</li><li>Se o navegador não reconhecer voz (ou o microfone estiver bloqueado), o chat avisa: use o microfone do próprio teclado do celular (ditado) dentro do campo.</li><li>Pergunta falada é respondida em voz.</li></ul></details>
     <details class="card dobra faq-it"><summary><strong>🔊 Ele lê as respostas em voz alta?</strong></summary><p>Sim: o botão <b>🔇/🔊</b> no alto do chat liga e desliga a leitura de todas as respostas. Cada resposta também tem um 🔊 para ouvir só aquela. Códigos e links não são lidos.</p></details>
@@ -1628,7 +1634,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     </div>
     <div class="card" id="cfgLacunas">
       <strong>📋 Relatório de lacunas da agenda</strong>
-      <p class="obs">Perguntas feitas no chat que a agenda não soube responder, das mais repetidas para as menos. Use para completar a agenda (é só me mandar o relatório) e toque ✓ no que já resolveu. Fica guardado neste aparelho.</p>
+      <p class="obs">Perguntas feitas no chat que a agenda não soube responder, e as respostas que você marcou com 👎 (com o motivo), das mais repetidas para as menos; embaixo de cada resposta do chat aparece “Esta resposta atendeu? 👍 Sim · 👎 Não”. Use para completar a agenda (é só me mandar o relatório) e toque ✓ no que já resolveu. Fica guardado neste aparelho.</p>
       <div class="cfg-barra"><span id="lacConta"></span><button type="button" id="lacCopiar">📋 Copiar relatório</button><button type="button" id="lacLimpar">🗑️ Limpar</button></div>
       <div id="lacLista"></div>
     </div>
@@ -3160,6 +3166,19 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       }).join('');
     }
     var SUG = ['O que temos amanhã?', 'Onde almoçamos no dia 30 e quanto custa?', 'Quais reservas ainda faltam fazer?', 'Como estamos de gastos?', 'Sugira um café perto do hotel para a tarde'];
+    // avaliação de cada resposta: atendeu ou não? O "não" (com o motivo) entra no relatório de lacunas
+    var MOTIVOS = ['Não respondeu o que perguntei', 'Resposta incompleta', 'Informação errada', 'Levou ao lugar errado'];
+    function avalHtml(x, i) {
+      if (x.oculto || x.semAval || /relatório de lacunas|Não consegui responder/.test(x.content) || /\[\[OPCOES\|/.test(x.content)) return '';
+      if (x.aval === 'sim') return '<div class="ch-aval"><span class="ch-aval-ok">👍 Obrigado! Marquei que esta resposta atendeu.</span></div>';
+      if (x.aval === 'nao') return '<div class="ch-aval"><span class="ch-aval-no">👎 Anotado no 📋 relatório de lacunas' + (x.motivo ? ': ' + esc(x.motivo.toLowerCase()) : '') + '.</span></div>';
+      if (x.aval === 'motivo') return '<div class="ch-aval" data-i="' + i + '">O que faltou?<span class="ch-mot">' + MOTIVOS.map(function (m) { return '<button type="button" class="ch-mot-b">' + m + '</button>'; }).join('') + '</span></div>';
+      return '<div class="ch-aval" data-i="' + i + '">Esta resposta atendeu? <button type="button" class="ch-av" data-v="sim" aria-label="Sim, atendeu">👍 Sim</button><button type="button" class="ch-av" data-v="nao" aria-label="Não atendeu">👎 Não</button></div>';
+    }
+    function perguntaDe(i) { for (var k = i - 1; k >= 0; k--) if (hist[k] && hist[k].role === 'user') return hist[k].content; return ''; }
+    var CAV = 'viagemBA2026_avaliacoes';
+    function contarAval(v) { var a = ler(CAV, { sim: 0, nao: 0 }); a[v] = (a[v] || 0) + 1; gravar(CAV, a); if (typeof pintarLacunas === 'function') pintarLacunas(); }
+    window.chatAvaliacoes = function () { return ler(CAV, { sim: 0, nao: 0 }); };
     function desenhar(pensando) {
       var m = $('chatMsgs'), h = '';
       if (!hist.length) h += '<div class="ch-aviso">Pergunte qualquer coisa sobre a viagem. ' + (cfg.chave ? 'A conversa usa a agenda inteira como contexto.' : 'Sem chave da API, eu procuro a resposta na sua agenda, aqui mesmo. Com a chave (⚙️ Configurações), viro uma conversa completa, com busca na web quando não estiver na agenda.') + '</div><div class="ch-sug">' + SUG.map(function (x) { return '<button type="button">' + x + '</button>'; }).join('') + '</div>';
@@ -3176,7 +3195,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
           (orig ? '<div class="ch-orig">📌 Origem: ' + md(orig).replace(/^<p>|<\/p>$/g, '') + '</div>' : '') +
           (x.fontes && x.fontes.length ? '<div class="ch-fontes">🌐 Fontes: ' + x.fontes.map(function (f) { return '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.titulo || f.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + '</a>'; }).join(' · ') + '</div>' : '') +
           achados.map(function (tx) { return '<div class="ch-achado">' + esc(tx) + '<button type="button" class="ch-add">➕ Adicionar à minha agenda</button><div class="ch-add-box" hidden data-t="' + esc(tx) + '"><select aria-label="Dia"><option value="">sem data (só em Notas)</option>' + DIAS.map(function (d) { return '<option value="' + d[0] + '">' + d[1] + '</option>'; }).join('') + '</select><button type="button" class="ch-add-ok">Adicionar</button><button type="button" class="ch-add-melhor">🤖 Escolher o melhor dia</button></div></div>'; }).join('') +
-          acoes.map(function (a, k) { var p = a[0].split('-'), feito = (x.feitos || {})[k]; return '<button type="button" class="ch-incl" data-i="' + i + '" data-k="' + k + '"' + (feito ? ' disabled' : '') + '>' + (feito ? '✅ Incluído no dia ' : '✍️ Incluir no roteiro de ') + p[2] + '/' + p[1] + '</button><div class="ch-incl-txt">' + esc(a[2]) + '</div>'; }).join('') + '</div>';
+          acoes.map(function (a, k) { var p = a[0].split('-'), feito = (x.feitos || {})[k]; return '<button type="button" class="ch-incl" data-i="' + i + '" data-k="' + k + '"' + (feito ? ' disabled' : '') + '>' + (feito ? '✅ Incluído no dia ' : '✍️ Incluir no roteiro de ') + p[2] + '/' + p[1] + '</button><div class="ch-incl-txt">' + esc(a[2]) + '</div>'; }).join('') + avalHtml(x, i) + '</div>';
         x._acoes = acoes;
       });
       h = h.replace(/§OP§([^§]+)§/g, function (m0, l) { return '<span class="ch-op">' + decodeURIComponent(l).split('|').map(function (o) { return '<button type="button" class="ch-opt">' + o + '</button>'; }).join('') + '</span>'; });
@@ -3411,6 +3430,14 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     }
     function local(q) {
       var nq0 = norm(q);
+      // depois de um 👎 "Informação errada": a próxima mensagem é a correção
+      if (pendente && pendente.tipo === 'correcao') {
+        var pc = pendente; pendente = null;
+        if (/^(nao|deixa|cancela|esquece|nada)\b/.test(nq0)) return { txt: 'Tudo bem, deixei como estava.', ori: '📒 Agenda' };
+        if (window.adicionarAnotacao) window.adicionarAnotacao('nota', 'Correção pedida no chat para “' + pc.q + '”: ' + q, '');
+        registrarLacuna(pc.q, 'Informação errada → o certo: ' + q);
+        return { txt: '✅ Guardei a correção nas suas 📝 Notas e no 📋 relatório de lacunas: “' + q + '”. Até eu corrigir a agenda, vale o que está nas Notas.', ori: '📝 Notas' };
+      }
       if (!pendente && objeto(q).length >= 5 && /(por que|porque|nao (ta|esta|consegue|achou|acha)|\bce\b|voce|\bvc\b)/.test(nq0)) { var rS = sugestoes(q); if (rS) return rS; }
       var n = norm(q), ehQuando = /\b(que dia|qual dia|quando|em que data)\b/.test(n) || /^(eu |nos |a gente )?(irei|iremos|vou|vamos|vai|passamos|passaremos|visitamos|visitaremos|conheceremos|teremos)\b/.test(n);
       // resposta a um pedido de esclarecimento (se ele mudou de assunto e fez uma pergunta nova, esquece o pedido)
@@ -3462,20 +3489,22 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     }
     // ---------- relatório de lacunas: perguntas que a agenda não respondeu ----------
     var CL = 'viagemBA2026_lacunas', lac = ler(CL, []);
-    function registrarLacuna(q) {
+    function registrarLacuna(q, motivo) {
       var k = norm(q).replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim(); if (!k) return;
       var it = lac.filter(function (x) { return x.k === k; })[0], agora = Date.now();
-      if (it) { it.n++; it.ultima = agora; it.q = q; } else lac.unshift({ k: k, q: q, n: 1, primeira: agora, ultima: agora });
+      if (it) { it.n++; it.ultima = agora; it.q = q; if (motivo) it.motivo = motivo; } else lac.unshift({ k: k, q: q, n: 1, primeira: agora, ultima: agora, motivo: motivo || '' });
       gravar(CL, lac); pintarLacunas();
     }
     function quandoTxt(t) { var d = new Date(t); return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
-    function textoRelatorio() { return 'Perguntas que a agenda de Buenos Aires não respondeu (' + lac.length + '), relatório de ' + quandoTxt(Date.now()) + ':\n' + lac.map(function (x, i) { return (i + 1) + '. ' + x.q + (x.n > 1 ? ' (' + x.n + ' vezes)' : '') + ' — última em ' + quandoTxt(x.ultima); }).join('\n'); }
+    function textoRelatorio() { return 'Perguntas que a agenda de Buenos Aires não respondeu (' + lac.length + '), relatório de ' + quandoTxt(Date.now()) + ':\n' + lac.map(function (x, i) { return (i + 1) + '. ' + x.q + (x.n > 1 ? ' (' + x.n + ' vezes)' : '') + (x.motivo ? ' [respondida, mas avaliada 👎: ' + x.motivo + ']' : ' [sem resposta]') + ' — última em ' + quandoTxt(x.ultima); }).join('\n') + avalTxt(); }
+    function avalTxt() { var a = ler('viagemBA2026_avaliacoes', { sim: 0, nao: 0 }), t = a.sim + a.nao; return t ? '\nAvaliações das respostas: ' + a.sim + ' 👍 e ' + a.nao + ' 👎 (' + Math.round(a.sim / t * 100) + '% atenderam).' : ''; }
     function pintarLacunas() {
       var n = document.getElementById('chatLacN'); if (n) n.textContent = lac.length;
       var box = document.getElementById('lacLista'); if (!box) return;
       lac.sort(function (a, b) { return b.n - a.n || b.ultima - a.ultima; });
-      box.innerHTML = lac.length ? '<ol class="lac-l">' + lac.map(function (x, i) { return '<li><span>' + esc(x.q) + (x.n > 1 ? ' <b class="lac-n">' + x.n + '×</b>' : '') + '<small>última em ' + quandoTxt(x.ultima) + '</small></span><button type="button" data-i="' + i + '" title="Já resolvi (tirar da lista)">✓</button></li>'; }).join('') + '</ol>' : '<p class="vazio">Nenhuma pergunta sem resposta até agora.</p>';
-      var c = document.getElementById('lacConta'); if (c) c.textContent = lac.length ? lac.length + (lac.length === 1 ? ' pergunta' : ' perguntas') + ' sem resposta neste aparelho' : '';
+      box.innerHTML = lac.length ? '<ol class="lac-l">' + lac.map(function (x, i) { return '<li><span>' + esc(x.q) + (x.n > 1 ? ' <b class="lac-n">' + x.n + '×</b>' : '') + (x.motivo ? ' <span class="lac-mot">👎 ' + esc(x.motivo) + '</span>' : '') + '<small>última em ' + quandoTxt(x.ultima) + '</small></span><button type="button" data-i="' + i + '" title="Já resolvi (tirar da lista)">✓</button></li>'; }).join('') + '</ol>' : '<p class="vazio">Nenhuma pergunta sem resposta até agora.</p>';
+      var c = document.getElementById('lacConta'), av = ler('viagemBA2026_avaliacoes', { sim: 0, nao: 0 }), tav = av.sim + av.nao;
+      if (c) c.textContent = (lac.length ? lac.length + (lac.length === 1 ? ' pergunta' : ' perguntas') + ' a melhorar neste aparelho' : '') + (tav ? (lac.length ? ' · ' : '') + 'respostas avaliadas: ' + av.sim + ' 👍 · ' + av.nao + ' 👎 (' + Math.round(av.sim / tav * 100) + '% atenderam)' : '');
     }
     window.chatLacunas = function () { return lac.slice(); };
     function enviar() {
@@ -3541,6 +3570,29 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     var DIAS = [['2026-12-26', 'sáb 26/12'], ['2026-12-27', 'dom 27/12'], ['2026-12-28', 'seg 28/12'], ['2026-12-29', 'ter 29/12'], ['2026-12-30', 'qua 30/12'], ['2026-12-31', 'qui 31/12'], ['2027-01-01', 'sex 01/01'], ['2027-01-02', 'sáb 02/01']];
     $('chatMsgs').addEventListener('click', function (e) {
       var irb = e.target.closest('.ch-ir'); if (irb) { window.chatIrPara(irb.dataset.ref); return; }
+      var av = e.target.closest('.ch-av'), mb = e.target.closest('.ch-mot-b');
+      if (av || mb) {
+        var ix = +e.target.closest('.ch-aval').dataset.i, xx = hist[ix]; if (!xx) return;
+        if (av && av.dataset.v === 'sim') { xx.aval = 'sim'; contarAval('sim'); }
+        else if (av) { xx.aval = 'motivo'; }
+        else {
+          var q0 = perguntaDe(ix), mot = mb.textContent;
+          xx.aval = 'nao'; xx.motivo = mot; contarAval('nao'); registrarLacuna(q0, mot);
+          // já tenta corrigir: outra busca; se der o mesmo, pede para refinar; se a informação está errada, pede o certo
+          if (mot === 'Informação errada') {
+            pendente = { tipo: 'correcao', q: q0 };
+            hist.push({ role: 'assistant', local: true, semAval: true, content: 'Obrigado por avisar. **Qual é a informação certa?** Escreva aqui embaixo: eu guardo nas suas 📝 Notas e no 📋 relatório de lacunas, para corrigir a agenda.\nOrigem: 📒 Agenda' });
+          } else {
+            var r = q0 ? responderLocal(q0, true) : null, antes = norm(xx.content.split(/\nOrigem:/)[0]);
+            if (r && norm(r.txt) !== antes && antes.indexOf(norm(r.txt).slice(0, 60)) < 0) hist.push({ role: 'assistant', local: true, content: '🔁 Tentei de outro jeito:\n' + r.txt + (r.pergunta ? '' : '\nOrigem: ' + r.ori) });
+            else {
+              pendente = { tipo: 'refinar', q: q0, n: 0 };
+              hist.push({ role: 'assistant', local: true, semAval: true, content: 'Vamos acertar. **O que você queria saber exatamente?** Escolha ou escreva com outras palavras (o nome do lugar, o dia, se é horário, endereço ou preço):\n' + opcoes(['Horário', 'Endereço', 'Preço', 'Reserva ou código', 'Que dia vamos']) + '\nOrigem: 📒 Agenda' });
+            }
+          }
+        }
+        salvarHist(); desenhar(); return;
+      }
       var opb = e.target.closest('.ch-opt'); if (opb) { if (/…$/.test(opb.textContent)) { $('chatTxt').value = ''; $('chatTxt').placeholder = 'Escreva o lugar…'; $('chatTxt').focus(); return; } $('chatTxt').value = opb.textContent.replace(/\s*\(.*\)$/, ''); enviar(); return; }
       var b = e.target.closest('.ch-add'); if (b) { var box = b.nextElementSibling; box.hidden = !box.hidden; return; }
       var ok = e.target.closest('.ch-add-ok'); if (ok) { var bx = ok.closest('.ch-add-box'), d = bx.querySelector('select').value, tx = bx.dataset.t; if (window.adicionarAnotacao) window.adicionarAnotacao('passeio', tx + ' (da web, via chat)', d); bx.innerHTML = '✅ Adicionado ' + (d ? 'ao dia ' + d.slice(8) + '/' + d.slice(5, 7) + ' no roteiro' : 'às anotações (sem data)') + '. Dá para editar em Notas.'; return; }
