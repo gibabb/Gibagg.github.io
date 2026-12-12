@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agenda de Viagem · Buenos Aires · 26/12/2026 a 02/01/2027</title>
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('viagemBA2026_leitura')||'{}').tema||'auto';var e=t==='escuro'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);if(e)document.documentElement.classList.add('tema-escuro');}catch(x){}})();</script>
 <style>
   :root {
     --azul: #4a8fc9;
@@ -480,7 +481,7 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
   .cfg-seg { display: inline-flex; border: 2px solid var(--azul-escuro); border-radius: 10px; overflow: hidden; }
   .cfg-seg button { border: 0; background: #fff; color: var(--azul-escuro); font-weight: 800; padding: 6px 12px; cursor: pointer; }
   .cfg-seg button + button { border-left: 1px solid #c3d6ec; }
-  .cfg-seg button:nth-child(2) { font-size: 1.1em; } .cfg-seg button:nth-child(3) { font-size: 1.25em; } .cfg-seg button:nth-child(4) { font-size: 1.4em; }
+  #cfgFonte button:nth-child(2) { font-size: 1.1em; } #cfgFonte button:nth-child(3) { font-size: 1.25em; } #cfgFonte button:nth-child(4) { font-size: 1.4em; }
   .cfg-seg button.on { background: var(--azul-escuro); color: #fff; }
   .cfg-sw { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px dashed var(--borda); cursor: pointer; }
   .cfg-sw input { width: 20px; height: 20px; flex: none; margin-top: 2px; }
@@ -489,6 +490,132 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
   /* privacidade */
   html.pv-sens .sens:not(.ver), html.pv-valores .sens-v:not(.ver) { filter: blur(6px); cursor: pointer; user-select: none; }
   html.pv-valores .sens-v:not(.ver) * { pointer-events: none; }
+
+  /* ===== modo escuro (gerado a partir das cores claras + ajustes) ===== */
+  html.tema-escuro { color-scheme: dark; --fundo: #0f1720; --card: #1c2733; --texto: #e6edf3; --suave: #a9b7c6; --borda: #314152; --azul-escuro: #9cc3ea; --azul: #3d78ab; }
+  html.tema-escuro body { background: var(--fundo); color: var(--texto); }
+  html.tema-escuro .card, html.tema-escuro .dia, html.tema-escuro details.grp { background: var(--card); border-color: var(--borda); }
+  html.tema-escuro input, html.tema-escuro select, html.tema-escuro textarea { background: #0f1720 !important; color: var(--texto) !important; border-color: var(--borda) !important; }
+  html.tema-escuro .dia-num { background: #2d5d8a !important; }
+  html.tema-escuro .hero { background: rgba(10, 22, 35, .9) !important; }
+  html.tema-escuro nav, html.tema-escuro #topoFixo nav { background: #141e29 !important; }
+  html.tema-escuro .rc-box, html.tema-escuro .mapa-cont img, html.tema-escuro .mapa-box img { filter: brightness(.85) contrast(1.05); }
+  html.tema-escuro #btnAa { background: #1c2733; color: var(--texto); border-color: #9cc3ea; }
+  html.tema-escuro #btnBusca { background: #2d5d8a; }
+  html.tema-escuro a { color: #8cc4ff; }
+  html.tema-escuro nav a, html.tema-escuro .sub-nav a, html.tema-escuro .od-ir { color: var(--texto); }
+  html.tema-escuro .sub-nav a.atual, html.tema-escuro .cfg-modo button.on, html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; color: #fff !important; border-color: #2d5d8a !important; }
+  html.tema-escuro .cfg-seg button, html.tema-escuro .cfg-modo button { background: var(--card); color: var(--texto); }
+  html.tema-escuro table th { color: var(--suave); }
+  html.tema-escuro .periodo + .periodo, html.tema-escuro tr, html.tema-escuro td { border-color: var(--borda) !important; }
+html.tema-escuro nav { background: #1c2733 !important; }
+html.tema-escuro .aviso { background: #44381a !important; }
+html.tema-escuro .aviso b { color: #f7e7c4 !important; }
+html.tema-escuro .verde { color: #bcefd9 !important; }
+html.tema-escuro .dia-topo { background: #182b3e !important; }
+html.tema-escuro .dia-num { background: #2d5d8a !important; }
+html.tema-escuro .tag { color: #fbf4e3 !important; }
+html.tema-escuro .bloco-estr tr.total td { background: #17293e !important; }
+html.tema-escuro .bloco-var tr.total td { background: #44311a !important; }
+html.tema-escuro .bloco-total { border-left: 5px solid #3a4a5a !important; }
+html.tema-escuro tr.geral td { background: #4b3e1c !important; border-top: 2px solid #3a4a5a !important; }
+html.tema-escuro .aviso-cartoes { border-left: 4px solid #3a4a5a !important; }
+html.tema-escuro .st-ok { background: #1d492a !important; color: #c4efd4 !important; }
+html.tema-escuro .st-pend { background: #3f1c18 !important; color: #efa19d !important; }
+html.tema-escuro .aba { background: #1c2733 !important; }
+html.tema-escuro .aba.ativa { background: #2d5d8a !important; }
+html.tema-escuro .nota-g { background: #242e38 !important; color: #d5dce3 !important; }
+html.tema-escuro .nota-g.ng-alta { background: #1f4826 !important; color: #c4f0d0 !important; }
+html.tema-escuro .nota-g.ng-baixa { background: #421c19 !important; color: #f0aba5 !important; }
+html.tema-escuro .nota-g.ng-sem { border: 1px dashed #3a4a5a !important; }
+html.tema-escuro .bh-orc { background: #222c39 !important; color: #ced6df !important; }
+html.tema-escuro .bh-abaixo { background: #1d492a !important; color: #c4efd4 !important; }
+html.tema-escuro .bh-ok { background: #222c39 !important; color: #ced6df !important; }
+html.tema-escuro .bh-mais { background: #4b3e1c !important; color: #f7e3c4 !important; }
+html.tema-escuro .bh-alto { background: #421c19 !important; color: #efa19d !important; }
+html.tema-escuro .busca input { border: 1px solid #3a4a5a !important; background: #1c2733 !important; }
+html.tema-escuro .busca-res { border: 1px solid #3a4a5a !important; background: #1c2733 !important; }
+html.tema-escuro .busca-res .br-grupo { background: #182436 !important; }
+html.tema-escuro .busca-res button { border-top: 1px solid #3a4a5a !important; }
+html.tema-escuro .busca-res button:hover, html.tema-escuro .busca-res button:focus { background: #16263b !important; }
+html.tema-escuro .busca-res mark, html.tema-escuro mark.achado { background: #6f602a !important; }
+html.tema-escuro #btnBusca { background: #2d5d8a !important; }
+html.tema-escuro .foto-wrap img { border: 4px solid #3a4a5a !important; }
+html.tema-escuro .foto-btns button.on { color: #fbf4e3 !important; }
+html.tema-escuro .g-linha input, html.tema-escuro .g-linha select { background: #1c2733 !important; }
+html.tema-escuro .g-btn { background: #2d5d8a !important; }
+html.tema-escuro .g-resumo .neg { color: #efa19d !important; }
+html.tema-escuro .g-del { color: #efa19d !important; }
+html.tema-escuro .s-linha .neg { color: #efa19d !important; }
+html.tema-escuro .s-tab .neg { color: #efa19d !important; }
+html.tema-escuro .mapa-btn { background: #263e2b !important; color: #c4efd4 !important; border: 1px solid #3a4a5a !important; }
+html.tema-escuro .links a { background: #182b3e !important; }
+@media print {
+html.tema-escuro body { background: #1c2733 !important; }
+}
+html.tema-escuro #gDias tr.dia-acima td:first-child { color: #efa19d !important; }
+html.tema-escuro #gDias tr.linha-teto td { background: #4b3e1c !important; color: #f7e3c4 !important; border-top: 2px solid #3a4a5a !important; border-bottom: 2px solid #3a4a5a !important; }
+html.tema-escuro #gCats tr.cat-compras td { color: #bebec7 !important; }
+html.tema-escuro #gDias td.ok-teto { color: #c4efd4 !important; }
+html.tema-escuro #gDias td.neg { color: #efa19d !important; }
+html.tema-escuro .dia-nav-btn { background: #182b40 !important; border: 1px solid #3a4a5a !important; }
+html.tema-escuro .cl-chuva.sim { color: #a3c9f1 !important; }
+html.tema-escuro .cl-chuva.nao { color: #c4efd4 !important; }
+html.tema-escuro .cl-tag { background: #222c39 !important; color: #c7c7d0 !important; }
+html.tema-escuro .cl-tag.longe { background: #4b3e1c !important; color: #f7e3c4 !important; }
+html.tema-escuro .cl-colonia { background: #16263a !important; }
+html.tema-escuro .an-form input[type=date], html.tema-escuro .an-item input[type=date] { background: #1c2733 !important; }
+html.tema-escuro .an-data { background: #182b40 !important; }
+html.tema-escuro .an-dia { background: #3a2e16 !important; border: 1px dashed #3a4a5a !important; }
+html.tema-escuro .an-form select, html.tema-escuro .an-form textarea, html.tema-escuro .an-item textarea { background: #1c2733 !important; }
+html.tema-escuro .an-acoes button { background: #1c2733 !important; }
+html.tema-escuro .preco { color: #c4efd4 !important; background: #1d4329 !important; }
+html.tema-escuro .sub-nav a { background: #182b40 !important; border: 1px solid #3a4a5a !important; }
+html.tema-escuro .sub-nav a.atual { background: #2d5d8a !important; }
+html.tema-escuro main > section.sub::before { border-top: 2px dashed #3a4a5a !important; }
+html.tema-escuro .orc-dia { background: #2a3b19 !important; border: 1px solid #3a4a5a !important; }
+html.tema-escuro .orc-dia .od-pc.ok { background: #1f482b !important; color: #c4efd4 !important; }
+html.tema-escuro .orc-dia .od-pc.pouco { background: #4b3e1c !important; color: #f7e3c4 !important; }
+html.tema-escuro .orc-dia .od-pc.alto { background: #421c19 !important; color: #efa19d !important; }
+html.tema-escuro .cl-no-dia { background: #16263a !important; border: 1px solid #3a4a5a !important; }
+html.tema-escuro .mapa-abrir { background: #263e2b !important; color: #c4efd4 !important; border: 1px solid #3a4a5a !important; }
+html.tema-escuro .mapa-box { background: #263848 !important; border: 1px solid #3a4a5a !important; }
+html.tema-escuro .mapa-pin { border: 2px solid #3a4a5a !important; }
+html.tema-escuro .mapa-zoom button { background: #1c2733 !important; }
+html.tema-escuro .mapa-attr a { color: #e3e3e3 !important; }
+html.tema-escuro .mapa-obs { color: #bebec7 !important; }
+html.tema-escuro .versoes button, html.tema-escuro .versoes a.v-cmp { border: 1px solid #3a4a5a !important; background: #1c2733 !important; }
+html.tema-escuro .v-of { background: #1f4826 !important; color: #c4f0d0 !important; }
+html.tema-escuro .versoes button.on .v-of { background: #1c2733 !important; color: #c4efd4 !important; }
+html.tema-escuro .v-aviso { background: #44381a !important; border: 1px solid #3a4a5a !important; }
+html.tema-escuro .pc-up { color: #e79d95 !important; }
+html.tema-escuro .pc-down { color: #bcefcc !important; }
+html.tema-escuro .card { border: 1px solid #3a4a5a !important; }
+html.tema-escuro details.alt > summary { background: #182b40 !important; border: 1px solid #3a4a5a !important; }
+html.tema-escuro .custo { border-left: 5px solid #3a4a5a !important; }
+html.tema-escuro details.grp { border: 1px solid #3a4a5a !important; }
+html.tema-escuro details.grp > summary { background: #152337 !important; }
+html.tema-escuro details.sub-dobra { background: #152337 !important; }
+html.tema-escuro .grp-total { background: #44391a !important; }
+html.tema-escuro #roteiro.sanfona .dia:not(.aberto) .dia-topo { background: #1c2733 !important; }
+html.tema-escuro .dn-festa { background: #1c2733 !important; }
+html.tema-escuro .festa { background: #411927 !important; color: #eb9ebc !important; }
+html.tema-escuro .cfg-modo button { border: 2px solid #3a4a5a !important; background: #1c2733 !important; }
+html.tema-escuro .cfg-modo button.on { background: #2d5d8a !important; }
+html.tema-escuro .cfg-perso { color: #f3d1a9 !important; background: #44311a !important; }
+html.tema-escuro .cfg-ess { color: #f6eabd !important; background: #584e21 !important; }
+html.tema-escuro .cfg-barra button { border: 1px solid #3a4a5a !important; background: #182b40 !important; }
+html.tema-escuro #cfgArvore ul { border-left: 1px dashed #3a4a5a !important; }
+html.tema-escuro.lt-contraste .obs, html.tema-escuro.lt-contraste .dia-resumo, html.tema-escuro.lt-contraste th { color: #d8dfe5 !important; }
+html.tema-escuro #btnAa { background: #1c2733 !important; }
+html.tema-escuro .cfg-seg button { background: #1c2733 !important; }
+html.tema-escuro .cfg-seg button + button { border-left: 1px solid #3a4a5a !important; }
+html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
+
+  html.tema-escuro .tag, html.tema-escuro .festa { color: #1b1300 !important; }
+  html.tema-escuro.lt-contraste { --suave: #d6e0ea; --texto: #ffffff; --borda: #5f7286; }
+  html.tema-escuro.lt-contraste .obs, html.tema-escuro.lt-contraste .dia-resumo, html.tema-escuro.lt-contraste th { color: #d6e0ea !important; }
+  html.tema-escuro.lt-contraste .card, html.tema-escuro.lt-contraste .dia { border-color: #5f7286; }
 </style>
 </head>
 <body>
@@ -507,7 +634,7 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
       <span class="pill">🏠 Volta: sáb, 02/01/2027</span>
       <span class="pill">👨‍👩‍👧 3 adultos · 7 noites · fuso de Brasília</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 07:45</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 08:04</span></p>
     </div>
   </div>
 </header>
@@ -1234,6 +1361,7 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
         <button type="button" data-preset="normal">🙂 Leitura normal</button>
       </div>
       <p class="obs">“Sem óculos” liga letra bem maior, contraste alto e texto mais forte de uma vez. Ou ajuste cada um:</p>
+      <div class="cfg-linha"><span>🌗 Tema</span><div class="cfg-seg" id="cfgTema"><button type="button" data-t="claro">☀️ Claro</button><button type="button" data-t="escuro">🌙 Escuro</button><button type="button" data-t="auto">📱 Automático</button></div></div>
       <div class="cfg-linha"><span>🔠 Tamanho do texto</span><div class="cfg-seg" id="cfgFonte"><button type="button" data-f="0">A</button><button type="button" data-f="1">A+</button><button type="button" data-f="2">A++</button><button type="button" data-f="3">A+++</button></div></div>
       <label class="cfg-sw"><input type="checkbox" data-l="contraste"> <span>◐ Alto contraste<small>textos cinza ficam escuros, bordas mais visíveis</small></span></label>
       <label class="cfg-sw"><input type="checkbox" data-l="forte"> <span>𝗕 Texto mais forte<small>letras um pouco mais grossas</small></span></label>
@@ -2603,6 +2731,8 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
     function aplicarLeitura() {
       FONTES.forEach(function (c) { if (c) R.classList.remove(c); }); if (L.f) R.classList.add(FONTES[L.f]);
       ['contraste', 'forte', 'espaco', 'toque', 'calmo'].forEach(function (k) { R.classList.toggle('lt-' + k, !!L[k]); });
+      var tema = L.tema || 'auto'; R.classList.toggle('tema-escuro', tema === 'escuro' || (tema === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches));
+      document.querySelectorAll('#cfgTema button').forEach(function (b) { b.classList.toggle('on', b.dataset.t === tema); });
       document.querySelectorAll('#cfgFonte button').forEach(function (b) { b.classList.toggle('on', +b.dataset.f === (L.f || 0)); });
       document.querySelectorAll('#cfgLeitura input[data-l]').forEach(function (i) { i.checked = !!L[i.dataset.l]; });
       var aa = document.getElementById('btnAa'); if (aa) { aa.hidden = !L.aa; aa.textContent = NOMES[L.f || 0].replace('A', 'Aa'); }
@@ -2611,6 +2741,8 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
       window.dispatchEvent(new Event('resize'));
     }
     document.querySelectorAll('#cfgFonte button').forEach(function (b) { b.addEventListener('click', function () { L.f = +b.dataset.f; aplicarLeitura(); }); });
+    document.querySelectorAll('#cfgTema button').forEach(function (b) { b.addEventListener('click', function () { L.tema = b.dataset.t; aplicarLeitura(); }); });
+    if (window.matchMedia) { var mq = matchMedia('(prefers-color-scheme: dark)'); (mq.addEventListener ? mq.addEventListener('change', function () { if ((L.tema || 'auto') === 'auto') aplicarLeitura(); }) : mq.addListener(function () { if ((L.tema || 'auto') === 'auto') aplicarLeitura(); })); }
     document.querySelectorAll('#cfgLeitura input[data-l]').forEach(function (i) { i.addEventListener('change', function () { L[i.dataset.l] = i.checked; aplicarLeitura(); }); });
     document.querySelectorAll('[data-preset]').forEach(function (b) { b.addEventListener('click', function () {
       var sem = b.dataset.preset === 'sem'; L.f = sem ? 2 : 0; L.contraste = sem; L.forte = sem; L.espaco = sem; L.toque = sem; aplicarLeitura(); }); });
