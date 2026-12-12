@@ -478,7 +478,7 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
       <span class="pill">🏠 Volta: sáb, 02/01/2027</span>
       <span class="pill">👨‍👩‍👧 3 adultos · 7 noites · fuso de Brasília</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 07:25</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 07:30</span></p>
     </div>
   </div>
 </header>
@@ -2600,15 +2600,16 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
       return n;
     }
     var arvore = [];
+    var DEP = { 'rep:oc-clima': 'clima', 'rep:oc-drclima': 'clima' }; // o tempo nos dias do roteiro segue a seção Clima
     // geral (elementos fora das seções) e componentes repetidos em todos os dias
     var GERAL = [['oc-pub', '🕒 Carimbo “versão oficial · publicada em…” no cabeçalho'], ['oc-busca', '🔎 Botão de busca flutuante'], ['oc-farol', '🟡 Farol (bolinha) na aba Dinheiro']];
-    var REPET = [['oc-resumo', 'Resumo de 2 linhas do grupinho fechado'], ['oc-drclima', 'Ícone do clima no grupinho fechado'], ['oc-festa', 'Selo de data comemorativa (🎂 🎆 🥂)'],
-      ['oc-orcdia', '💰 Previsto do dia contra o teto'], ['oc-clima', '⛅ Tempo no alto do dia'], ['oc-treino', '🏋️ Treino da manhã'], ['oc-precos', '💲 Preço por pessoa'], ['oc-notas', '⭐ Nota do Google'],
+    var REPET = [['oc-resumo', 'Resumo de 2 linhas do grupinho fechado'], ['oc-drclima', 'Ícone do clima no grupinho fechado (segue o Clima)'], ['oc-festa', 'Selo de data comemorativa (🎂 🎆 🥂)'],
+      ['oc-orcdia', '💰 Previsto do dia contra o teto'], ['oc-clima', '⛅ Tempo no alto do dia (segue o Clima)'], ['oc-treino', '🏋️ Treino da manhã'], ['oc-precos', '💲 Preço por pessoa'], ['oc-notas', '⭐ Nota do Google'],
       ['oc-bh', '👨‍👩‍👧 Comparação com a refeição de BH'], ['oc-links', '📍 Botões de mapa, site e Instagram'], ['oc-alt', '🔁 Alternativas, trocas e planos B'], ['oc-comoir', '🧭 Como ir (trajetos)'],
       ['oc-mapa', '🗺️ Mapa do dia'], ['oc-anot', '✍️ Minhas anotações no dia']];
     document.querySelectorAll('main > section').forEach(function (sec) {
       if (sec.id === 'config') return;
-      var h = sec.querySelector(':scope > h2'), n = { el: sec, chave: sec.id, rot: limpa(h ? h.childNodes[0].textContent : sec.id), tipo: 'seção', filhos: [], sec: true };
+      var h = sec.querySelector(':scope > h2'), n = { el: sec, chave: sec.id, rot: limpa(h ? h.childNodes[0].textContent : sec.id) + (sec.id === 'clima' ? ' (também o tempo nos dias do roteiro)' : ''), tipo: 'seção', filhos: [], sec: true };
       sec.setAttribute('data-cfg', sec.id); nos.push(n); usados[sec.id] = 1;
       var dias = null;
       [].forEach.call(sec.children, function (c) {
@@ -2636,6 +2637,8 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
       // grupo virtual dos dias: oculta todos os dias
       nos.forEach(function (n) { if (n.virtual && n.chave !== 'geral') n.filhos.forEach(function (f) { if (f.el) f.el.classList.toggle('cfg-off', !!off[n.chave] || !!off[f.chave]); }); });
       if (off['geral']) GERAL.forEach(function (r) { document.documentElement.classList.add(r[0]); });
+      // desligar uma seção desliga também o que depende dela nos dias (ex.: Clima → tempo no alto do dia e ícone do grupinho)
+      Object.keys(DEP).forEach(function (k) { var c = k.slice(4); if (off[DEP[k]]) document.documentElement.classList.add(c); });
       // menu: a aba some quando todas as seções do grupo estão ocultas
       document.querySelectorAll('nav a[href^="#"]').forEach(function (a) {
         var s0 = document.querySelector(a.getAttribute('href')); if (!s0 || s0.id === 'config') return;
@@ -2652,7 +2655,7 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
     // desenhar a árvore
     function li(n, herdado) {
       var el = document.createElement('li'), cb = '<label><input type="checkbox" data-k="' + n.chave + '"' + (off[n.chave] ? '' : ' checked') + '> <span>' + n.rot.replace(/</g, '&lt;') + ' <span class="cfg-tipo">' + n.tipo + '</span>' + (n.sec && ESSENCIAL.indexOf(n.chave) >= 0 ? ' <span class="cfg-ess">⭐ essencial</span>' : '') + '</span></label>';
-      if (herdado) el.className = 'cfg-herda';
+      if (herdado || (DEP[n.chave] && off[DEP[n.chave]])) el.className = 'cfg-herda';
       if (n.filhos.length) {
         el.innerHTML = '<details' + (n.sec ? ' class="cfg-sec"' : '') + '><summary>' + cb + '</summary><ul></ul></details>';
         var ul = el.querySelector('ul'); n.filhos.forEach(function (f) { ul.appendChild(li(f, herdado || !!off[n.chave])); });
