@@ -677,7 +677,15 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
   .ch-ouvir { position: absolute; top: 4px; right: 4px; border: 0; background: transparent; cursor: pointer; font-size: .95rem; opacity: .7; padding: 2px; }
 
   .ch-de { color: var(--suave); font-size: .78em; }
+  .ch-op { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .ch-opt { border: 1px solid #c3d6ec; background: #eaf2fb; color: var(--azul-escuro); border-radius: 999px; padding: 5px 10px; font-size: .85rem; cursor: pointer; text-align: left; }
+  html.tema-escuro .ch-opt { background: #1f2d3b; border-color: #34475b; color: var(--texto); }
   .ch-gweb { display: inline-block; margin-top: 6px; padding: 6px 12px; border-radius: 10px; background: #1a5fa8; color: #fff !important; font-weight: 700; text-decoration: none; }
+
+  .ch-ir { margin-left: 6px; border: 1px solid #1a5fa8; background: transparent; color: #1a5fa8; border-radius: 999px; padding: 1px 9px; font-size: .78rem; font-weight: 700; cursor: pointer; vertical-align: 1px; }
+  html.tema-escuro .ch-ir { color: #8cc4ff; border-color: #8cc4ff; }
+  span.ch-destaque { display: inline; outline-offset: 1px; }
+  .ch-destaque { outline: 3px solid #f2b632; outline-offset: 3px; border-radius: 6px; background: rgba(242,182,50,.18) !important; transition: background .3s; }
 </style>
 </head>
 <body>
@@ -696,7 +704,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">🏠 Volta: sáb, 02/01/2027</span>
       <span class="pill">👨‍👩‍👧 3 adultos · 7 noites · fuso de Brasília</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 08:22</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 08:33</span></p>
     </div>
   </div>
 </header>
@@ -2961,6 +2969,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     }
     var REGRAS = 'Regras da família para escolher dia e lugar: custo-benefício (nem o mais barato, nem sofisticado demais), peso maior aos mais bem avaliados no Google, preço estimado por pessoa, caminhada de até 45 min de dia e 20 min à noite, uma coisa só por noite (um bar OU um restaurante), bares só à tarde/noite e cafés só à tarde, treino de 1 h na academia do hotel antes do café (menos 26, 28 e 1º), a Wilisa prefere milanesas e parrillas e não curte comida chinesa, a Ana anda menos e às vezes volta de Uber. O roteiro oficial é o da Wilisa.';
     var SIS_AGENDA = 'Você é o assistente da agenda de viagem da família do Gilberto (Gilberto, a esposa Wilisa e a filha Ana Letícia) em Buenos Aires, Réveillon 2026/27. Responda em português do Brasil, curto e direto (é lido no celular). Use o horário de Buenos Aires.\n' +
+      'Se a pergunta for ambígua ou faltar o objeto (ex.: “que dia vou?”), NÃO chute: pergunte o que ele quer saber e ofereça opções numa linha [[OPCOES|opção 1|opção 2|…]] (a página vira botões); siga perguntando até achar o objeto real da pergunta.\n' +
       'MODO 📒 AGENDA: responda EXCLUSIVAMENTE com o que está na agenda abaixo (o conteúdo do site). Não use conhecimento geral nem a web, não complete lacunas e não invente códigos, horários ou preços. Se a agenda não tiver a resposta (ou faltar a parte principal dela), diga em uma frase “Isso não está na sua agenda” e termine com a marcação [[NAO_ESTA]] numa linha sozinha: a página então pesquisa na web, à parte. Se a resposta estiver na agenda, nunca use essa marcação.\n' +
       'ORIGEM: termine toda resposta com uma linha “Origem:” indicando onde está cada informação na agenda (ex.: 📒 Agenda: dia 29/12, Tarde · 📒 Agenda: Orçamento).\n' +
       'INCLUIR NO ROTEIRO: quando pedirem para incluir um item no roteiro (num dia dado ou “no melhor dia”), escolha o dia pelo que está na agenda (região do dia, horários livres, teto diário) e pelas regras abaixo, explique em uma frase e acrescente, numa linha sozinha, [[INCLUIR|AAAA-MM-DD|tipo|texto]] (tipo: nota, rest, passeio ou compra; texto curto com horário sugerido e os dados do item, incluindo a origem dele). A página transforma isso num botão que grava como anotação daquele dia.\n' + REGRAS;
@@ -2981,8 +2990,10 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     function md(t) {
       var h = esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|\s)\*(.+?)\*(?=\s|$)/g, '$1<i>$2</i>').replace(/(^|\s)_\((.+?)\)_/g, '$1<small class="ch-de">($2)</small>');
       return h.split(/\n{2,}/).map(function (b) {
-        if (/^\s*[-•*] /m.test(b) && b.split('\n').every(function (l) { return /^\s*([-•*] |$)/.test(l) || !l.trim(); })) return '<ul>' + b.split('\n').filter(function (l) { return l.trim(); }).map(function (l) { return '<li>' + l.replace(/^\s*[-•*] /, '') + '</li>'; }).join('') + '</ul>';
-        return '<p>' + b.replace(/\n/g, '<br>') + '</p>';
+        var out = '', lista = [];
+        function fecha() { if (lista.length) { out += '<ul>' + lista.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul>'; lista = []; } }
+        b.split('\n').forEach(function (l) { if (/^\s*[-•*] /.test(l)) lista.push(l.replace(/^\s*[-•*] /, '')); else if (l.trim()) { fecha(); out += '<p>' + l + '</p>'; } });
+        fecha(); return out;
       }).join('');
     }
     var SUG = ['O que temos amanhã?', 'Onde almoçamos no dia 30 e quanto custa?', 'Quais reservas ainda faltam fazer?', 'Como estamos de gastos?', 'Sugira um café perto do hotel para a tarde'];
@@ -2993,6 +3004,8 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
         if (x.oculto) return;
         if (x.role === 'user') { h += '<div class="ch-m ch-eu">' + (x.web ? '<span class="ch-tag">🌐 só web</span> ' : '') + esc(x.content).replace(/\n/g, '<br>') + '</div>'; return; }
         var acoes = [], corpo = x.content.replace(/\[\[INCLUIR\|(\d{4}-\d{2}-\d{2})\|(\w+)\|([^\]]+)\]\]/g, function (m0, d, t, tx) { acoes.push([d, t, tx]); return ''; });
+        corpo = corpo.replace(/\[\[OPCOES\|([^\]]+)\]\]/g, function (m0, l) { return '§OP§' + encodeURIComponent(l) + '§'; });
+        corpo = corpo.replace(/\s*\[\[IR\|([^\]]+)\]\]/g, function (m0, r) { return ' §IR§' + encodeURIComponent(r) + '§'; });
         corpo = corpo.replace(/\[\[WEB\|([^\]]+)\]\]/g, function (m0, u) { return '§WEB§' + encodeURIComponent(u) + '§'; });
         var achados = []; corpo = corpo.replace(/\[\[ACHADO\|([^\]]+)\]\]/g, function (m0, tx) { achados.push(tx.trim()); return ''; });
         var orig = '', mo = corpo.match(/\n?\s*Origem:([\s\S]*)$/i); if (mo) { orig = mo[1].trim(); corpo = corpo.slice(0, mo.index); }
@@ -3003,6 +3016,8 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
           acoes.map(function (a, k) { var p = a[0].split('-'), feito = (x.feitos || {})[k]; return '<button type="button" class="ch-incl" data-i="' + i + '" data-k="' + k + '"' + (feito ? ' disabled' : '') + '>' + (feito ? '✅ Incluído no dia ' : '✍️ Incluir no roteiro de ') + p[2] + '/' + p[1] + '</button><div class="ch-incl-txt">' + esc(a[2]) + '</div>'; }).join('') + '</div>';
         x._acoes = acoes;
       });
+      h = h.replace(/§OP§([^§]+)§/g, function (m0, l) { return '<span class="ch-op">' + decodeURIComponent(l).split('|').map(function (o) { return '<button type="button" class="ch-opt">' + o + '</button>'; }).join('') + '</span>'; });
+      h = h.replace(/§IR§([^§]+)§/g, function (m0, r) { return '<button type="button" class="ch-ir" data-ref="' + decodeURIComponent(r).replace(/"/g, '&quot;') + '">↗ ver</button>'; });
       h = h.replace(/§WEB§([^§]+)§/g, function (m0, u) { return '<a class="ch-gweb" href="' + decodeURIComponent(u) + '" target="_blank" rel="noopener">🌐 Pesquisar no Google</a>'; });
       if (pensando) h += '<div class="ch-m ch-ia">💭 ' + (typeof pensando === 'string' ? pensando : 'pensando…') + '</div>';
       m.innerHTML = h; m.scrollTop = m.scrollHeight;
@@ -3015,46 +3030,66 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     function abrir() { pn.hidden = false; desenhar(); setTimeout(function () { $('chatTxt').focus(); }, 50); }
     bt.addEventListener('click', function () { if (pn.hidden) abrir(); else pn.hidden = true; });
     $('chatFechar').onclick = function () { pn.hidden = true; };
-    $('chatLimpar').onclick = function () { hist = []; gravar(CH, hist); desenhar(); };
+    $('chatLimpar').onclick = function () { pendente = null; hist = []; gravar(CH, hist); desenhar(); };
     $('chatTxt').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); enviar(); } });
     // ---------- respostas sem chave: busca local na agenda (fica no chat, sem sair do site) ----------
     var STOP = ' a o as os um uma uns umas de do da dos das no na nos nas em e ou que qual quais quando onde como quanto quantos quanta para pra por pelo pela com sem se eu nos nós a gente gente vamos vai vou ser é sao são esta está estao estão tem temos ter ha há me minha meu nossa nosso nossas nossos sobre ao aos à às isso isto esse essa este esta lá la aqui hoje amanha amanhã dia dias hora horas horario horário qual tal tem favor por me diga mostre fale quero saber estamos estou tem algum alguma bom boa bons boas ainda falta faltam fazer precisa preciso '.split(' ').reduce(function (o, w) { if (w) o[norm(w)] = 1; return o; }, {});
     function norm(t) { return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/y/g, 'i'); }
     var SIN = { voo: ['voo', 'gol', 'aereo', 'aviao'], ida: ['ida', 'saida'], volta: ['volta', 'retorno'], hotel: ['hotel', 'ker', 'hospedagem'], almoco: ['almoco', 'almocamos'], jantar: ['jantar', 'janta', 'noite'], gasto: ['gasto', 'gastos', 'gastei', 'gastamos', 'saldo', 'orcamento'], reserva: ['reserva', 'reservas', 'reservar'], seguro: ['seguro', 'apolice', 'bilhete'], passaporte: ['passaporte', 'documento', 'documentos'], barco: ['barco', 'buquebus', 'colonia'], codigo: ['codigo', 'codigos', 'localizador', 'reserva', 'eticket', 'checkin', 'check'], telefone: ['telefone', 'fone', 'ligar', 'contato', 'whatsapp'] };
     function unidades() {
-      var u = [], NOMES = ['Manhã', 'Tarde', 'Noite', 'Como ir'];
+      var u = [];
       document.querySelectorAll('#roteiro .dia').forEach(function (d, k) {
-        var dl = limpa(d.querySelector('.dia-num').textContent).replace(/\n/g, ' '), tit = limpa(d.querySelector('.dia-titulo').childNodes[0].textContent);
-        var r = d.querySelector('.dia-resumo'); u.push({ dia: k, ori: '📒 Roteiro · ' + dl, txt: dl + ' · ' + tit + (r ? ': ' + r.textContent : ''), resumo: true });
-        d.querySelectorAll('.periodo').forEach(function (per) {
+        var dl = limpa(d.querySelector('.dia-num b').textContent) + ' ' + limpa(d.querySelector('.dia-num span').textContent), tit = limpa(d.querySelector('.dia-titulo').childNodes[0].textContent);
+        var r = d.querySelector('.dia-resumo'); u.push({ dia: k, ori: '📒 Roteiro · ' + dl, txt: dl + ' · ' + tit + (r ? ': ' + r.textContent : ''), resumo: true, ref: 'd:' + k });
+        d.querySelectorAll('.periodo').forEach(function (per, pi) {
           var rot = per.querySelector('.rotulo'), nome = rot ? limpa(rot.textContent) : '';
           var c = per.querySelector(':scope > div:last-child'); if (!c) return; c = c.cloneNode(true); c.querySelectorAll('.links, details.alt, .mapa-btn').forEach(function (x) { x.remove(); });
-          c.innerHTML.split(/<br\s*\/?>/i).forEach(function (h) { var t = document.createElement('div'); t.innerHTML = h; var tx = limpa(t.textContent); if (tx.length > 3) u.push({ dia: k, ori: '📒 Roteiro · ' + dl + ' · ' + nome, txt: tx }); });
+          c.innerHTML.split(/<br\s*\/?>/i).forEach(function (h) { var t = document.createElement('div'); t.innerHTML = h; var tx = limpa(t.textContent); if (tx.length > 3) u.push({ dia: k, ori: '📒 Roteiro · ' + dl + ' · ' + nome, txt: tx, ref: 'l:' + k + ':' + pi + ':' + tx.replace(/[^\wÀ-ú ]/g, '').trim().slice(0, 30) }); });
         });
       });
-      [['voos', '📒 Reservas · Voos'], ['hospedagem', '📒 Reservas · Hotel'], ['seguros', '📒 Reservas · Seguro'], ['documentos', '📒 Reservas · Documentos'], ['tickets', '📒 Reservas · Tickets']].forEach(function (x) {
+      [['voos', '📒 Reservas · Voos'], ['hospedagem', '📒 Reservas · Hotel'], ['seguros', '📒 Reservas · Seguro'], ['documentos', '📒 Reservas · Documentos'], ['tickets', '📒 Reservas · Tickets'], ['contatos', '📒 Reservas · Contatos']].forEach(function (x) {
         var sec = document.getElementById(x[0]); if (!sec) return;
-        sec.querySelectorAll(':scope > .card, :scope > .grid2 > .card, :scope > details.dobra').forEach(function (c) {
-          var tt = c.querySelector('strong, h3, summary'), titulo = tt ? limpa(tt.textContent) : (x[0] === 'voos' ? 'Reserva, check-in e bagagem' : '');
-          var linhas = [].map.call(c.querySelectorAll('tr'), function (tr) { return [].map.call(tr.cells, function (td) { return limpa(td.textContent); }).filter(Boolean).join(': '); }).filter(Boolean);
-          u.push({ ori: x[1] + (titulo ? ' · ' + titulo : ''), txt: (titulo ? '**' + titulo + '** — ' : '') + linhas.join(' · '), cartao: true });
+        sec.querySelectorAll(':scope > .card, :scope > .grid2 > .card, :scope > details.dobra').forEach(function (c, ci) {
+          var tt = c.querySelector('strong, h3, summary'), titulo = tt ? limpa(tt.textContent) : (x[0] === 'voos' ? 'Reserva, check-in e bagagem' : x[0] === 'contatos' ? 'Contatos' : '');
+          var linhas = [].map.call(c.querySelectorAll('tr'), function (tr) { return [].map.call(tr.cells, function (td) { return limpa(td.textContent); }).filter(Boolean); }).filter(function (l) { return l.length; });
+          u.push({ ori: x[1] + (titulo ? ' · ' + titulo : ''), titulo: titulo, linhas: linhas, txt: titulo + ' ' + linhas.map(function (l) { return l.join(' '); }).join(' '), cartao: true, ref: 'c:' + x[0] + ':' + ci });
         });
       });
-      [['contatos', '📒 Reservas · Contatos'], ['orcamento', '📒 Orçamento']].forEach(function (x) {
-        var sec = document.getElementById(x[0]); if (!sec) return;
-        sec.querySelectorAll('.card, details.dobra, details.grp').forEach(function (c) {
-          var tt = c.querySelector('strong, h3, summary'), titulo = tt ? limpa(tt.textContent) : '';
-          c.querySelectorAll('tr').forEach(function (tr) { if (tr.closest('details') && tr.closest('details') !== c && c.matches('.card')) return; var tx = [].map.call(tr.cells, function (td) { return limpa(td.textContent); }).filter(Boolean).join(': '); if (tx) u.push({ ori: x[1] + (titulo ? ' · ' + titulo : ''), txt: (titulo ? titulo + ' — ' : '') + tx }); });
-        });
-      });
-      document.querySelectorAll('#checklist li:not(.ch-grupo)').forEach(function (li) { u.push({ ori: '📒 Checklist', txt: limpa(li.textContent) }); });
-      document.querySelectorAll('#checklist .aviso-cartoes tr').forEach(function (tr) { u.push({ ori: '📒 Checklist · cartões', txt: limpa(tr.textContent) }); });
-      document.querySelectorAll('#notas li').forEach(function (li) { var c = li.closest('.card, details'), t = c && c.querySelector('strong'); u.push({ ori: '📒 Notas' + (t ? ' · ' + limpa(t.textContent) : ''), txt: limpa(li.textContent) }); });
-      document.querySelectorAll('#ondeir table.ondeir tr').forEach(function (tr) { u.push({ ori: '📒 Comer e sair', txt: limpa(tr.textContent) }); });
+      var orc = document.getElementById('orcamento');
+      if (orc) orc.querySelectorAll('tr').forEach(function (tr, ti) { var tx = [].map.call(tr.cells, function (td) { return limpa(td.textContent); }).filter(Boolean).join(': '); if (tx) u.push({ ori: '📒 Orçamento', txt: tx, ref: 't:orcamento:' + ti }); });
+      document.querySelectorAll('#checklist li:not(.ch-grupo)').forEach(function (li, li_i) { u.push({ ori: '📒 Checklist', txt: limpa(li.textContent), ref: 'i:checklist:' + li_i, li: li }); });
+      document.querySelectorAll('#notas li').forEach(function (li, ni) { var c = li.closest('.card, details'), t = c && c.querySelector('strong'); u.push({ ori: '📒 Notas' + (t ? ' · ' + limpa(t.textContent) : ''), txt: limpa(li.textContent), ref: 'i:notas:' + ni }); });
+      document.querySelectorAll('#ondeir table.ondeir tr').forEach(function (tr, oi) { u.push({ ori: '📒 Comer e sair', txt: limpa(tr.textContent), ref: 'o:' + oi }); });
       var g = document.getElementById('gResumo'), gd = document.getElementById('gPorDia');
-      if (g) u.push({ ori: '📒 Dinheiro · Gastos', txt: [].map.call(g.querySelectorAll(':scope > div'), function (d) { var sm = d.querySelector('small'), b = d.querySelector('b'), em = d.querySelector('em'); return '- **' + (sm ? limpa(sm.textContent) : '') + ':** ' + (b ? limpa(b.textContent) : '') + (em ? ' (' + limpa(em.textContent).replace(/\n/g, ' · ').replace(/(\d)(R\$)/g, '$1 · $2') + ')' : ''); }).join('\n') + (gd ? '\n\n' + limpa(gd.textContent) : '') + '\n\n_Os itens “[exemplo]” lançados são fictícios._', gasto: true });
+      if (g) u.push({ ori: '📒 Dinheiro · Gastos', ref: 's:gastos', txt: [].map.call(g.querySelectorAll(':scope > div'), function (d) { var sm = d.querySelector('small'), b = d.querySelector('b'), em = d.querySelector('em'); return '- **' + (sm ? limpa(sm.textContent) : '') + ':** ' + (b ? limpa(b.textContent) : '') + (em ? ' (' + limpa(em.textContent).replace(/\n/g, ' · ').replace(/(\d)(R\$)/g, '$1 · $2') + ')' : ''); }).join('\n') + (gd ? '\n- ' + limpa(gd.textContent) : ''), gasto: true });
       return u;
     }
+    // ir até a origem da resposta: abre o dia ou o bloco, rola e destaca
+    window.chatIrPara = function (ref) {
+      var p = ref.split(':'), alvo = null, trecho = '';
+      if (p[0] === 'd' || p[0] === 'l') {
+        var k = +p[1], d = document.querySelectorAll('#roteiro .dia')[k]; if (!d) return;
+        if (window.ativarDia) window.ativarDia(k); d.classList.add('aberto');
+        alvo = d; if (p[0] === 'l') { alvo = d.querySelectorAll('.periodo')[+p[2]] || d; trecho = p.slice(3).join(':'); }
+      } else if (p[0] === 'c') { var sec = document.getElementById(p[1]); alvo = sec && sec.querySelectorAll(':scope > .card, :scope > .grid2 > .card, :scope > details.dobra')[+p[2]]; }
+      else if (p[0] === 't') { alvo = document.querySelectorAll('#' + p[1] + ' tr')[+p[2]]; }
+      else if (p[0] === 'i') { alvo = document.querySelectorAll('#' + p[1] + (p[1] === 'checklist' ? ' li:not(.ch-grupo)' : ' li'))[+p[2]]; }
+      else if (p[0] === 'o') { alvo = document.querySelectorAll('#ondeir table.ondeir tr')[+p[1]]; }
+      else if (p[0] === 's') { alvo = document.getElementById(p[1]); }
+      if (!alvo) return;
+      for (var dd = alvo.closest('details'); dd; dd = dd.parentElement.closest('details')) dd.open = true;
+      pn.hidden = true;
+      var foco = alvo;
+      if (trecho) {
+        var w = document.createTreeWalker(alvo, NodeFilter.SHOW_TEXT), no, chave = norm(trecho).replace(/[^a-z0-9 ]/g, '').trim().split(/\s+/).slice(0, 3).join(' ');
+        while ((no = w.nextNode())) { if (chave && norm(no.nodeValue).replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').indexOf(chave) >= 0) { var mk = document.createElement('span'); mk.className = 'ch-marca'; no.parentNode.replaceChild(mk, no); mk.appendChild(no); foco = mk; break; } }
+      }
+      setTimeout(function () {
+        foco.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        foco.classList.add('ch-destaque'); setTimeout(function () { foco.classList.remove('ch-destaque'); if (foco.classList.contains('ch-marca')) { var pai = foco.parentNode; while (foco.firstChild) pai.insertBefore(foco.firstChild, foco); pai.removeChild(foco); } }, 4000);
+      }, 150);
+    };
+    function cortar(t, n) { n = n || 150; if (t.length <= n) return t; var c = t.slice(0, n); return c.slice(0, c.lastIndexOf(' ')) + '…'; }
     function qualDia(q) {
       var n = norm(q), hoje = new Date(), iso = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
       var DS = ['2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02'];
@@ -3068,32 +3103,97 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       var dia = qualDia(q), n = norm(q), toks = n.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(function (w) { return w.length > 1 && !STOP[w]; });
       var grupos = toks.map(function (w) { for (var k in SIN) if (SIN[k].indexOf(w) >= 0) { var g = SIN[k].slice(); g.orig = w; return g; } var g1 = [w]; g1.orig = w; return g1; });
       function tem(t, w) { var st = w.length >= 6 ? w.slice(0, w.length - 1) : w; return new RegExp('(^|[^a-z0-9])' + st + (w.length >= 6 ? '' : '([^a-z0-9]|s\\b|$)')).test(t); }
-      if (dia === -2) return { txt: 'A viagem começa em 26/12, então “hoje/amanhã” ainda não cai em nenhum dia do roteiro. Pergunte pelo dia (ex.: “o que temos no dia 27?”).', ori: '📒 Roteiro' };
+      var querPreco = /(quanto|custa|preco|valor|caro)/.test(n);
+      var ROWS = [[/\b(hora|horas|horario|sai|saida|chega|chegada|quando|dia)\b/, /sa[ií]da|chegada|check|hor[aá]|^ida|^volta|vig[eê]ncia|^voo/i], [/(telefone|fone|ligar|whats|contato)/, /telefone|whats|fone|📞/i], [/(codigo|localizador|reserva|ticket|check)/, /reserva|ticket|check|c[oó]digo|bilhete|localizador|pedido/i], [/(endereco|onde fica|fica onde|mapa)/, /endere|mapa/i], [/(quanto|custa|preco|valor|pago|total)/, /valor|total|pre[cç]o|pago|por pessoa|a pagar/i], [/(validade|vence|passaporte)/, /validade|emiss|passaporte/i], [/(cobre|cobertura|medic|bagagem)/, /cobre|despesas|bagagem|acionar|vig[eê]ncia/i]];
+      var temIntencao = ROWS.some(function (rr) { return rr[0].test(n); });
+      function ir(ref) { return ref ? ' [[IR|' + ref + ']]' : ''; }
+      if (dia === -2) return { txt: 'A viagem começa em 26/12; “hoje/amanhã” ainda não cai em nenhum dia do roteiro. Pergunte pelo dia (ex.: “o que temos no dia 27?”).', ori: '📒 Roteiro' };
       var U = unidades(), achados = [];
-      if (dia >= 0 && (!grupos.length || /(\bo que\b|programa|roteiro|previsto|temos|fazer)/.test(n))) {
-        var res = U.filter(function (x) { return x.dia === dia && x.resumo; })[0], linhas = U.filter(function (x) { return x.dia === dia && !x.resumo && !/Como ir/.test(x.ori); }).slice(0, 14);
-        return { txt: '**' + res.txt + '**\n\n' + linhas.map(function (x) { return '- ' + x.txt; }).join('\n'), ori: res.ori };
+      if (dia >= 0 && (!grupos.length || /(\bo que\b|programa|roteiro|previsto|temos|fazer|agenda)/.test(n))) {
+        var res = U.filter(function (x) { return x.dia === dia && x.resumo; })[0];
+        return { txt: '**' + res.txt.replace(/:\s/, ':** ') + ir(res.ref), ori: res.ori };
       }
-      if (!grupos.length) return null;
       if (/(falta|pendent|a fazer|ainda nao|checklist)/.test(n)) {
-        var pend = [].filter.call(document.querySelectorAll('#checklist li[class^="imp-"], #checklist li[class*=" imp-"]'), function (li) { return !/reserv/.test(n) || /reserv|check-in|traslado|assento/i.test(li.textContent); });
         var ic = { 'imp-alta': '🔴', 'imp-media': '🟠', 'imp-baixa': '🔵' };
-        if (pend.length) return { txt: pend.map(function (li) { var c = (li.className.match(/imp-\w+/) || [''])[0]; return '- ' + (ic[c] || '') + ' ' + limpa(li.textContent); }).join('\n'), ori: '📒 Checklist · a fazer' };
+        var pend = U.filter(function (x) { return x.li && /imp-/.test(x.li.className) && (!/reserv/.test(n) || /reserv|check-in|traslado|assento/i.test(x.txt)); });
+        if (pend.length) return { txt: pend.map(function (x) { var c = (x.li.className.match(/imp-\w+/) || [''])[0]; return '- ' + (ic[c] || '') + ' ' + cortar(x.txt.replace(/\s*·\s*🔗.*$/, ''), 110) + ir(x.ref); }).join('\n'), ori: '📒 Checklist · a fazer' };
       }
-      if (/\b(gast|saldo|teto|orcament|sobr)/.test(n) && !/estrutur|pacote/.test(n)) { var gg = U.filter(function (x) { return x.gasto; })[0]; if (gg) return { txt: gg.txt, ori: gg.ori }; }
+      if (/\b(gast|saldo|teto|orcament|sobr)/.test(n) && !/estrutur|pacote/.test(n)) { var gg = U.filter(function (x) { return x.gasto; })[0]; if (gg) return { txt: gg.txt + ir(gg.ref), ori: gg.ori }; }
+      if (!grupos.length) return null;
       U.forEach(function (x) {
         if (dia >= 0 && x.dia !== undefined && x.dia !== dia) return;
-        var t = norm(x.txt + ' ' + x.ori), m = 0;
-        var ex = 0; grupos.forEach(function (g) { if (g.some(function (w) { return tem(t, w); })) { m++; if (tem(t, g.orig)) ex++; } });
-        if (m) achados.push({ x: x, s: m / grupos.length + ex * .15 + (x.dia === dia ? .3 : 0) - (x.resumo ? .05 : 0) + (x.cartao && m === grupos.length ? .1 : 0) });
+        var t = norm(x.txt + ' ' + x.ori), m = 0, ex = 0;
+        grupos.forEach(function (g) { if (g.some(function (w) { return tem(t, w); })) { m++; if (tem(t, g.orig)) ex++; } });
+        if (m) achados.push({ x: x, s: m / grupos.length + ex * .15 + (x.dia === dia ? .3 : 0) - (x.resumo ? .05 : 0) + (/(almoc|jantar|lanche|cafe)/.test(n) && /[🍽🥩🍝🍕🥐🍔☕]/u.test(x.txt) ? .2 : 0) + (x.cartao && m === grupos.length ? .1 : 0) + (x.cartao && x.titulo && grupos.some(function (g) { return tem(norm(x.titulo), g.orig); }) ? .25 : 0) });
       });
       if (!achados.length) return null;
       achados.sort(function (a, b) { return b.s - a.s; });
       var top = achados[0].s, minimo = grupos.length <= 2 ? .99 : .66; if (top < minimo) return null;
-      achados = achados.filter(function (a) { return a.s >= 1 || grupos.length > 2; });
-      var sel = achados.filter(function (a) { return a.s >= top * .8; }).slice(0, achados[0].x.cartao ? 2 : 5), oris = [];
+      var sel = achados[0].x.cartao ? [achados[0]] : achados.filter(function (a) { return a.s >= top - .12 && !a.x.cartao; }).slice(0, 3), oris = [];
+      if (sel.some(function (a) { return !a.x.resumo; })) sel = sel.filter(function (a) { return !a.x.resumo; });
       sel.forEach(function (a) { if (oris.indexOf(a.x.ori) < 0) oris.push(a.x.ori); });
-      return { txt: sel.map(function (a) { return '- ' + a.x.txt + (sel.length > 1 ? ' _(' + a.x.ori.replace('📒 ', '') + ')_' : ''); }).join('\n'), ori: oris.join(' · ') };
+      var linhas = sel.map(function (a) {
+        var x = a.x;
+        if (x.cartao) {
+          var ls = x.linhas.filter(function (l) { var r = l[0] || '', tl = norm(l.join(' ')); return ROWS.some(function (rr) { return rr[0].test(n) && rr[1].test(r); }) || (!temIntencao && grupos.some(function (g) { return g.some(function (w) { return tem(tl, w); }); })); });
+          if (!ls.length) ls = x.linhas.slice(0, 3);
+          return '**' + x.titulo + '**' + ir(x.ref) + '\n' + ls.slice(0, 5).map(function (l) { return '- ' + (l.length > 1 ? l[0] + ': ' + l.slice(1).join(' · ') : l[0]); }).join('\n');
+        }
+        var pr = x.txt.match(/💲\s*≈?\s*(AR\$|US\$|R\$)\s*[\d.,]+[^·👨,]*/), t = pr ? cortar(x.txt.split('💲')[0].trim(), 120) + ' · ' + pr[0].trim() : cortar(x.txt, 150);
+        var onde = x.dia !== undefined ? '**' + x.ori.replace('📒 Roteiro · ', '') + ':** ' : '';
+        return (sel.length > 1 ? '- ' : '') + onde + t + ir(x.ref);
+      });
+      return { txt: linhas.join('\n'), ori: oris.join(' · ') };
+    }
+    // ---------- quando a pergunta não está clara: pede para refinar, com opções, até achar o objeto real ----------
+    var pendente = null;
+    function opcoes(l) { return '[[OPCOES|' + l.map(function (x) { return x.replace(/[|\]]/g, ' '); }).join('|') + ']]'; }
+    function titulosDias() { return [].map.call(document.querySelectorAll('#roteiro .dia'), function (d) { return limpa(d.querySelector('.dia-titulo').childNodes[0].textContent).replace(/^Dia \d+ · /, ''); }); }
+    function rotDia(k) { var d = document.querySelectorAll('#roteiro .dia')[k]; return limpa(d.querySelector('.dia-num span').textContent).split('·')[1].trim() + ' ' + limpa(d.querySelector('.dia-num b').textContent) + '/' + (k < 6 ? '12' : '01'); }
+    var QUANDO_STOP = { dia: 1, dias: 1, quando: 1, vou: 1, vamos: 1, vai: 1, ir: 1, iremos: 1, sera: 1, data: 1, qual: 1, que: 1, estaremos: 1, passeio: 1, passeamos: 1, visitamos: 1, visitar: 1, conhecer: 1, conhecemos: 1, fazemos: 1 };
+    function objeto(q) { return norm(q).replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(function (w) { return w.length > 1 && !STOP[w] && !QUANDO_STOP[w]; }); }
+    function quandoVou(obj) {
+      var o = obj.join(' ');
+      if (!o) return null;
+      if (/^(buenos( aires)?|argentina|ba|viagem|ida)$/.test(o)) return { txt: '**Ida:** sáb 26/12 · voo Gol 7794, 09:40 de Confins, chega 13:00 em Ezeiza [[IR|c:voos:0]]\n**Volta:** sáb 02/01 · voo Gol 7793, 14:00 de Ezeiza [[IR|c:voos:1]]', ori: '📒 Reservas · Voos' };
+      if (/^(volta|retorno|voltamos|casa)$/.test(o)) return { txt: '**Volta:** sáb 02/01 · check-out até 10:00 e voo Gol 7793 às 14:00 [[IR|d:7]]', ori: '📒 Roteiro · 02/01' };
+      function tem(t, w) { var st = w.length >= 6 ? w.slice(0, w.length - 1) : w; return new RegExp('(^|[^a-z0-9])' + st).test(t); }
+      var dias = [], U = unidades();
+      document.querySelectorAll('#roteiro .dia').forEach(function (d, k) {
+        var linhas = U.filter(function (x) { return x.dia === k && !x.resumo && !/Como ir/.test(x.ori); });
+        var tit = norm(d.querySelector('.dia-titulo').textContent), achou = linhas.filter(function (x) { var t = norm(x.txt); return obj.every(function (w) { return tem(t, w); }); });
+        var noTitulo = obj.every(function (w) { return tem(tit, w); });
+        if (noTitulo) dias.push({ k: k, l: U.filter(function (x) { return x.dia === k && x.resumo; })[0] }); else if (achou.length) dias.push({ k: k, l: achou[0] });
+      });
+      if (!dias.length) return null;
+      return { txt: dias.map(function (d) { return '- **' + rotDia(d.k) + '**' + (d.l ? ': ' + cortar((d.l.resumo ? d.l.txt.replace(/^[^:]*:\s*/, '') : d.l.txt).split('💲')[0].trim(), 120) + ' [[IR|' + d.l.ref + ']]' : ' [[IR|d:' + d.k + ']]'); }).join('\n'), ori: '📒 Roteiro' };
+    }
+    function parecidos(obj) {
+      var t = titulosDias(), out = [];
+      t.forEach(function (x) { var n = norm(x); if (obj.some(function (w) { return w.length > 2 && n.indexOf(w.slice(0, 4)) >= 0; })) out.push(x); });
+      return out;
+    }
+    function local(q) {
+      var n = norm(q), ehQuando = /\b(que dia|qual dia|quando|em que data)\b/.test(n);
+      // resposta a um pedido de esclarecimento
+      if (pendente) {
+        var p = pendente; pendente = null;
+        if (p.tipo === 'quando') { var r0 = quandoVou(objeto(q)); if (r0) return r0; var pa = parecidos(objeto(q)); if (pa.length && (p.n || 0) < 2) { pendente = { tipo: 'quando', n: (p.n || 0) + 1 }; return { txt: 'Não achei “' + q + '” no roteiro. É algum destes?\n' + opcoes(pa.concat(['Outro lugar…'])), ori: '📒 Roteiro', pergunta: true }; } return null; }
+        if (p.tipo === 'refinar') { var r1 = responderLocal(p.q + ' ' + q) || responderLocal(q); if (r1) return r1; if ((p.n || 0) < 1) { pendente = { tipo: 'refinar', q: p.q + ' ' + q, n: 1 }; return { txt: 'Ainda não achei. Pode dizer de outro jeito, ou o nome do lugar, do dia ou da reserva?\n' + opcoes(['Voos', 'Hotel', 'Reservas que faltam', 'O que temos amanhã?']), ori: '📒 Agenda', pergunta: true }; } return null; }
+      }
+      if (ehQuando && qualDia(q) < 0) {
+        var obj = objeto(q), r2 = quandoVou(obj);
+        if (r2) return r2;
+        pendente = { tipo: 'quando', n: 0 };
+        if (!obj.length) return { txt: 'Que dia vamos **aonde**? Escolha ou escreva o lugar:\n' + opcoes(['Buenos Aires (ida e volta)', 'Colonia (Uruguai)'].concat(titulosDias().slice(1, 6).filter(function (x) { return !/colonia/i.test(x); })).concat(['Outro lugar…'])), ori: '📒 Roteiro', pergunta: true };
+        var pa2 = parecidos(obj);
+        if (pa2.length) return { txt: 'Não achei “' + obj.join(' ') + '” no roteiro. É algum destes?\n' + opcoes(pa2.concat(['Outro lugar…'])), ori: '📒 Roteiro', pergunta: true };
+        pendente = null; return { txt: 'Não achei “' + obj.join(' ') + '” no roteiro de vocês.\nSe quiser procurar fora: [[WEB|https://www.google.com/search?q=' + encodeURIComponent(obj.join(' ') + ' Buenos Aires') + ']]', ori: '📒 Roteiro (todos os dias)' };
+      }
+      var r = responderLocal(q); if (r) return r;
+      // pergunta curta ou vaga: pede para refinar antes de desistir
+      if (objeto(q).length <= 2) { pendente = { tipo: 'refinar', q: q, n: 0 }; return { txt: 'Não entendi bem. Sobre o que é a pergunta?\n' + opcoes(['Um dia do roteiro', 'Um lugar ou restaurante', 'Voos e hotel', 'Reservas e checklist', 'Gastos']), ori: '📒 Agenda', pergunta: true }; }
+      return null;
     }
     var ocupado = false;
     function salvarHist() { gravar(CH, hist.map(function (y) { var c = Object.assign({}, y); delete c._acoes; return c; })); }
@@ -3123,9 +3223,9 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
         if (soWeb) {
           hist.push({ role: 'user', content: q, web: true }, { role: 'assistant', web: true, sem: true, content: 'Para pesquisar na web aqui dentro do chat é preciso a chave da API do Claude (⚙️ Configurações › 💬 Chat da viagem). Enquanto isso, dá para abrir a busca: [[WEB|' + gq + ']]' });
         } else {
-          var r = responderLocal(q);
+          var r = local(q);
           hist.push({ role: 'user', content: q, web: false });
-          if (r) hist.push({ role: 'assistant', web: false, local: true, content: r.txt + '\nOrigem: ' + r.ori });
+          if (r) hist.push({ role: 'assistant', web: false, local: true, content: r.txt + (r.pergunta ? '' : '\nOrigem: ' + r.ori) });
           else hist.push({ role: 'assistant', web: false, local: true, content: 'Não achei isso na sua agenda.\nSe quiser procurar fora: [[WEB|' + gq + ']]\nOrigem: 📒 Agenda (busca em todo o site)' });
         }
         salvarHist(); desenhar(); return;
@@ -3181,6 +3281,8 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     // adicionar achado da web à agenda: dia escolhido por ele ou o melhor dia (pergunta nova no modo agenda)
     var DIAS = [['2026-12-26', 'sáb 26/12'], ['2026-12-27', 'dom 27/12'], ['2026-12-28', 'seg 28/12'], ['2026-12-29', 'ter 29/12'], ['2026-12-30', 'qua 30/12'], ['2026-12-31', 'qui 31/12'], ['2027-01-01', 'sex 01/01'], ['2027-01-02', 'sáb 02/01']];
     $('chatMsgs').addEventListener('click', function (e) {
+      var irb = e.target.closest('.ch-ir'); if (irb) { window.chatIrPara(irb.dataset.ref); return; }
+      var opb = e.target.closest('.ch-opt'); if (opb) { if (/…$/.test(opb.textContent)) { $('chatTxt').value = ''; $('chatTxt').placeholder = 'Escreva o lugar…'; $('chatTxt').focus(); return; } $('chatTxt').value = opb.textContent.replace(/\s*\(.*\)$/, ''); enviar(); return; }
       var b = e.target.closest('.ch-add'); if (b) { var box = b.nextElementSibling; box.hidden = !box.hidden; return; }
       var ok = e.target.closest('.ch-add-ok'); if (ok) { var bx = ok.closest('.ch-add-box'), d = bx.querySelector('select').value, tx = bx.dataset.t; if (window.adicionarAnotacao) window.adicionarAnotacao('passeio', tx + ' (da web, via chat)', d); bx.innerHTML = '✅ Adicionado ' + (d ? 'ao dia ' + d.slice(8) + '/' + d.slice(5, 7) + ' no roteiro' : 'às anotações (sem data)') + '. Dá para editar em Notas.'; return; }
       var mel = e.target.closest('.ch-add-melhor'); if (mel) { modo('agenda'); $('chatTxt').value = 'Escolha o melhor dia do roteiro para incluir este item, que veio da web: ' + mel.closest('.ch-add-box').dataset.t; enviar(); }
