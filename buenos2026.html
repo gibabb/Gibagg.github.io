@@ -721,7 +721,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">🏠 Volta: sáb, 02/01/2027</span>
       <span class="pill">👨‍👩‍👧 3 adultos · 7 noites · fuso de Brasília</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 09:01</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 09:03</span></p>
     </div>
   </div>
 </header>
@@ -3352,21 +3352,26 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     }
     $('chatEnviar').onclick = enviar;
     // ---------- voz: falar a pergunta (reconhecimento do próprio navegador, em português) e ouvir as respostas ----------
-    var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, ouvindo = false, base = '';
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, ouvindo = false, base = '', limiteMic = null;
+    // o microfone só fica ligado enquanto ele fala: para no resultado final, em 15 s, ao fechar o chat ou ao sair da página
+    function desligarMic(abortar) { clearTimeout(limiteMic); if (rec) { try { abortar ? rec.abort() : rec.stop(); } catch (x) {} } micVisual(false); }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) desligarMic(true); });
+    window.addEventListener('pagehide', function () { desligarMic(true); });
     function semMarcas(t) { return (t || '').replace(/\[\[[^\]]*\]\]/g, '').replace(/\*\*/g, '').replace(/Origem:[\s\S]*$/i, '').replace(/https?:\/\/\S+/g, '').trim(); }
     function falar(t) { if (!window.speechSynthesis) return; speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(semMarcas(t)); u.lang = 'pt-BR'; u.rate = 1.02; var v = speechSynthesis.getVoices().filter(function (x) { return /^pt(-|_)BR/i.test(x.lang); })[0]; if (v) u.voice = v; speechSynthesis.speak(u); }
     function micVisual(on) { ouvindo = on; $('chatMic').setAttribute('aria-pressed', on ? 'true' : 'false'); $('chatMic').textContent = on ? '⏺️' : '🎤'; $('chatTxt').placeholder = on ? 'Ouvindo… fale a pergunta' : (modoAtual === 'web' ? 'Pesquisar na web…' : 'Pergunte sobre o roteiro…'); }
     if (!SR) { $('chatMic').title = 'Este navegador não reconhece voz aqui: use o microfone do teclado do celular'; }
     $('chatMic').onclick = function () {
       if (!SR) { $('chatTxt').focus(); var m = $('chatMsgs'); m.insertAdjacentHTML('beforeend', '<div class="ch-aviso">🎤 Este navegador não liberou o reconhecimento de voz. Toque no campo e use o microfone do teclado do celular (ditado).</div>'); m.scrollTop = m.scrollHeight; return; }
-      if (ouvindo && rec) { rec.stop(); return; }
+      if (ouvindo && rec) { desligarMic(false); return; }
       if (window.speechSynthesis) speechSynthesis.cancel();
       rec = new SR(); rec.lang = 'pt-BR'; rec.interimResults = true; rec.continuous = false; base = $('chatTxt').value ? $('chatTxt').value + ' ' : '';
       var final = '';
-      rec.onresult = function (e) { var parc = ''; for (var k = e.resultIndex; k < e.results.length; k++) { if (e.results[k].isFinal) final += e.results[k][0].transcript; else parc += e.results[k][0].transcript; } $('chatTxt').value = base + final + parc; };
+      rec.onresult = function (e) { var parc = ''; for (var k = e.resultIndex; k < e.results.length; k++) { if (e.results[k].isFinal) final += e.results[k][0].transcript; else parc += e.results[k][0].transcript; } $('chatTxt').value = base + final + parc;  if (final.trim()) desligarMic(false); };
       rec.onerror = function (e) { micVisual(false); if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { var m = $('chatMsgs'); m.insertAdjacentHTML('beforeend', '<div class="ch-aviso">🎤 O microfone foi bloqueado. Libere o microfone para gibagg.com.br nos ajustes do navegador, ou use o microfone do teclado.</div>'); m.scrollTop = m.scrollHeight; } };
-      rec.onend = function () { micVisual(false); if (final.trim() && cfgVoz.auto !== false) { voltaPorVoz = true; enviar(); } };
-      try { rec.start(); micVisual(true); } catch (x) { micVisual(false); }
+      var enviado = false;
+      rec.onend = function () { clearTimeout(limiteMic); micVisual(false); rec = null; if (!enviado && final.trim() && cfgVoz.auto !== false) { enviado = true; voltaPorVoz = true; enviar(); } };
+      try { rec.start(); micVisual(true); limiteMic = setTimeout(function () { desligarMic(true); }, 15000); } catch (x) { micVisual(false); rec = null; }
     };
     var CV = 'viagemBA2026_chatVoz', cfgVoz = ler(CV, { ler: false, auto: true }), voltaPorVoz = false;
     function pintarVoz() { $('chatVoz').textContent = cfgVoz.ler ? '🔊' : '🔇'; $('chatVoz').setAttribute('aria-pressed', cfgVoz.ler ? 'true' : 'false'); $('chatVoz').title = cfgVoz.ler ? 'Respostas lidas em voz alta (toque para silenciar)' : 'Ler as respostas em voz alta'; }
@@ -3379,7 +3384,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       if (hist.length > nHist) { var novas = hist.slice(nHist).filter(function (x) { return x.role === 'assistant'; }); nHist = hist.length;
         if (novas.length && !ocupado && (cfgVoz.ler || voltaPorVoz)) { falar(novas.map(function (x) { return (x.web ? 'Da web: ' : '') + x.content; }).join('. ')); voltaPorVoz = false; } }
     }, 400);
-    pn.querySelector('#chatFechar').addEventListener('click', function () { if (rec && ouvindo) rec.stop(); if (window.speechSynthesis) speechSynthesis.cancel(); });
+    pn.querySelector('#chatFechar').addEventListener('click', function () { desligarMic(true); if (window.speechSynthesis) speechSynthesis.cancel(); });
     var modoAtual = 'agenda';
     function modo(m) {
       modoAtual = m; document.querySelectorAll('.ch-modo button').forEach(function (b) { var on = b.dataset.m === m; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
