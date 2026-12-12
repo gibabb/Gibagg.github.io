@@ -364,6 +364,41 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
   .v-selo.foradoobvio { background: #6a3d9a; }
   .fdo { font-style: normal; }
 
+  .cemb { margin-top: 10px; padding: 10px; border: 1px dashed #c3d6ec; border-radius: 12px; background: #f6faff; }
+  .cemb small { font-weight: 500; }
+  .cemb-lista { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+  .cemb-it { display: flex; align-items: center; gap: 8px; font-size: .86rem; }
+  .cemb-it span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cemb-it button, .cemb-add { font: inherit; font-size: .8rem; border: 1px solid #c3d6ec; background: #fff; color: var(--azul-escuro, #1a3a5c); border-radius: 999px; padding: 4px 10px; cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; }
+  .cemb-add { font-weight: 700; }
+  .cemb-obs { display: block; color: var(--suave); font-size: .74rem; margin-top: 6px; }
+  #cembVer { position: fixed; inset: 0; z-index: 9999; background: #fff; display: flex; flex-direction: column; }
+  #cembVer[hidden] { display: none; }
+  #cembVer .cv-topo { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid #e3e9f0; flex-wrap: wrap; }
+  #cembVer .cv-topo strong { flex: 1; font-size: .95rem; color: #1a3a5c; }
+  #cembVer button, #cembVer a.cv-pdf { font: inherit; font-size: .82rem; border: 1px solid #c3d6ec; background: #fff; color: #1a3a5c; border-radius: 999px; padding: 6px 12px; cursor: pointer; min-height: 36px; text-decoration: none; }
+  #cembVer .cv-abas { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; }
+  #cembVer .cv-abas button.on { background: #1a3a5c; color: #fff; border-color: #1a3a5c; }
+  #cembVer .cv-corpo { flex: 1; display: flex; align-items: center; justify-content: center; padding: 8px; min-height: 0; }
+  #cembVer .cv-corpo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  #cembVer .cv-corpo iframe { width: 100%; height: 100%; border: 0; }
+  #cembVer .cv-dica { font-size: .76rem; color: #5b6b7c; text-align: center; padding: 6px 12px 12px; }
+  .lnota-bt { font: inherit; font-size: .76rem; border: 1px solid #c3d6ec; background: #fffaf0; color: #7a4d00; border-radius: 999px; padding: 2px 9px; margin-left: 4px; cursor: pointer; min-height: 28px; white-space: nowrap; }
+  .lnota-bt b { font-weight: 800; }
+  .lnota-box { display: block; margin: 6px 0 8px; padding: 10px; border: 1px solid #f0d9a8; background: #fffaf0; border-radius: 12px; }
+  .lnota-box textarea { width: 100%; min-height: 70px; font: inherit; font-size: .9rem; border: 1px solid #e3cf9f; border-radius: 8px; padding: 6px 8px; box-sizing: border-box; }
+  .lnota-linha { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; font-size: .8rem; }
+  .lnota-linha button, .lnota-linha select { font: inherit; font-size: .8rem; border: 1px solid #e3cf9f; background: #fff; border-radius: 999px; padding: 3px 10px; cursor: pointer; min-height: 32px; }
+  .lnota-est button { padding: 3px 6px; filter: grayscale(1); opacity: .5; }
+  .lnota-est button.on { filter: none; opacity: 1; }
+  .lnota-linha .lnota-ok { background: #7a4d00; color: #fff; border-color: #7a4d00; font-weight: 700; }
+  .lnota-lista { display: block; margin: 4px 0 6px; padding: 6px 10px; border-left: 3px solid #f0b94a; background: #fffaf0; border-radius: 0 10px 10px 0; font-size: .84rem; }
+  .lnota-lista div + div { margin-top: 4px; }
+  .lnota-lista small { color: var(--suave); }
+  .an-local { display: inline-block; font-size: .74rem; font-weight: 700; background: #fff3d6; color: #7a4d00; border-radius: 999px; padding: 0 8px; margin-right: 4px; }
+  html.tema-escuro .cemb, html.tema-escuro .lnota-box, html.tema-escuro .lnota-lista { background: #1c2733 !important; border-color: #3a4a5a !important; }
+  html.tema-escuro .lnota-bt, html.tema-escuro .cemb-it button, html.tema-escuro .cemb-add { background: #1c2733 !important; color: #f3d9a4 !important; border-color: #3a4a5a !important; }
+
   .versoes button.v-av { border-style: dashed; }
   .versoes button.v-av.on { background: #8a5a00; border-color: #8a5a00; color: #fff; }
   #roteiro.av-on .dia, #roteiro.av-on #abasDias, #roteiro.av-on .v-aviso, #roteiro.av-on .mapa-dia { display: none !important; }
@@ -752,7 +787,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">🏠 Volta: sáb, 02/01/2027</span>
       <span class="pill">👨‍👩‍👧 3 adultos · 7 noites · fuso de Brasília</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 11:15</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 12:01</span></p>
     </div>
   </div>
 </header>
@@ -1337,7 +1372,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
           <tr><th>Chegada</th><td>13:00 · Ezeiza (EZE), Buenos Aires</td></tr>
           <tr><th>Duração</th><td>3h20 · direto</td></tr>
         </table>
-      </div>
+      <div class="cemb" data-k="bil-voo-ida"><strong>🎫 Cartões de embarque <small>(só neste aparelho)</small></strong><div class="cemb-lista"></div><label class="cemb-add">📎 Guardar cartão de embarque<input type="file" accept="image/*,application/pdf" multiple hidden></label><small class="cemb-obs">Foto ou PDF de cada passageiro. Fica guardado só neste celular e nunca vai para o site: cada um guarda os seus no próprio aparelho. Na hora, o botão 🎫 do roteiro abre direto o cartão.</small></div></div>
       <div class="card" id="bil-voo-volta">
         <strong>🏠 Volta · sáb, 02/01/2027</strong>
         <table>
@@ -1346,7 +1381,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
           <tr><th>Chegada</th><td>17:15 · Confins (CNF), Belo Horizonte</td></tr>
           <tr><th>Duração</th><td>3h15 · direto</td></tr>
         </table>
-      </div>
+      <div class="cemb" data-k="bil-voo-volta"><strong>🎫 Cartões de embarque <small>(só neste aparelho)</small></strong><div class="cemb-lista"></div><label class="cemb-add">📎 Guardar cartão de embarque<input type="file" accept="image/*,application/pdf" multiple hidden></label><small class="cemb-obs">Foto ou PDF de cada passageiro. Fica guardado só neste celular e nunca vai para o site: cada um guarda os seus no próprio aparelho. Na hora, o botão 🎫 do roteiro abre direto o cartão.</small></div></div>
     </div>
     <div class="card">
       <table>
@@ -1463,7 +1498,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
         <tr><td>Ana Letícia Stehling</td><td class="cod">B2602024044010014</td><td class="cod">B2602024044020016</td></tr>
       </table>
       <p class="obs">Fazer o web check-in 24h antes da saída em www.buquebus.com.</p>
-    </div>
+    <div class="cemb" data-k="bil-buquebus"><strong>🎫 Cartões de embarque <small>(só neste aparelho)</small></strong><div class="cemb-lista"></div><label class="cemb-add">📎 Guardar cartão de embarque<input type="file" accept="image/*,application/pdf" multiple hidden></label><small class="cemb-obs">Foto ou PDF de cada passageiro. Fica guardado só neste celular e nunca vai para o site: cada um guarda os seus no próprio aparelho. Na hora, o botão 🎫 do roteiro abre direto o cartão.</small></div></div>
     <details class="card dobra"><summary><strong>🍽️ Reservas de restaurantes e bares (roteiro oficial)</strong></summary><table><tr><th>Lugar</th><th>Dia</th><th>Como</th><th>Quando</th></tr><tr><td>Hierro</td><td data-rot="Dia">26</td><td data-rot="Como"><a class="tel" href="tel:+5491124868061">📞 +54 9 11 2486-8061</a> · <a href="https://wa.me/5491124868061" target="_blank" rel="noopener">💬 WhatsApp</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Hierro%20Parrilla%20Palermo%2C%20Costa%20Rica%205602%2C%20Buenos%20Aires" target="_blank" rel="noopener">📍 mapa</a></td><td data-rot="Quando">já</td></tr><tr><td>Osten</td><td data-rot="Dia">26</td><td data-rot="Como"><a href="https://osten.meitre.com" target="_blank" rel="noopener">📅 osten.meitre.com</a> · <a class="tel" href="tel:+541125043476">📞 2504-3476</a></td><td data-rot="Quando">já</td></tr><tr><td>Villegas Restó</td><td data-rot="Dia">27</td><td data-rot="Como"><a href="https://villegasresto.com.ar" target="_blank" rel="noopener">🌐 site</a> · <a class="tel" href="tel:+541143430108">📞 4343-0108</a></td><td data-rot="Quando">já</td></tr><tr><td>Salón 1923</td><td data-rot="Dia">27</td><td data-rot="Como"><a href="https://cocktails.salon1923.com" target="_blank" rel="noopener">🌐 site</a> · <a href="https://wa.me/5491156569859" target="_blank" rel="noopener">💬 WhatsApp</a> · turno 19:00/19:30</td><td data-rot="Quando">já</td></tr><tr><td>Charco Bistró</td><td data-rot="Dia">28</td><td data-rot="Como"><a class="tel" href="tel:+59845235000">📞 +598 4523-5000</a></td><td data-rot="Quando">semana anterior</td></tr><tr><td>Dante Bar</td><td data-rot="Dia">28</td><td data-rot="Como"><a href="https://wa.me/5491125168222" target="_blank" rel="noopener">💬 WhatsApp +54 9 11 2516-8222</a></td><td data-rot="Quando">semana anterior</td></tr><tr><td>Florería Atlántico</td><td data-rot="Dia">29</td><td data-rot="Como"><a href="http://www.floreriaatlantico.com.ar" target="_blank" rel="noopener">🌐 site</a> (abre semanas antes) · <a href="https://wa.me/5491164882199" target="_blank" rel="noopener">💬 WhatsApp</a> · <a href="mailto:reservas@floreriaatlantico.com.ar">✉️ e-mail</a></td><td data-rot="Quando">já</td></tr><tr><td>El Preferido</td><td data-rot="Dia">30</td><td data-rot="Como"><a class="tel" href="tel:+541147746585">📞 +54 11 4774-6585</a> · <a href="https://www.instagram.com/elpreferidodepalermo/" target="_blank" rel="noopener">📷 @elpreferidodepalermo</a></td><td data-rot="Quando">já</td></tr><tr><td>Uptown</td><td data-rot="Dia">30</td><td data-rot="Como"><a href="http://www.uptownba.com/" target="_blank" rel="noopener">📅 site (mesa para jantar)</a> · <a href="https://www.instagram.com/uptown.ba/" target="_blank" rel="noopener">📷 @uptown.ba</a></td><td data-rot="Quando">já</td></tr><tr><td>Réveillon pago (opcional)</td><td data-rot="Dia">31</td><td data-rot="Como">Bulles (US$ 270/pessoa, notas da Wilisa) · Crystal Bar do Alvear Icon <a class="tel" href="tel:+541141140900">📞 4114-0900</a> · Salón 1923 <a class="tel" href="tel:+541137798847">📞 3779-8847</a> · Visit Sky Bar <a class="tel" href="tel:+541143160800">📞 4316-0800</a></td><td data-rot="Quando">já, se quiserem</td></tr><tr><td>Croque Madame, La Biela, El Federal, Kentucky</td><td data-rot="Dia">31</td><td data-rot="Como">confirmar abertura: <a href="https://www.google.com/maps/search/?api=1&amp;query=Croque%20Madame%2C%20Museo%20de%20Arte%20Decorativo%2C%20Buenos%20Aires" target="_blank" rel="noopener">📍 Croque Madame</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=La%20Biela%2C%20Av.%20Quintana%20596%2C%20Buenos%20Aires" target="_blank" rel="noopener">📍 La Biela</a> · <a href="https://www.instagram.com/bar_el_federal/" target="_blank" rel="noopener">📷 El Federal</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Pizzer%C3%ADa%20Kentucky%2C%20San%20Telmo%2C%20Buenos%20Aires" target="_blank" rel="noopener">📍 Kentucky</a></td><td data-rot="Quando">na véspera</td></tr><tr><td>Ciro</td><td data-rot="Dia">01</td><td data-rot="Como">não reserva (ordem de chegada) · <a href="https://www.instagram.com/ciro.gastronomia/" target="_blank" rel="noopener">📷 @ciro.gastronomia</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Ciro%2C%20Pierina%20Dealessi%201350%2C%20Puerto%20Madero%2C%20Buenos%20Aires" target="_blank" rel="noopener">📍 mapa</a></td><td data-rot="Quando">na véspera</td></tr></table><p class="obs">Situação de cada reserva na Checklist.</p></details>
   </section>
 
@@ -1536,6 +1571,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
         <button type="button" class="g-btn" id="anAdd">Adicionar</button>
       </div>
       <div id="anLista"></div>
+      <p class="obs">📍 No roteiro, cada lugar tem o botão <b>📝 anotar</b>: a anotação fica ligada ao lugar e à data, com a nota de vocês de 1 a 5 ⭐, e aparece aqui. <button type="button" id="anDiario" class="cemb-add">📋 Copiar diário de lugares</button></p>
       <p class="obs">A data é opcional: com data de um dia da viagem, a anotação aparece também no Roteiro, nesse dia (só para leitura; para mudar, edite aqui). As anotações ficam salvas neste aparelho e neste navegador.</p>
     </div>
     <details class="card dobra"><summary><strong>🚇 Metrô (subte): não precisa comprar cartão</strong></summary>
@@ -2788,7 +2824,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
   try { lista = JSON.parse(localStorage.getItem(CHAVE)) || []; } catch (e) {}
   function $(i) { return document.getElementById(i); }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(lista)); } catch (e) {} if (window.atualizarCotacaoAuto) window.atualizarCotacaoAuto(); }
+  function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(lista)); } catch (e) {} if (window.atualizarCotacaoAuto) window.atualizarCotacaoAuto(); setTimeout(function () { document.dispatchEvent(new Event('anot:mudou')); }, 0); }
   var DIAS = ['2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02'];
   var SEM = ['dom','seg','ter','qua','qui','sex','sáb'];
   function dataBr(d) { var p = d.split('-'), dt = new Date(+p[0], +p[1] - 1, +p[2]); return SEM[dt.getDay()] + ' ' + p[2] + '/' + p[1]; }
@@ -2803,7 +2839,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
         var corpo = d.querySelector('.dia-corpo'), mapa = corpo.querySelector('.mapa-dia');
         corpo.insertBefore(box, mapa || null);
       }
-      box.innerHTML = '<strong>✍️ Minhas anotações para este dia</strong><ul>' + doDia.map(function (a) { return '<li>' + (ICO[a.tipo] || '📝') + ' ' + esc(a.texto) + '</li>'; }).join('') +
+      box.innerHTML = '<strong>✍️ Minhas anotações para este dia</strong><ul>' + doDia.map(function (a) { return '<li>' + (ICO[a.tipo] || '📝') + ' ' + (a.local ? '<b>' + esc(a.local) + '</b>' + (a.est ? ' ' + '⭐'.repeat(a.est) : '') + ': ' : '') + esc(a.texto) + '</li>'; }).join('') +
         '</ul><a href="#anot">editar em Notas</a>';
     });
   }
@@ -2813,13 +2849,14 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       if (editando === a.id) return '<div class="an-item" data-id="' + a.id + '"><select class="an-et" aria-label="Tipo">' +
         Object.keys(ICO).map(function (k) { return '<option value="' + k + '"' + (k === a.tipo ? ' selected' : '') + '>' + ICO[k] + '</option>'; }).join('') +
         '</select><div><input type="date" class="an-edd" value="' + (a.data || '') + '" min="2026-12-01" max="2027-01-31" aria-label="Data (opcional)"><textarea class="an-ed">' + esc(a.texto) + '</textarea></div><div class="an-acoes"><button type="button" data-a="ok" title="Salvar">💾</button><button type="button" data-a="cancela" title="Cancelar">↩️</button></div></div>';
-      return '<div class="an-item" data-id="' + a.id + '"><span class="an-ico">' + (ICO[a.tipo] || '📝') + '</span><div><div class="an-txt">' + (a.data ? '<span class="an-data">📅 ' + dataBr(a.data) + '</span>' : '') + esc(a.texto) + '</div><small>' + (a.editado ? 'editado em ' + quando(a.editado) : quando(a.criado)) + '</small></div>' +
+      return '<div class="an-item" data-id="' + a.id + '"><span class="an-ico">' + (ICO[a.tipo] || '📝') + '</span><div><div class="an-txt">' + (a.data ? '<span class="an-data">📅 ' + dataBr(a.data) + '</span>' : '') + (a.local ? '<span class="an-local">📍 ' + esc(a.local) + (a.est ? ' ' + '⭐'.repeat(a.est) : '') + '</span>' : '') + esc(a.texto) + '</div><small>' + (a.editado ? 'editado em ' + quando(a.editado) : quando(a.criado)) + '</small></div>' +
         '<div class="an-acoes"><button type="button" data-a="edita" title="Editar">✏️</button><button type="button" data-a="apaga" title="Excluir">🗑️</button></div></div>';
     }).join('') : '<p class="vazio">Nenhuma anotação ainda.</p>';
     noRoteiro();
     if (editando) { var t = $('anLista').querySelector('.an-ed'); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }
   }
-  window.adicionarAnotacao = function (tipo, texto, data) { lista.unshift({ id: Date.now(), tipo: ICO[tipo] ? tipo : 'nota', texto: texto, data: DIAS.indexOf(data) >= 0 ? data : '', criado: Date.now() }); salvar(); desenhar(); };
+  window.adicionarAnotacao = function (tipo, texto, data, local, est) { var a = { id: Date.now(), tipo: ICO[tipo] ? tipo : 'nota', texto: texto, data: DIAS.indexOf(data) >= 0 ? data : '', criado: Date.now() }; if (local) a.local = local; if (est) a.est = est; lista.unshift(a); salvar(); desenhar(); };
+  window.anotacoesLista = function () { return lista.slice(); };
   $('anAdd').addEventListener('click', function () {
     var t = $('anTexto').value.trim(); if (!t) { $('anTexto').focus(); return; }
     lista.unshift({ id: Date.now(), tipo: $('anTipo').value, texto: t, data: $('anData').value || '', criado: Date.now() });
@@ -3697,16 +3734,172 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
   });
 })();
 // 🎫 links de bilhete nos embarques do roteiro: abrem o cartão certo em Reservas
-document.addEventListener('click', function (e) {
-  var b = e.target.closest('.bil-lk'); if (!b) return;
-  var alvo = document.getElementById(b.dataset.alvo); if (!alvo) return;
+window.irBilhete = function (id) {
+  var alvo = document.getElementById(id); if (!alvo) return;
   var sec = alvo.closest('section'), a = sec && (document.querySelector('nav a[href="#' + sec.id + '"]') || document.querySelector('.sub-nav a[href="#' + sec.id + '"]'));
   if (a) a.click();
   setTimeout(function () {
     var y = alvo.getBoundingClientRect().top + scrollY - (window.__alturaTopo ? __alturaTopo() : 110) - 10;
     scrollTo({ top: y, behavior: 'smooth' }); alvo.classList.add('bil-flash'); setTimeout(function () { alvo.classList.remove('bil-flash'); }, 2200);
   }, 250);
+};
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('.bil-lk'); if (!b) return;
+  if (window.cembTem && window.cembTem(b.dataset.alvo)) window.cembAbrir(b.dataset.alvo); else window.irBilhete(b.dataset.alvo);
 });
+</script>
+
+<script>
+// 🎫 cartões de embarque: guardados só neste aparelho (IndexedDB), nunca vão para o site
+(function () {
+  var DB = null, CNT = {}, URLS = [];
+  function abrirDB(cb) {
+    if (DB) return cb(DB);
+    if (!window.indexedDB) return cb(null);
+    var r = indexedDB.open('viagemBA2026_cartoes', 1);
+    r.onupgradeneeded = function () { r.result.createObjectStore('arq', { keyPath: 'id', autoIncrement: true }); };
+    r.onsuccess = function () { DB = r.result; cb(DB); };
+    r.onerror = function () { cb(null); };
+  }
+  function todos(cb) { abrirDB(function (db) { if (!db) return cb([]); var t = db.transaction('arq').objectStore('arq').getAll(); t.onsuccess = function () { cb(t.result || []); }; t.onerror = function () { cb([]); }; }); }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pintar() {
+    todos(function (l) {
+      CNT = {};
+      l.forEach(function (x) { CNT[x.k] = (CNT[x.k] || 0) + 1; });
+      document.querySelectorAll('.cemb').forEach(function (bx) {
+        var k = bx.dataset.k, meus = l.filter(function (x) { return x.k === k; });
+        bx.querySelector('.cemb-lista').innerHTML = meus.length ? meus.map(function (x) {
+          return '<div class="cemb-it" data-id="' + x.id + '"><span>' + (/pdf/.test(x.tipo) ? '📄 ' : '🖼️ ') + esc(x.nome) + '</span><button type="button" data-a="ver">👁️ abrir</button><button type="button" data-a="apaga">🗑️</button></div>';
+        }).join('') : '<small class="cemb-obs" style="margin:0">Nenhum cartão guardado neste aparelho ainda.</small>';
+      });
+      document.querySelectorAll('.bil-lk').forEach(function (b) { var n = CNT[b.dataset.alvo] || 0; b.textContent = n ? '🎫 cartão de embarque' : '🎫 bilhetes'; });
+    });
+  }
+  function guardar(k, files) {
+    abrirDB(function (db) {
+      if (!db) { alert('Este navegador não deixa guardar arquivos.'); return; }
+      var st = db.transaction('arq', 'readwrite'), os = st.objectStore('arq');
+      [].forEach.call(files, function (f) { os.add({ k: k, nome: f.name.replace(/\.[^.]+$/, ''), tipo: f.type, blob: f, criado: Date.now() }); });
+      st.oncomplete = pintar;
+    });
+  }
+  function apagar(id) { abrirDB(function (db) { var st = db.transaction('arq', 'readwrite'); st.objectStore('arq').delete(id); st.oncomplete = pintar; }); }
+  var V = document.createElement('div'); V.id = 'cembVer'; V.hidden = true; V.setAttribute('role', 'dialog'); V.setAttribute('aria-label', 'Cartão de embarque');
+  V.innerHTML = '<div class="cv-topo"><strong>🎫 Cartão de embarque</strong><button type="button" class="cv-res">ver a reserva</button><button type="button" class="cv-x">✕ fechar</button></div><div class="cv-abas"></div><div class="cv-corpo"></div><p class="cv-dica">Aumente o brilho da tela para o leitor do portão.</p>';
+  document.body.appendChild(V);
+  var atual = null, lista = [];
+  function mostrar(i) {
+    URLS.forEach(function (u) { URL.revokeObjectURL(u); }); URLS = [];
+    var x = lista[i], u = URL.createObjectURL(x.blob); URLS.push(u);
+    V.querySelectorAll('.cv-abas button').forEach(function (b, j) { b.classList.toggle('on', j === i); });
+    V.querySelector('.cv-corpo').innerHTML = /pdf/.test(x.tipo) ? '<iframe src="' + u + '" title="' + esc(x.nome) + '"></iframe>' : '<img src="' + u + '" alt="' + esc(x.nome) + '">';
+    V.querySelector('.cv-dica').innerHTML = (/pdf/.test(x.tipo) ? '<a class="cv-pdf" href="' + u + '" target="_blank" rel="noopener">abrir o PDF em tela cheia</a> · ' : '') + 'Aumente o brilho da tela para o leitor do portão.';
+  }
+  window.cembAbrir = function (k, idSel) {
+    todos(function (l) {
+      lista = l.filter(function (x) { return x.k === k; }); if (!lista.length) return;
+      atual = k;
+      V.querySelector('.cv-abas').innerHTML = lista.length > 1 ? lista.map(function (x, j) { return '<button type="button" data-j="' + j + '">' + esc(x.nome) + '</button>'; }).join('') : '';
+      var i = 0; lista.forEach(function (x, j) { if (x.id === idSel) i = j; });
+      V.hidden = false; document.documentElement.style.overflow = 'hidden'; mostrar(i);
+    });
+  };
+  window.cembTem = function (k) { return (CNT[k] || 0) > 0; };
+  function fechar() { V.hidden = true; document.documentElement.style.overflow = ''; URLS.forEach(function (u) { URL.revokeObjectURL(u); }); URLS = []; V.querySelector('.cv-corpo').innerHTML = ''; }
+  V.addEventListener('click', function (e) {
+    if (e.target.closest('.cv-x')) return fechar();
+    var a = e.target.closest('.cv-abas button'); if (a) return mostrar(+a.dataset.j);
+    if (e.target.closest('.cv-res')) { var k = atual; fechar(); window.irBilhete && window.irBilhete(k); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !V.hidden) fechar(); });
+  document.addEventListener('change', function (e) { var inp = e.target.closest('.cemb input[type=file]'); if (inp && inp.files.length) { guardar(inp.closest('.cemb').dataset.k, inp.files); inp.value = ''; } });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.cemb-it button'); if (!b) return;
+    var id = +b.closest('.cemb-it').dataset.id, k = b.closest('.cemb').dataset.k;
+    if (b.dataset.a === 'ver') return window.cembAbrir(k, id);
+    if (b.dataset.conf) { apagar(id); return; }
+    b.dataset.conf = 1; b.textContent = 'apagar mesmo?'; setTimeout(function () { if (b.isConnected) { delete b.dataset.conf; b.textContent = '🗑️'; } }, 3000);
+  });
+  pintar();
+})();
+
+// 📝 anotações por lugar e data: um botão em cada lugar do roteiro (e do Avulsos); depois tudo aparece em Notas
+(function () {
+  var DIAS = ['2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02'];
+  var SEM = ['dom','seg','ter','qua','qui','sex','sáb'];
+  function br(d) { var p = d.split('-'), dt = new Date(+p[0], +p[1] - 1, +p[2]); return SEM[dt.getDay()] + ' ' + p[2] + '/' + p[1]; }
+  function hojeIso() { var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function nomeDe(links) {
+    var a = links.querySelector('a[href*="google.com/maps/search"]'); if (!a) return '';
+    var m = /[?&]query=([^&]+)/.exec(a.getAttribute('href').replace(/&amp;/g, '&')); if (!m) return '';
+    try { return decodeURIComponent(m[1].replace(/\+/g, ' ')).split(',')[0].trim(); } catch (e) { return ''; }
+  }
+  function notas() { return window.anotacoesLista ? window.anotacoesLista() : []; }
+  function marcar() {
+    var dias = [].slice.call(document.querySelectorAll('#roteiro .dia'));
+    dias.forEach(function (d, k) {
+      d.querySelectorAll('.periodo .links').forEach(function (lk) { prepara(lk, DIAS[k] || ''); });
+    });
+    var h = hojeIso();
+    document.querySelectorAll('#avulsos .av-it .links').forEach(function (lk) { prepara(lk, DIAS.indexOf(h) >= 0 ? h : ''); });
+  }
+  function prepara(lk, dia) {
+    var nome = nomeDe(lk); if (!nome) return;
+    var bt = lk.nextElementSibling && lk.nextElementSibling.classList.contains('lnota-bt') ? lk.nextElementSibling : null;
+    if (!bt) { bt = document.createElement('button'); bt.type = 'button'; bt.className = 'lnota-bt'; lk.insertAdjacentElement('afterend', bt); }
+    bt.dataset.local = nome; bt.dataset.dia = dia;
+    var ns = notas().filter(function (a) { return a.local === nome && (!dia || !lk.closest('.dia') || a.data === dia); });
+    bt.innerHTML = '📝 anotar' + (ns.length ? ' <b>' + ns.length + '</b>' : '');
+    bt.setAttribute('aria-label', 'Anotar sobre ' + nome);
+    var li = bt.nextElementSibling && bt.nextElementSibling.classList.contains('lnota-lista') ? bt.nextElementSibling : null;
+    if (!ns.length) { if (li) li.remove(); return; }
+    if (!li) { li = document.createElement('span'); li.className = 'lnota-lista'; bt.insertAdjacentElement('afterend', li); }
+    li.innerHTML = ns.map(function (a) { return '<div>✍️ ' + (a.est ? '⭐'.repeat(a.est) + ' ' : '') + esc(a.texto) + (a.data ? ' <small>· ' + br(a.data) + '</small>' : '') + '</div>'; }).join('');
+  }
+  function caixa(bt) {
+    var aberta = document.querySelector('.lnota-box'); if (aberta) { var era = aberta.previousElementSibling === bt || aberta._bt === bt; aberta.remove(); if (era) return; }
+    var bx = document.createElement('span'); bx.className = 'lnota-box'; bx._bt = bt;
+    var dia = bt.dataset.dia, nome = bt.dataset.local, ehComida = !!(bt.closest('.av-it') || (bt.parentNode && /nota-g/.test(bt.parentNode.innerHTML)));
+    bx.innerHTML = '<textarea placeholder="Como foi no ' + esc(nome) + '? O que pediram, quanto pagaram, se voltariam…"></textarea>' +
+      '<span class="lnota-linha lnota-est">Nota de vocês: ' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-e="' + n + '" aria-label="' + n + ' estrela' + (n > 1 ? 's' : '') + '">⭐</button>'; }).join('') + '</span>' +
+      '<span class="lnota-linha"><select aria-label="Data">' + '<option value="">sem data</option>' + DIAS.map(function (d) { return '<option value="' + d + '"' + (d === dia ? ' selected' : '') + '>📅 ' + br(d) + '</option>'; }).join('') + '</select>' +
+      '<button type="button" class="lnota-ok">💾 Salvar</button><button type="button" class="lnota-no">cancelar</button></span>';
+    bx.dataset.tipo = ehComida ? 'rest' : 'passeio';
+    var li = bt.nextElementSibling && bt.nextElementSibling.classList.contains('lnota-lista') ? bt.nextElementSibling : bt;
+    li.insertAdjacentElement('afterend', bx); bx.querySelector('textarea').focus();
+  }
+  document.addEventListener('click', function (e) {
+    var bt = e.target.closest('.lnota-bt'); if (bt) { e.preventDefault(); caixa(bt); return; }
+    var bx = e.target.closest('.lnota-box'); if (!bx) return;
+    var es = e.target.closest('.lnota-est button');
+    if (es) { var n = +es.dataset.e, ja = +bx.dataset.est === n; bx.dataset.est = ja ? '' : n; bx.querySelectorAll('.lnota-est button').forEach(function (b) { b.classList.toggle('on', !ja && +b.dataset.e <= n); }); return; }
+    if (e.target.closest('.lnota-no')) { bx.remove(); return; }
+    if (e.target.closest('.lnota-ok')) {
+      var t = bx.querySelector('textarea').value.trim(), est = +bx.dataset.est || 0;
+      if (!t && !est) { bx.querySelector('textarea').focus(); return; }
+      if (window.adicionarAnotacao) window.adicionarAnotacao(bx.dataset.tipo, t || '(sem comentário)', bx.querySelector('select').value, bx._bt.dataset.local, est);
+      bx.remove();
+    }
+  });
+  document.addEventListener('anot:mudou', marcar);
+  marcar();
+  setTimeout(marcar, 800);
+})();
+
+// diário de lugares: copia, por data, tudo o que foi anotado sobre os lugares
+(function () {
+  var bt = document.getElementById('anDiario'); if (!bt) return;
+  bt.addEventListener('click', function () {
+    var l = (window.anotacoesLista ? window.anotacoesLista() : []).filter(function (a) { return a.local; });
+    if (!l.length) { bt.textContent = '📋 Ainda não há anotações de lugares'; setTimeout(function () { bt.textContent = '📋 Copiar diário de lugares'; }, 2500); return; }
+    l.sort(function (a, b) { return (a.data || '9').localeCompare(b.data || '9') || a.criado - b.criado; });
+    var txt = 'Diário de lugares da viagem\n' + l.map(function (a) { return (a.data ? a.data.split('-').reverse().join('/') : 'sem data') + ' · ' + a.local + (a.est ? ' · ' + a.est + '/5' : '') + ': ' + a.texto; }).join('\n');
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { bt.textContent = '✅ Copiado'; }, function () { bt.textContent = '⚠️ Não consegui copiar'; });
+    setTimeout(function () { bt.textContent = '📋 Copiar diário de lugares'; }, 2500);
+  });
+})();
 </script>
 </body>
 </html>
