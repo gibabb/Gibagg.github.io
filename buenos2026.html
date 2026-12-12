@@ -792,7 +792,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">🏠 Volta: sáb, 02/01/2027</span>
       <span class="pill">👨‍👩‍👧 3 adultos · 7 noites · fuso de Brasília</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 13:07</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 13:20</span></p>
     </div>
   </div>
 </header>
@@ -3689,6 +3689,8 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
   var CENTROS = {"Villa Crespo": [-34.5990, -58.4400], "Núñez": [-34.5450, -58.4620], "Barracas": [-34.6420, -58.3820], "San Telmo": [-34.6205, -58.3714], "Puerto Madero": [-34.6037, -58.3633], "Centro e Retiro": [-34.599, -58.376], "Congresso e Almagro": [-34.6097, -58.405], "Recoleta": [-34.5875, -58.393], "Palermo": [-34.585, -58.43], "Chacarita": [-34.5893, -58.4398], "Belgrano": [-34.56, -58.45], "La Boca": [-34.6345, -58.3631], "Colonia (Uruguai)": [-34.471, -57.85]}, NOMEG = { almoco: '🍽️ Almoço', cafe: '☕ Café da tarde', noite: '🌙 Noite', passeio: '📍 Passeios e compras' };
   var fb = '', fg = '', fl = '', ordem = 'nota', AQUI = null;
   var itens = [].slice.call(P.querySelectorAll('.av-it'));
+  // ordem fixa: bairro (a dos botões) e, dentro dele, um bloco só por horário
+  var ORDB = [].map.call(P.querySelectorAll('.av-b'), function (x) { return x.dataset.b; }), ORDG = ['almoco', 'cafe', 'noite', 'passeio'];
   function dist(it) { var ll = (it.dataset.ll || '').split(','), la = +ll[0], lo = +ll[1]; if (!AQUI || !ll[1]) return 1e9; var R = 6371, dLa = (la - AQUI.lat) * Math.PI / 180, dLo = (lo - AQUI.lon) * Math.PI / 180, x = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(AQUI.lat * Math.PI / 180) * Math.cos(la * Math.PI / 180) * Math.sin(dLo / 2) * Math.sin(dLo / 2); return 2 * R * Math.asin(Math.sqrt(x)); }
   function desenhar() {
     var lista = P.querySelector('.av-lista'), n = 0, ultimo = '';
@@ -3697,7 +3699,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       var ka = a.dataset.b + '|' + a.dataset.g, kb = b.dataset.b + '|' + b.dataset.g;
       var ia = itens.indexOf(a), ib = itens.indexOf(b);
       if (ordem === 'dist' && AQUI) return dist(a) - dist(b);
-      if (ka !== kb) return ia - ib;
+      if (ka !== kb) { var ob = ORDB.indexOf(a.dataset.b) - ORDB.indexOf(b.dataset.b); if (ob) return ob; return ORDG.indexOf(a.dataset.g) - ORDG.indexOf(b.dataset.g); }
       return (+b.dataset.n) - (+a.dataset.n) || ia - ib;
     });
     ord.forEach(function (it) {
