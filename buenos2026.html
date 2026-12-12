@@ -444,6 +444,13 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
   .cad-txt { margin-top: 4px; color: inherit; } .links-r a { font-size: .72rem; font-weight: 600; text-decoration: none; padding: 1px 7px; border-radius: 999px; background: #eef4fa; color: var(--azul-escuro); border: 1px solid var(--borda); white-space: nowrap; display: inline-block; margin: 2px 2px 0 0; }
   .cad-notas:empty { display: none; } .cad-notas { font-size: .82rem; margin: 6px 0; padding: 6px 8px; background: #fff8e6; border-radius: 8px; }
   .cad-tipo { display: inline-block; font-size: .7rem; color: var(--suave); border: 1px solid var(--borda, #dde5ee); border-radius: 999px; padding: 0 7px; margin: 0 4px; white-space: nowrap; }
+  .av-filtro.av-dobra > .av-rot { cursor: pointer; user-select: none; padding: 4px 0; }
+  .av-filtro.av-dobra:not(.av-aberto) > :not(.av-rot) { display: none !important; }
+  .av-filtro.av-dobra { margin: 2px 0; }
+  .av-seta { font-style: normal; display: inline-block; width: 1em; transition: transform .15s; }
+  .av-filtro.av-aberto .av-seta { transform: rotate(90deg); }
+  .av-sel { text-transform: none; letter-spacing: 0; font-weight: 700; color: var(--azul-escuro, #1a3a5c); }
+  html.tema-escuro .av-sel { color: #bcd9f5; }
   .rot-com { color: var(--suave); font-size: .86em; }
   .ficha-lk { font-weight: 700 !important; background: #e7f1e9 !important; color: #1d6b3a !important; border-color: #9cc7a8 !important; }
   .ficha-nome { cursor: pointer; text-decoration: underline dotted #1d6b3a; text-underline-offset: 3px; }
@@ -844,7 +851,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">✈️ 26/12 → 🏠 02/01/2027</span>
       <span class="pill" title="fuso de Brasília">👨‍👩‍👧 3 adultos · 7 noites</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 20:19</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 20:23</span></p>
     </div>
   </div>
 </header>
@@ -3750,6 +3757,19 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
   function nomeIt(it) { var b = it.querySelector(':scope > b'); return b ? b.textContent.trim() : ''; }
   var TIPOS = [['', 'Todos'], ['restaurante', '🍽️ Restaurante'], ['bar', '🍸 Bar'], ['cafe', '☕ Café e confeitaria'], ['sorvete', '🍦 Sorveteria'], ['show', '💃 Tango e shows'], ['livraria', '📚 Livraria e biblioteca'], ['museu', '🖼️ Museu'], ['igreja', '⛪ Igreja e templo'], ['parque', '🌳 Parque e praça'], ['ponto', '🏛️ Ponto de interesse'], ['compras', '🛍️ Compras e mercado']];
   (function () { var bx = P.querySelector('.av-f-tipo'); if (!bx) return; TIPOS.forEach(function (t) { if (t[0] && !P.querySelector('.av-it[data-tipo="' + t[0] + '"]')) return; var b = document.createElement('button'); b.type = 'button'; b.className = 'av-t' + (t[0] ? '' : ' on'); b.dataset.t = t[0]; b.innerHTML = t[1] + ' <small></small>'; bx.appendChild(b); }); })();
+  // grupos de filtro recolhíveis: o rótulo (SITUAÇÃO, BAIRRO…) abre e fecha os botões do grupo; o resto do painel não muda
+  P.querySelectorAll('.av-filtro').forEach(function (r) {
+    var rot = r.querySelector('.av-rot'); if (!rot) return;
+    r.classList.add('av-dobra'); rot.setAttribute('role', 'button'); rot.tabIndex = 0;
+    rot.insertAdjacentHTML('afterbegin', '<i class="av-seta">▸</i> '); rot.insertAdjacentHTML('beforeend', ' <span class="av-sel"></span>');
+  });
+  function resumoGrupos() {
+    P.querySelectorAll('.av-filtro.av-dobra').forEach(function (r) {
+      var on = r.querySelector('button.on'), s = r.querySelector('.av-sel'); if (!s) return;
+      var t = on ? on.cloneNode(true) : null; if (t) { var sm = t.querySelector('small'); if (sm) sm.remove(); }
+      s.textContent = t ? '· ' + t.textContent.replace(/\s+/g, ' ').trim() : '';
+    });
+  }
   function casaT(it) { return !ft || it.dataset.tipo === ft; }
   function casaG(it) { return !fg || gk(it) === fg || it.dataset.g === fg; }
   function casaL(it) { var o = (it.dataset.org || '').split(' '); return !fl || (fl === '1' ? it.dataset.lista === '1' || o.indexOf('gmaps') >= 0 : fl === 'diego' ? it.dataset.diego === '1' || o.indexOf('diego') >= 0 : o.indexOf(fl) >= 0); }
@@ -3777,6 +3797,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       lista.appendChild(it);
     });
     P.querySelector('.av-conta').textContent = n + (n === 1 ? ' lugar' : ' lugares') + (ft ? ' · ' + TIPOS.filter(function (x) { return x[0] === ft; })[0][1].replace(/^\S+ /, '').toLowerCase() : '') + (fs ? ' · ' + NOMES[fs] : '') + (fb ? ' em ' + fb : '') + (fg ? ' · ' + NOMEG[fg].replace(/^\S+ /, '') : '') + (fl ? (fl === 'diego' ? ' · só da lista do Diego Berlitz' : fl === '1' ? ' · só da sua lista' : ' · ' + NOMEL[fl]) : '');
+    setTimeout(resumoGrupos, 0);
     P.querySelectorAll('.av-b').forEach(function (b) { var sm = b.querySelector('small'); if (sm) sm.textContent = itens.filter(function (it) { return (!b.dataset.b || it.dataset.b === b.dataset.b) && (!fs || it.dataset.sit === fs) && casaG(it) && casaL(it) && casaT(it); }).length; });
     P.querySelectorAll('.av-t').forEach(function (b) { b.classList.toggle('on', b.dataset.t === ft); b.querySelector('small').textContent = itens.filter(function (it) { return (!b.dataset.t || it.dataset.tipo === b.dataset.t) && (!fs || it.dataset.sit === fs) && (!fb || it.dataset.b === fb) && casaG(it) && casaL(it); }).length; });
     P.querySelectorAll('.av-s').forEach(function (b) { b.classList.toggle('on', b.dataset.s === fs); var c = itens.filter(function (it) { return (!b.dataset.s || it.dataset.sit === b.dataset.s) && (!fb || it.dataset.b === fb) && casaG(it) && casaL(it) && casaT(it); }).length; b.querySelector('small').textContent = c; });
@@ -3844,6 +3865,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
   P.addEventListener('click', function (e) {
     var b = e.target.closest('.av-b'), g = e.target.closest('.av-g'), o = e.target.closest('.av-o'), l = e.target.closest('.av-l'), s = e.target.closest('.av-s'), ir = e.target.closest('.cad-ir');
     if (s) { fs = s.dataset.s; desenhar(); return; }
+    var rt = e.target.closest('.av-dobra > .av-rot'); if (rt) { rt.parentNode.classList.toggle('av-aberto'); return; }
     var tt = e.target.closest('.av-t'); if (tt) { ft = tt.dataset.t; desenhar(); return; }
     if (ir) { var v = ir.dataset.v, kk = +ir.dataset.k, vb = document.querySelector('.versoes button[data-v="' + v + '"]'); RET = null; abrir(false); if (vb && !vb.classList.contains('on')) { try { sessionStorage.setItem('viagemBA2026_irDia', kk); } catch (e2) {} vb.click(); return; } setTimeout(function () { if (window.chatIrPara) window.chatIrPara('d:' + kk); }, 120); return; }
     if (l) { fl = l.dataset.l; desenhar(); return; }
