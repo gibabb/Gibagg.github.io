@@ -721,7 +721,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">🏠 Volta: sáb, 02/01/2027</span>
       <span class="pill">👨‍👩‍👧 3 adultos · 7 noites · fuso de Brasília</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 09:03</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 09:09</span></p>
     </div>
   </div>
 </header>
@@ -3216,6 +3216,8 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
         var x = a.x;
         if (x.cartao) {
           var ls = x.linhas.filter(function (l) { var r = l[0] || '', tl = norm(l.join(' ')); return ROWS.some(function (rr) { return rr[0].test(n) && rr[1].test(r); }) || (!temIntencao && grupos.some(function (g) { return g.some(function (w) { return tem(tl, w); }); })); });
+          var porNome = x.linhas.filter(function (l) { var r = norm(l[0] || ''); return toks.some(function (w) { return w.length >= 4 && !/^(reserv|horar|telef|codig|ingress)/.test(w) && (tem(r, w)); }); });
+          if (porNome.length && porNome.length < x.linhas.length) ls = porNome;
           var pes = ['gilberto', 'wilisa', 'ana'].filter(function (w) { return new RegExp('\\b' + w + '\\b').test(n); });
           if (pes.length) { var dela = x.linhas.filter(function (l) { var tl = norm(l.join(' ')); return pes.some(function (w) { return tl.indexOf(w) >= 0; }); }); if (dela.length) ls = dela; }
           if (/\bnome\b/.test(n) && !temIntencao) return '**' + x.titulo + '**' + ir(x.ref);
@@ -3234,7 +3236,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     // ---------- quando a pergunta não está clara: pede para refinar, com opções, até achar o objeto real ----------
     var pendente = null;
     // tolera erro de digitação (uma letra trocada, faltando ou sobrando) em palavras de 5+ letras: "bario" acha "barrio"
-    function quase(a, b) { if (Math.abs(a.length - b.length) > 1) return false; var i = 0, j = 0, e = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++e > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } } return e + (a.length - i) + (b.length - j) <= 1; }
+    function quase(a, b) { if (Math.abs(a.length - b.length) > 1 || a[0] !== b[0]) return false; var i = 0, j = 0, e = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++e > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } } return e + (a.length - i) + (b.length - j) <= 1; }
     function temQuase(t, w) { if (w.length < 5) return false; return (t.match(/[a-z0-9]+/g) || []).some(function (p) { return p.length >= 4 && quase(p, w); }); }
     function opcoes(l) { return '[[OPCOES|' + l.map(function (x) { return x.replace(/[|\]]/g, ' '); }).join('|') + ']]'; }
     function titulosDias() { return [].map.call(document.querySelectorAll('#roteiro .dia'), function (d) { return limpa(d.querySelector('.dia-titulo').childNodes[0].textContent).replace(/^Dia \d+ · /, ''); }); }
@@ -3274,13 +3276,13 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
         if (p.tipo === 'refinar') { var r1 = responderLocal(p.q + ' ' + q) || responderLocal(q); if (r1) return r1; if ((p.n || 0) < 1) { pendente = { tipo: 'refinar', q: p.q + ' ' + q, n: 1 }; return { txt: 'Ainda não achei. Pode dizer de outro jeito, ou o nome do lugar, do dia ou da reserva?\n' + opcoes(['Voos', 'Hotel', 'Reservas que faltam', 'O que temos amanhã?']), ori: '📒 Agenda', pergunta: true }; } return null; }
       }
       if (ehQuando && (qualDia(q) < 0 || !/\d|hoje|amanha/.test(n))) {
-        var obj = objeto(q), r2 = quandoVou(obj);
-        if (r2) return r2;
+        var obj = objeto(q), r2 = quandoVou(obj), simNao = !/\b(que dia|qual dia|quando|em que data)\b/.test(n);
+        if (r2) { if (simNao) r2.txt = '**Sim.** ' + (r2.txt.indexOf('\n') < 0 ? r2.txt.replace(/^- /, '') : 'Está no roteiro:\n' + r2.txt); return r2; }
         pendente = { tipo: 'quando', n: 0 };
         if (!obj.length) return { txt: 'Que dia vamos **aonde**? Escolha ou escreva o lugar:\n' + opcoes(['Buenos Aires (ida e volta)', 'Colonia (Uruguai)'].concat(titulosDias().slice(1, 6).filter(function (x) { return !/colonia/i.test(x); })).concat(['Outro lugar…'])), ori: '📒 Roteiro', pergunta: true };
         var pa2 = parecidos(obj);
         if (pa2.length) return { txt: 'Não achei “' + obj.join(' ') + '” no roteiro. É algum destes?\n' + opcoes(pa2.concat(['Outro lugar…'])), ori: '📒 Roteiro', pergunta: true };
-        pendente = null; registrarLacuna(q); return { txt: 'Não achei “' + obj.join(' ') + '” no roteiro de vocês. Anotei a pergunta no 📋 relatório de lacunas.', ori: '📒 Roteiro (todos os dias)' };
+        pendente = null; registrarLacuna(q); return { txt: (simNao ? '**Não**, pelo roteiro: ' : '') + 'Não achei “' + obj.join(' ') + '” no roteiro de vocês. Anotei a pergunta no 📋 relatório de lacunas.', ori: '📒 Roteiro (todos os dias)' };
       }
       var r = responderLocal(q); if (r) return r;
       // pergunta longa ou confusa: oferece as perguntas diretas dos assuntos que reconheceu
