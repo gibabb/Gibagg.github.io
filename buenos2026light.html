@@ -393,6 +393,41 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
   details.alt > summary::after { content: '▾'; font-size: .8rem; transition: transform .15s; }
   details.alt[open] > summary::after { transform: rotate(180deg); }
   details.alt[open] > summary { margin-bottom: 6px; }
+
+  /* orçamento em grupos */
+  .custo { border-left: 5px solid #e9b949; }
+  details.grp { border: 1px solid #e3e9f0; border-radius: 10px; margin: 8px 0; overflow: hidden; }
+  details.grp-estr { border-left: 5px solid #1a5fa8; } details.grp-var { border-left: 5px solid #e08a1e; }
+  details.grp > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; background: #f7f9fc; }
+  details.grp > summary::-webkit-details-marker { display: none; }
+  details.grp > summary::after { content: '▾'; color: var(--azul-escuro); transition: transform .15s; }
+  details.grp[open] > summary::after { transform: rotate(180deg); }
+  .grp-nome { display: flex; flex-direction: column; font-weight: 700; }
+  .grp-nome small { font-weight: 400; color: var(--suave); font-size: .78rem; }
+  details.grp > summary b.num { margin-left: auto; white-space: nowrap; }
+  .grp-corpo { padding: 4px 12px 10px; border-left: 0 !important; }
+  details.sub-dobra { margin-top: 10px; padding: 8px 10px; background: #f7f9fc; border-radius: 8px; }
+  .grp-total { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; margin-top: 4px; border-radius: 10px; background: #fff7e0; font-weight: 700; }
+  /* roteiro em grupinhos por dia */
+  #roteiro.sanfona #abasDias { display: none; }
+  #roteiro.sanfona .dia { display: block; margin-bottom: 10px; }
+  #roteiro.sanfona .dia:not(.aberto) .dia-corpo { display: none; }
+  #roteiro.sanfona .dia-topo { cursor: pointer; align-items: flex-start; padding: 10px 12px; gap: 10px; }
+  #roteiro.sanfona .dia:not(.aberto) .dia-topo { background: #fff; }
+  #roteiro.sanfona .dia-topo > div:nth-child(2) { flex: 1; min-width: 0; }
+  #roteiro.sanfona .dia-topo { flex-wrap: wrap; position: relative; }
+  #roteiro.sanfona .sub-original { display: none; }
+  .dia-num { position: relative; }
+  .dn-festa { position: absolute; top: -8px; right: -8px; font-style: normal; font-size: 1.05rem; background: #fff; border-radius: 50%; width: 24px; height: 24px; line-height: 24px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+  .dia-resumo { flex: 1 0 100%; color: var(--suave); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .82rem; line-height: 1.4; margin-top: 0; }
+  .dia.aberto .dia-resumo { -webkit-line-clamp: unset; display: block; }
+  .dr-lado { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-left: auto; min-width: 34px; }
+  .dr-clima { font-size: 1.5rem; line-height: 1; text-align: center; }
+  .dr-clima small { display: block; font-size: .68rem; color: var(--suave); font-weight: 700; }
+  .dr-seta { color: var(--azul-escuro); transition: transform .15s; }
+  .dia.aberto .dr-seta { transform: rotate(180deg); }
+  .festa { display: inline-block; font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: #fde7ef; color: #b0245a; vertical-align: middle; }
+  @media print { #roteiro.sanfona .dia .dia-corpo { display: block !important; } }
 </style>
 </head>
 <body>
@@ -812,8 +847,11 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
   <section id="orcamento" class="sub">
     <h2>Orçamento</h2>
     <div class="sub-nav"><a href="#gastos">💳 Gastos</a><a href="#orcamento" class="atual">💰 Orçamento</a></div>
-    <div class="card bloco-estr">
-      <strong>🏗️ Estruturantes · sem eles não vamos nem ficamos hospedados</strong>
+    <div class="card custo">
+      <strong>🧳 Custo da viagem</strong>
+      <p class="obs">Toque em cada grupo para ver o detalhamento.</p>
+      <details class="grp grp-estr"><summary><span class="grp-nome">🏗️ Estruturante<small>já pago ou fechado; não varia lá</small></span><b class="num" id="totEstr2">≈ R$ 20.464</b></summary>
+        <div class="bloco-estr grp-corpo">
       <table>
         <tr><th>Item</th><th class="num">Valor</th><th>Situação</th></tr>
         <tr><td>Pacote Decolar (voos Gol + hotel Ker San Telmo, 3 pessoas)</td><td class="num">R$ 15.514,06</td><td>✅ Pago em 31/07/2026, 11:59 <small>(data do voucher; confirmar no app Decolar)</small></td></tr>
@@ -825,8 +863,8 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
         <tr class="total"><td>Total estruturante</td><td class="num" id="totEstr" data-fixo="18082">≈ R$ 20.464</td><td id="totEstrUsd">≈ US$ 3.590</td></tr>
       </table>
       <p class="obs">Não varia com o que gastarmos lá.</p>
-    </div>
-    <details class="card dobra"><summary><strong>🧾 Detalhe do pacote Decolar (voos + hotel, 3 pessoas)</strong></summary>
+    
+        <details class="dobra sub-dobra"><summary><strong>🧾 Detalhe do pacote Decolar (voos + hotel, 3 pessoas)</strong></summary>
       <table>
         <tr><td>Pacote para 3 pessoas</td><td class="num">R$ 14.078,18</td></tr>
         <tr><td>Impostos e taxas</td><td class="num">R$ 1.978,41</td></tr>
@@ -835,10 +873,10 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
         <tr class="total"><td>Total pago</td><td class="num">R$ 15.514,06</td></tr>
       </table>
       <p class="obs">Pago com pontos + cartão Visa final 5032 em 6x. Nota fiscal em nome de Wilisa B. Ferreira.</p>
-    </details>
-
-    <div class="card bloco-var">
-      <strong>🔄 Variáveis · o que gastarmos lá (controle de gastos)</strong>
+    </details></div>
+      </details>
+      <details class="grp grp-var"><summary><span class="grp-nome">🔄 Variável<small>o que gastarmos lá · controle de gastos</small></span><b class="num"><span class="cv" data-v="3032400" data-de="ARS" data-para="BRL" data-pre="≈ ">≈ R$ 10.676</span></b></summary>
+        <div class="bloco-var grp-corpo">
       <table>
         <tr><th>Item</th><th class="num">Valor (AR$)</th><th>Situação</th></tr>
         <tr><td>Alimentação (3 pessoas, já com a noite do aniversário no Uptown)<br><span class="bh bh-orc" data-ars="1619000" data-dias="8" title="Em BH, uma refeição em família sai ≈ R$ 250">👨‍👩‍👧 ≈ 23 refeições de BH · ~2,8× BH por dia</span></td><td class="num">AR$ 1.619.000 <small><span class="cv" data-v="1619000" data-de="ARS" data-para="USD" data-pre="">US$ 1.000</span> · <span class="cv" data-v="1619000" data-de="ARS" data-para="BRL" data-pre="~">~R$ 5.700</span></small></td><td>Previsto</td></tr>
@@ -849,8 +887,8 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
         <tr class="total"><td>Total variável</td><td class="num">AR$ 3.032.400 <small><span class="cv" data-v="3032400" data-de="ARS" data-para="USD" data-pre="≈ ">≈ US$ 1.873</span> · <span class="cv" data-v="3032400" data-de="ARS" data-para="BRL" data-pre="~">~R$ 10.676</span></small></td><td></td></tr>
       </table>
       <p class="obs">É o saldo inicial do Wise e o que o controle de gastos acompanha dia a dia. Compras ficam à parte. Valores em pesos; dólar e real só como referência (<span class="cot-linha">US$ 1 = AR$ 1.619 = R$ 5,70</span>, <span class="cot-data">cotação de 07/12/2026</span>).</p>
-    </div>
-    <details class="card dobra"><summary><strong>📐 Como o orçamento variável foi montado</strong></summary>
+    
+        <details class="dobra sub-dobra"><summary><strong>📐 Como o orçamento variável foi montado</strong></summary>
       <ul style="margin:6px 0 0; padding-left:18px">
         <li><b>Referência de casa:</b> em Belo Horizonte, uma refeição em família num restaurante sai ≈ R$ 250 (≈ R$ 83 por pessoa, <span class="cv" data-v="250" data-de="BRL" data-para="ARS" data-pre="≈ ">≈ AR$ 71.000</span> para os 3). No roteiro, cada almoço ou jantar de verdade mostra ao lado 👨‍👩‍👧 quanto sai para a família e quantas vezes isso é a refeição de BH (cinza: até ~1×; amarelo: até 1,6×; vermelho: acima).</li>
         <li>Alimentação: US$ 1.000. Nos dias 29, 31 e 1º o café da manhã reforçado do hotel substitui o almoço (só lanche); nos dias 26, 27 e 30 há almoço de verdade (Las Cabras, Villegas e El Preferido). Conta feita restaurante por restaurante: jantares como El Preferido, Sorrento e Uptown a uns US$ 40 a 50 por pessoa; Florería e Salón 1923 a uns US$ 25 a 35; lanches e meriendas a uns US$ 10 a 15. Parrilla boa: AR$ 35.000 a 45.000 por pessoa.</li>
@@ -860,16 +898,12 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
         <li>Atrações: US$ 60. Quase tudo no roteiro é grátis (feiras, igrejas, parques, Barrio Chino, cassino); pagos mesmo só o Farol e os museus de Colonia, mais gorjetas e extras.</li>
         <li>Imprevistos e folga: US$ 533 (o saldo inicial do Wise foi fixado em AR$ 3.032.400, US$ 393 acima da soma das categorias). Compras ficam fora do orçamento.</li>
       </ul>
-    </details>
-
-    <div class="card bloco-total">
-      <table>
-        <tr><td>🏗️ Estruturante</td><td class="num" id="totEstr2">≈ R$ 20.464</td></tr>
-        <tr><td>🔄 Variável</td><td class="num"><span class="cv" data-v="3032400" data-de="ARS" data-para="BRL" data-pre="≈ ">≈ R$ 10.676</span></td></tr>
-        <tr class="total geral"><td>🧳 Total da viagem</td><td class="num"><span id="totViagem">≈ R$ 31.140</span> <small>(<span id="totViagemUsd">≈ US$ 5.463</span>)</small></td></tr>
-      </table>
+    </details></div>
+      </details>
+      <div class="grp-total"><span>🧳 Total da viagem</span><b class="num"><span id="totViagem">≈ R$ 31.140</span> <small>(<span id="totViagemUsd">≈ US$ 5.463</span>)</small></b></div>
       <p class="obs">Conversões na <span class="cot-data">cotação de 07/12/2026</span> (<span class="cot-linha">US$ 1 = AR$ 1.619 = R$ 5,70</span>); o botão 🔄 Atualizar cotação, em Gastos, refaz todas. Ficam de fora as compras.</p>
     </div>
+
   </section>
 
   <section id="voos">
@@ -2189,7 +2223,7 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
       var d = diasR[k]; if (!d) return;
       var corpo = d.querySelector('.dia-corpo'), box = corpo.querySelector('.cl-no-dia');
       if (!box) { box = document.createElement('div'); box.className = 'cl-no-dia'; corpo.insertBefore(box, corpo.firstChild); }
-      var b = bloco(dia, cache.prev.ba[dia], cache.norm.ba[dia], hoje), extra = '';
+      var b = bloco(dia, cache.prev.ba[dia], cache.norm.ba[dia], hoje), extra = ''; if (window.climaNoResumo) window.climaNoResumo(k, b.ico, b.tit, (b.temp || '').replace(/<small>.*$/, '').trim());
       if (LOCAIS.co.dias.indexOf(dia) >= 0) { var c = bloco(dia, cache.prev.co[dia], cache.norm.co[dia], hoje); extra = '<div class="cl-cab" style="margin-top:8px"><span class="cl-ico">' + c.ico + '</span><div><b>🇺🇾 Colonia' + c.tag + '</b><small>' + c.tit + '</small></div><div class="cl-temp">' + c.temp + '</div></div>' + c.corpo; }
       box.innerHTML = '<div class="cl-cab"><span class="cl-ico">' + b.ico + '</span><div><b>Tempo em Buenos Aires' + b.tag + '</b><small>' + b.tit + '</small></div><div class="cl-temp">' + b.temp + '</div></div>' + b.corpo + extra + '<a class="cl-mais" href="#clima">⛅ ver o clima de todos os dias</a>';
     });
@@ -2343,7 +2377,7 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
         var k = norm(no.nodeValue).indexOf(p[0]);
         if (k < 0 || !no.parentNode || no.parentNode.closest('.busca')) continue;
         var r = document.createRange(); r.setStart(no, k); r.setEnd(no, k + p[0].length);
-        var m = document.createElement('mark'); m.className = 'achado'; r.surroundContents(m); for (var dd = m.parentNode.closest('details'); dd; dd = dd.parentNode.closest('details')) dd.open = true;
+        var m = document.createElement('mark'); m.className = 'achado'; r.surroundContents(m); var dz = m.closest('.dia'); if (dz) dz.classList.add('aberto'); for (var dd = m.parentNode.closest('details'); dd; dd = dd.parentNode.closest('details')) dd.open = true;
         m.scrollIntoView({ block: 'center', behavior: 'smooth' });
         setTimeout(function () { m.style.background = 'transparent'; m.style.boxShadow = 'none'; }, 4000);
         return;
@@ -2412,6 +2446,51 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
   document.querySelectorAll('a.od-ir').forEach(function (a) {
     a.addEventListener('click', function () { if (window.ativarDia) window.ativarDia(+a.getAttribute('data-dia')); });
   });
+</script>
+
+<script>
+  // roteiro em grupinhos: cada dia fechado mostra o resumo, o clima e a data especial; um toque abre o detalhamento
+  (function () {
+    var RES = {"wilisa": ["✈️ 09:40 voo · 🥩 15:15 Hierro · 🛍️ feirinha de Palermo · 🍦 Lucciano's · Arcos · 🍸 20:15 Osten", "🛍️ 10h Feira de San Telmo · 🥩 14h Villegas · ☕ Las Violetas · ⛪ Basílica e Raggio · 🍸 19h Salón 1923", "🚢 08:30 Buquebus · 🇺🇾 Colonia histórica · 🍽️ 13h Charco Bistró · 🚢 17:01 volta · 🍸 19:45 Dante", "⛩️ 10h Barrio Chino · 🌳 Barrancas · 🍔 Food Truck · 🛍️ Galerías Pacífico · ☕ 1745 · 🍸 19h Florería", "🎂 manhã livre · 🍽️ 13h almoço no El Preferido · 💄 descanso no hotel · 🍸 20h Uptown", "⛪ Catedral · 🛍️ Santa Fe · 🥐 13h Croque Madame · ☕ 15h La Biela · 🍽️ 20:15 El Federal · 🎆 fogos", "🌿 09:45 Reserva Ecológica · 🌭 choripán · 🎰 Casino · 🧳 malas · 🌅 Puente · 🍝 19:15 Ciro", "🏨 check-out até 10h · 🚗 traslado a Ezeiza · ✈️ 14h voo Gol 7793 · 🏠 17:15 Confins"], "gilberto": ["✈️ 09:40 voo · 🥩 15h Las Cabras · 🍦 Lucciano's · 🛍️ Distrito Arcos · 🪩 20h La Uat", "🛍️ 10h Feira de San Telmo · 🥩 14h Villegas · ☕ Las Violetas · ⛪ Basílica e Raggio · 🍸 19:15 Salón 1923", "🚢 08:30 Buquebus · 🇺🇾 Colonia histórica · 🍽️ 13h La Josefina · 🚢 17:01 volta · 🍽️ 19:30 El Federal", "⛩️ 09:30 Barrio Chino · 🌳 Barrancas · 🍔 Food Truck · 🛍️ Galerías Pacífico · ☕ 1745 · 🍸 19:30 Florería", "🎂 manhã livre · 🍽️ 13h El Preferido · 🛍️ Palermo Soho · 💄 descanso · 🍸 20h Uptown", "🛍️ Recoleta e Santa Fe · 🥐 13h Croque Madame · ☕ La Ideal · ⛪ Catedral · 🍕 20:30 Kentucky · 🎆 fogos", "🌿 09:30 Reserva Ecológica · 🌭 choripán · 🎰 Casino · 🧳 malas · 🌅 Puente · 🍝 19h Ciro", "🏨 check-out até 10h · 🚗 traslado a Ezeiza · ✈️ 14h voo Gol 7793 · 🏠 17:15 Confins"]};
+    var FESTA = { 4: ['🎂', 'Aniversário da Wilisa', 'ANIVERSÁRIO DA WILISA'], 5: ['🎆', 'Réveillon', 'RÉVEILLON'], 6: ['🥂', 'Ano Novo', 'ANO NOVO · FERIADO'] };
+    var v = window.VERSAO_ROTEIRO || 'wilisa', dias = document.querySelectorAll('#roteiro .dia');
+    document.getElementById('roteiro').classList.add('sanfona');
+    dias.forEach(function (d, i) {
+      var topo = d.querySelector('.dia-topo'), sub = d.querySelector('.dia-sub');
+      if (sub) sub.classList.add('sub-original');
+      var tag = d.querySelector('.dia-titulo .tag');
+      if (FESTA[i]) {
+        d.querySelector('.dia-num').insertAdjacentHTML('beforeend', '<i class="dn-festa" title="' + FESTA[i][1] + '">' + FESTA[i][0] + '</i>');
+        if (tag) tag.innerHTML = FESTA[i][0] + ' ' + FESTA[i][2];
+      }
+      topo.insertAdjacentHTML('beforeend', '<span class="dr-lado"><span class="dr-clima" title="Previsão do tempo"></span><span class="dr-seta">▾</span></span>' +
+        (RES[v] && RES[v][i] ? '<div class="dia-resumo"></div>' : ''));
+      if (RES[v] && RES[v][i]) topo.querySelector('.dia-resumo').textContent = RES[v][i];
+      topo.setAttribute('role', 'button'); topo.tabIndex = 0; topo.setAttribute('aria-expanded', 'false');
+      function alternar() { var ab = !d.classList.contains('aberto'); d.classList.toggle('aberto', ab); topo.setAttribute('aria-expanded', ab ? 'true' : 'false'); if (ab) { d.classList.add('ativo'); } }
+      topo.addEventListener('click', alternar);
+      topo.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alternar(); } });
+    });
+    // "abrir o dia" (Comer e sair, dia anterior/próximo, busca): fecha os outros, abre e rola até ele
+    var orig = window.ativarDia, carregando = true;
+    window.ativarDia = function (i) {
+      if (orig) orig(i);
+      if (carregando) return;
+      dias.forEach(function (d, j) { d.classList.toggle('aberto', j === i); d.querySelector('.dia-topo').setAttribute('aria-expanded', j === i ? 'true' : 'false'); });
+      if (dias[i]) setTimeout(function () { dias[i].scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 30);
+    };
+    document.querySelectorAll('#abasDias button').forEach(function (b, i) { b.addEventListener('click', function () { window.ativarDia(i); }); });
+    // durante a viagem, o dia de hoje já vem aberto; antes dela, todos fechados
+    var DATAS = ['2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02'];
+    var h = new Date(), iso = h.getFullYear() + '-' + String(h.getMonth() + 1).padStart(2, '0') + '-' + String(h.getDate()).padStart(2, '0');
+    var k = DATAS.indexOf(iso); if (k >= 0 && dias[k]) { dias[k].classList.add('aberto'); dias[k].querySelector('.dia-topo').setAttribute('aria-expanded', 'true'); }
+    carregando = false;
+    // clima no grupinho fechado: usa a previsão salva pelo bloco de Clima
+    window.climaNoResumo = function (k, ico, tit, temp) {
+      var d = dias[k]; if (!d) return; var c = d.querySelector('.dr-clima'); if (!c) return;
+      c.innerHTML = ico + (temp ? '<small>' + temp + '</small>' : ''); c.title = tit;
+    };
+  })();
 </script>
 </body>
 </html>
