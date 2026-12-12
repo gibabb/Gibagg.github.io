@@ -843,7 +843,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">✈️ 26/12 → 🏠 02/01/2027</span>
       <span class="pill" title="fuso de Brasília">👨‍👩‍👧 3 adultos · 7 noites</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 19:34</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">12/12/2026 às 19:52</span></p>
     </div>
   </div>
 </header>
@@ -3785,7 +3785,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
   function abrir(sim) {
     if (sim && window.__alturaTopo) document.documentElement.style.setProperty('--topo-h', __alturaTopo() + 'px');
     P.hidden = !sim; R.classList.toggle('av-on', sim); if (BT) BT.classList.toggle('on', sim);
-    if (sim) { desenhar(); var y = P.getBoundingClientRect().top + scrollY - (window.__alturaTopo ? __alturaTopo() : 110) - 8; scrollTo({ top: y, behavior: 'smooth' }); }
+    if (sim) { desenhar(); if (abrir.semRolar) return; var y = P.getBoundingClientRect().top + scrollY - (window.__alturaTopo ? __alturaTopo() : 110) - 8; scrollTo({ top: y, behavior: 'smooth' }); }
   }
   window.abrirAvulsos = function (bairro, grupo) { if (bairro !== undefined) fb = bairro; if (grupo !== undefined) fg = grupo; var a = document.querySelector('nav a[href="#roteiro"]'); if (a && !R.classList.contains('ativa') && getComputedStyle(R).display === 'none') a.click(); abrir(true); };
   window.fecharAvulsos = function () { if (!P.hidden) abrir(false); RET = null; };
@@ -3812,9 +3812,13 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     RET = de ? { el: de, y: scrollY } : (RET || { el: null, y: scrollY });
     fb = ''; fg = ''; fl = ''; fs = ''; if (ordem === 'nome') ordem = 'nota';
     var a = document.querySelector('nav a[href="#roteiro"]'); if (a && getComputedStyle(R).display === 'none') a.click();
-    abrir(true);
+    abrir.semRolar = true; abrir(true); abrir.semRolar = false;
     var fic = it.querySelector('.cad-ficha'); if (fic) { fic.open = true; notasDe(it); }
-    setTimeout(function () { var y = it.getBoundingClientRect().top + scrollY - (window.__alturaTopo ? __alturaTopo() : 110) - 70; scrollTo({ top: y }); it.classList.remove('cad-flash'); void it.offsetWidth; it.classList.add('cad-flash'); }, 80);
+    // posiciona o nome do lugar logo abaixo do topo fixo e da barra "Voltar ao roteiro"; repete depois que o layout assenta
+    function posiciona() { var tp = P.querySelector('.av-topo'), alt = (window.__alturaTopo ? __alturaTopo() : 110) + (tp ? tp.getBoundingClientRect().height : 50) + 10; scrollTo({ top: Math.max(0, it.getBoundingClientRect().top + scrollY - alt), behavior: 'auto' }); }
+    requestAnimationFrame(function () { requestAnimationFrame(posiciona); });
+    setTimeout(posiciona, 250); setTimeout(posiciona, 700);
+    P.querySelectorAll('.cad-flash').forEach(function (x) { x.classList.remove('cad-flash'); }); void it.offsetWidth; it.classList.add('cad-flash');
     return true;
   };
   document.addEventListener('click', function (e) {
