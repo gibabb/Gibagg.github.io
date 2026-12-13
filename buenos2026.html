@@ -364,6 +364,7 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
 
   html.oc-avulsos .versoes .v-av, html.oc-avulsos #avulsos { display: none !important; }
   html.oc-avulsos #roteiro.av-on .dia, html.oc-avulsos #roteiro.av-on #abasDias { display: block !important; }
+  .doc-row .bil-lk { font-weight: 700; } .doc-row.doc-tem .doc-dica { display: none; }
   .av-it:has(.av-foto):not([hidden]) { display: flow-root; }
   .av-foto { float: right; margin: 2px 0 6px 10px; width: 72px; cursor: zoom-in; }
   .av-foto img { display: block; width: 72px; height: 72px; object-fit: cover; border-radius: 10px; background: #e8e2d6; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
@@ -375,7 +376,7 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
   html.oc-avdist .av-gps, html.oc-avdist .av-ord, html.oc-avdist .av-dist { display: none !important; }
   html.oc-avlista .av-it[data-origem="lista"], html.oc-avlista .av-sl:not(.av-chuva), html.oc-avlista .av-f-origem { display: none !important; }
   html.oc-lnota .lnota-bt, html.oc-lnota .lnota-lista, html.oc-lnota .lnota-box { display: none !important; }
-  html.oc-bil .bil-lk { display: none !important; }
+  html.oc-bil .bil-lk:not(.doc-lk) { display: none !important; }
   html.oc-cemb .cemb { display: none !important; }
 
   .cemb { margin-top: 10px; padding: 10px; border: 1px dashed #c3d6ec; border-radius: 12px; background: #f6faff; }
@@ -882,7 +883,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">✈️ 26/12 → 🏠 02/01/2027</span>
       <span class="pill" title="fuso de Brasília">👨‍👩‍👧 3 adultos · 7 noites</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">13/12/2026 às 10:19</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">13/12/2026 às 10:28</span></p>
     </div>
   </div>
 </header>
@@ -893,6 +894,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
   <a href="#ondeir"><span class="nav-ico">🍽️</span>Comer e sair</a>
   <a href="#gastos" id="navGastos"><span class="nav-ico">💰</span><span class="farol" id="farol" hidden></span>Dinheiro</a>
   <a href="#voos"><span class="nav-ico">🧳</span>Reservas</a>
+  <a href="#documentos" aria-label="Documentos" title="Documentos"><span class="nav-ico">🪪</span>Docs</a>
   <a href="#checklist"><span class="nav-ico">✅</span>Checklist</a>
   <a href="#notas"><span class="nav-ico">📝</span>Notas</a>
   <a href="#faq"><span class="nav-ico">❓</span>FAQ e frases</a>
@@ -1348,11 +1350,11 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
 
   <section id="voos">
     <h2>Voos · Gol</h2>
-    <div class="sub-nav"><a href="#voos" class="atual">✈️ Voos</a><a href="#hospedagem">🏨 Hotel</a><a href="#seguros">🛡️ Seguro</a><a href="#documentos">🪪 Documentos</a><a href="#tickets">🎟️ Tickets</a><a href="#contatos">📞 Contatos</a></div>
+    <div class="sub-nav"><a href="#voos" class="atual">✈️ Voos</a><a href="#hospedagem">🏨 Hotel</a><a href="#seguros">🛡️ Seguro</a><a href="#tickets">🎟️ Tickets</a><a href="#contatos">📞 Contatos</a></div>
     <div class="grid2">
       <div class="card" id="bil-voo-ida">
         <strong>✈️ Ida · sáb, 26/12/2026</strong>
-        <table>
+        <table><tr class="doc-row"><th>Documento</th><td><button type="button" class="bil-lk doc-lk" data-alvo="bil-voo-ida" data-rot="🎫 cartões de embarque">🎫 cartões de embarque</button> <small class="doc-dica">abre o arquivo deste aparelho ou leva até o 📎 para guardar</small></td></tr>
           <tr><th>Voo</th><td>Gol 7794 · Econômica</td></tr>
           <tr><th>Saída</th><td>09:40 · Confins (CNF), Belo Horizonte</td></tr>
           <tr><th>Chegada</th><td>13:00 · Ezeiza (EZE), Buenos Aires</td></tr>
@@ -1361,7 +1363,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <div class="cemb" data-k="bil-voo-ida"><strong>🎫 Cartões de embarque <small>(só neste aparelho)</small></strong><div class="cemb-lista"></div><button type="button" class="cemb-add cemb-ex">🧪 Pôr um cartão de exemplo</button> <label class="cemb-add">📎 Guardar cartão de embarque<input type="file" accept="image/*,application/pdf" multiple hidden></label><small class="cemb-obs">Foto ou PDF de cada passageiro. Fica guardado só neste celular e nunca vai para o site: cada um guarda os seus no próprio aparelho. Na hora, o botão 🎫 do roteiro abre direto o cartão.</small></div></div>
       <div class="card" id="bil-voo-volta">
         <strong>🏠 Volta · sáb, 02/01/2027</strong>
-        <table>
+        <table><tr class="doc-row"><th>Documento</th><td><button type="button" class="bil-lk doc-lk" data-alvo="bil-voo-volta" data-rot="🎫 cartões de embarque">🎫 cartões de embarque</button> <small class="doc-dica">abre o arquivo deste aparelho ou leva até o 📎 para guardar</small></td></tr>
           <tr><th>Voo</th><td>Gol 7793 · Econômica</td></tr>
           <tr><th>Saída</th><td>14:00 · Ezeiza (EZE), Buenos Aires</td></tr>
           <tr><th>Chegada</th><td>17:15 · Confins (CNF), Belo Horizonte</td></tr>
@@ -1388,10 +1390,10 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
 
   <section id="hospedagem" class="sub">
     <h2>Hospedagem</h2>
-    <div class="sub-nav"><a href="#voos">✈️ Voos</a><a href="#hospedagem" class="atual">🏨 Hotel</a><a href="#seguros">🛡️ Seguro</a><a href="#documentos">🪪 Documentos</a><a href="#tickets">🎟️ Tickets</a><a href="#contatos">📞 Contatos</a></div>
-    <div class="card">
+    <div class="sub-nav"><a href="#voos">✈️ Voos</a><a href="#hospedagem" class="atual">🏨 Hotel</a><a href="#seguros">🛡️ Seguro</a><a href="#tickets">🎟️ Tickets</a><a href="#contatos">📞 Contatos</a></div>
+    <div class="card" id="bil-hotel">
       <strong>🏨 Ker San Telmo Hotel ★★★★</strong>
-      <table>
+      <table><tr class="doc-row"><th>Documento</th><td><button type="button" class="bil-lk doc-lk" data-alvo="bil-hotel" data-rot="📄 voucher do hotel">📄 voucher do hotel</button> <small class="doc-dica">abre o arquivo deste aparelho ou leva até o 📎 para guardar</small></td></tr>
         <tr><th>Endereço</th><td>Av. Paseo Colón, 455 · San Telmo · <a href="https://www.google.com/maps/search/?api=1&query=Ker+San+Telmo+Hotel+Av.+Paseo+Colon+455+Buenos+Aires" target="_blank" rel="noopener">ver mapa</a></td></tr>
         <tr><th>Check-in</th><td>sáb, 26/12/2026 · 14:00</td></tr>
         <tr><th>Check-out</th><td>sáb, 02/01/2027 · 10:00</td></tr>
@@ -1402,15 +1404,16 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
         <tr><th>Site</th><td><a href="https://kerhoteles.com.ar/san-telmo" target="_blank" rel="noopener">🌐 kerhoteles.com.ar/san-telmo</a></td></tr>
         <tr><th>Instagram</th><td><a href="https://www.instagram.com/kerhoteles/" target="_blank" rel="noopener">📷 @kerhoteles</a> <small>(perfil da rede Ker Hoteles, que inclui o San Telmo)</small></td></tr>
       </table>
+      <div class="cemb" data-k="bil-hotel"><strong>📄 Voucher do hotel <small>(só neste aparelho)</small></strong><div class="cemb-lista"></div><button type="button" class="cemb-add cemb-ex">🧪 Pôr um voucher de exemplo</button> <label class="cemb-add">📎 Guardar o voucher (foto ou PDF)<input type="file" accept="image/*,application/pdf" multiple hidden></label><small class="cemb-obs">O voucher da Decolar fica guardado só neste celular e nunca vai para o site. Mostre no check-in se pedirem.</small></div>
     </div>
   </section>
 
   <section id="seguros" class="sub">
     <h2>Seguros</h2>
-    <div class="sub-nav"><a href="#voos">✈️ Voos</a><a href="#hospedagem">🏨 Hotel</a><a href="#seguros" class="atual">🛡️ Seguro</a><a href="#documentos">🪪 Documentos</a><a href="#tickets">🎟️ Tickets</a><a href="#contatos">📞 Contatos</a></div>
-    <div class="card">
+    <div class="sub-nav"><a href="#voos">✈️ Voos</a><a href="#hospedagem">🏨 Hotel</a><a href="#seguros" class="atual">🛡️ Seguro</a><a href="#tickets">🎟️ Tickets</a><a href="#contatos">📞 Contatos</a></div>
+    <div class="card" id="bil-seguro">
       <strong>🛡️ Apólices · seguro viagem dos 3</strong>
-      <table>
+      <table><tr class="doc-row"><th>Documento</th><td><button type="button" class="bil-lk doc-lk" data-alvo="bil-seguro" data-rot="📄 bilhetes do seguro">📄 bilhetes do seguro</button> <small class="doc-dica">abre o arquivo deste aparelho ou leva até o 📎 para guardar</small></td></tr>
         <tr><th>Plano</th><td>MTA 120 · Exclusivo Argentina, Chile, Paraguai e Uruguai (cobre Colonia)</td></tr>
         <tr><th>Seguradora</th><td>My Travel Assist · EZZE Seguros · assistência HERO Corretora · comprado pela Real Seguro Viagem (pedido nº 2713755)</td></tr>
         <tr><th>Vigência</th><td>26/12/2026 a 02/01/2027 <span class="st-ok">✅ cobre a viagem inteira</span></td></tr>
@@ -1421,6 +1424,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
         <tr><th>Acionar</th><td><a href="https://wa.me/551150399010" target="_blank" rel="noopener">💬 WhatsApp +55 11 5039-9010</a> · <a href="https://app.seguroviagem.srv.br/seu/" target="_blank" rel="noopener">📱 Web App SEU</a> (ligação grátis pela internet; acesso pelo e-mail usado na compra)</td></tr>
               <tr><th>Pago</th><td>R$ 291,21 para os 3 (R$ 97,07 por pessoa) · ✅ confirmado · compra feita pela Wilisa</td></tr>
         </table>
+      <div class="cemb" data-k="bil-seguro"><strong>📄 Bilhetes do seguro em PDF <small>(só neste aparelho)</small></strong><div class="cemb-lista"></div><button type="button" class="cemb-add cemb-ex">🧪 Pôr um bilhete de exemplo</button> <label class="cemb-add">📎 Guardar os bilhetes (PDF)<input type="file" accept="image/*,application/pdf" multiple hidden></label><small class="cemb-obs">Os links 📄 bilhete acima precisam de internet; o PDF guardado aqui abre mesmo sem sinal, só neste celular.</small></div>
       <p class="obs">Mostrar o bilhete na imigração se pedirem. Em hospital ou clínica, informar o endereço de cobrança da seguradora: Av. Pres. Juscelino Kubitschek, 50, Vila Nova Conceição, São Paulo/SP, CEP 04543-000. Alterações e cancelamento só até 24h antes do início da vigência. <a href="https://i.nsure.us/8ykgtl4q" target="_blank" rel="noopener">Condições gerais</a>.</p>
     </div>
     <details class="card dobra"><summary><strong>📋 Principais coberturas (por pessoa)</strong></summary>
@@ -1449,27 +1453,13 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     </details>
   </section>
 
-  <section id="documentos" class="sub">
-    <h2>Documentos dos viajantes</h2>
-    <div class="sub-nav"><a href="#voos">✈️ Voos</a><a href="#hospedagem">🏨 Hotel</a><a href="#seguros">🛡️ Seguro</a><a href="#documentos" class="atual">🪪 Documentos</a><a href="#tickets">🎟️ Tickets</a><a href="#contatos">📞 Contatos</a></div>
-    <div class="card">
-      <strong>🪪 Passaportes</strong>
-      <table>
-        <tr><th>Viajante</th><th>Passaporte</th><th>Emissão</th><th>Validade</th></tr>
-        <tr><td>Gilberto</td><td class="cod">GL•••245</td><td>07/05/2025</td><td>06/05/2035 <span class="st-ok">✅</span></td></tr>
-        <tr><td>Wilisa</td><td class="cod">GL•••246</td><td>07/05/2025</td><td>06/05/2035 <span class="st-ok">✅</span></td></tr>
-        <tr><td>Ana Letícia</td><td class="cod">GI•••519</td><td>19/01/2024</td><td>18/01/2034 <span class="st-ok">✅</span></td></tr>
-      </table>
-      <p class="obs">Os três: passaporte brasileiro comum, emitido pela Polícia Federal em Minas Gerais, válido muito além da viagem (26/12 a 02/01). Para Argentina e Uruguai, o RG com menos de 10 anos também vale, mas é melhor viajar com o passaporte. As imagens completas ficam no celular de cada um, em lugar seguro; aqui só o essencial, com o número parcial para não expor o documento na internet.</p> <div class="cemb" data-k="doc-passaportes"><strong>🪪 Imagens dos passaportes <small>(só neste aparelho)</small></strong><div class="cemb-lista"></div><label class="cemb-add">📎 Guardar imagem ou PDF do passaporte<input type="file" accept="image/*,application/pdf" multiple hidden></label><small class="cemb-obs">Ficam guardadas só neste celular (como os cartões de embarque) e nunca vão para o site nem para a internet: quem abrir o link não vê. Cada um guarda o seu no próprio aparelho, ou um celular guarda os três. Na migração, é só abrir aqui.</small></div>
-    </div>
-  </section>
 
   <section id="tickets" class="sub">
     <h2>Tickets e reservas</h2>
-    <div class="sub-nav"><a href="#voos">✈️ Voos</a><a href="#hospedagem">🏨 Hotel</a><a href="#seguros">🛡️ Seguro</a><a href="#documentos">🪪 Documentos</a><a href="#tickets" class="atual">🎟️ Tickets</a><a href="#contatos">📞 Contatos</a></div>
+    <div class="sub-nav"><a href="#voos">✈️ Voos</a><a href="#hospedagem">🏨 Hotel</a><a href="#seguros">🛡️ Seguro</a><a href="#tickets" class="atual">🎟️ Tickets</a><a href="#contatos">📞 Contatos</a></div>
     <div class="card" id="bil-buquebus">
       <strong>🚢 Buquebus · seg, 28/12/2026 · Buenos Aires ⇄ Colonia</strong>
-      <table>
+      <table><tr class="doc-row"><th>Documento</th><td><button type="button" class="bil-lk doc-lk" data-alvo="bil-buquebus" data-rot="🎫 cartões de embarque">🎫 cartões de embarque</button> <small class="doc-dica">abre o arquivo deste aparelho ou leva até o 📎 para guardar</small></td></tr>
         <tr><th>Reserva (web check-in)</th><td class="cod">B2602024044</td></tr>
         <tr><th>e-ticket</th><td class="cod">BB2600871280</td></tr>
         <tr><th>Ida</th><td>08:30 Puerto Madero → 09:45 Puerto de Colonia del Sacramento</td></tr>
@@ -1485,12 +1475,12 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       </table>
       <p class="obs">Fazer o web check-in 24h antes da saída em www.buquebus.com.</p>
     <div class="cemb" data-k="bil-buquebus"><strong>🎫 Cartões de embarque <small>(só neste aparelho)</small></strong><div class="cemb-lista"></div><button type="button" class="cemb-add cemb-ex">🧪 Pôr um cartão de exemplo</button> <label class="cemb-add">📎 Guardar cartão de embarque<input type="file" accept="image/*,application/pdf" multiple hidden></label><small class="cemb-obs">Foto ou PDF de cada passageiro. Fica guardado só neste celular e nunca vai para o site: cada um guarda os seus no próprio aparelho. Na hora, o botão 🎫 do roteiro abre direto o cartão.</small></div></div>
-    <div class="card" id="bil-transfer"> <strong>🚐 Transfer Ezeiza ⇄ hotel · Airports Taxi Transfers</strong> <table> <tr><th>Reserva</th><td class="cod">GG3743453831</td></tr> <tr><th>Fornecedor</th><td>Mytransfers · ref. <span class="cod">2708877</span> (ida) e <span class="cod">2708878</span> (volta)</td></tr> <tr><th>Ida</th><td>sáb, 26/12/2026 · chegada às 13:00 em Ezeiza → Ker San Telmo (Av. Paseo Colón 455)<br><small>⚠️ o voucher saiu com voo Gol 7797; o nosso é o <b>Gol 7794</b> · correção pedida em 13/12/2026, 09:15 · ⏳ aguardando confirmação</small></td></tr> <tr><th>Volta</th><td>sáb, 02/01/2027 · <b>busca às 10:30</b> no Ker San Telmo → Ezeiza (voo das 14:00)</td></tr> <tr><th>Veículo</th><td>Minivan (MPV) para 4 · 3 passageiros</td></tr> <tr><th>Pago</th><td>R$ 461,23 em 13/12/2026 (Apple Pay)</td></tr> <tr><th>Encontro em Ezeiza</th><td>Eles chamam antes pelo WhatsApp. Depois da migração e das malas, mandar mensagem: o motorista espera <b>dentro do aeroporto, no desembarque internacional, com uma placa com o sobrenome GOMES</b>. Sem contato, ele espera 30 min a partir do pouso previsto; a reserva inclui 60 min de espera a partir do pouso real (se a migração atrasar, avisar no número de emergência para estender).</td></tr> <tr><th>Emergência</th><td><a href="https://wa.me/34911880435" target="_blank" rel="noopener">💬 WhatsApp +34 911 880 435</a> (só texto) · <a class="tel" href="tel:+18449561190">📞 +1 844 956 1190</a> · central <a class="tel" href="tel:+442030629503">📞 +44 20 3062 9503</a> (não sair do lugar sem falar com eles)</td></tr> </table> <p class="obs">Celular ligado na hora da busca. Na volta, o motorista espera 10 min no hotel. Alterar ou cancelar: “My Booking” no site da Airports Taxi Transfers.</p> <div class="cemb" data-k="bil-transfer"><strong>🎫 Voucher <small>(só neste aparelho)</small></strong><div class="cemb-lista"></div><button type="button" class="cemb-add cemb-ex">🧪 Pôr um voucher de exemplo</button> <label class="cemb-add">📎 Guardar o voucher (PDF)<input type="file" accept="image/*,application/pdf" multiple hidden></label><small class="cemb-obs">O PDF do voucher fica guardado só neste celular e nunca vai para o site. Na hora, o botão 🎫 do roteiro abre direto aqui.</small></div></div> <details class="card dobra"><summary><strong>🍽️ Reservas de restaurantes e bares (roteiro oficial)</strong></summary><table><tr><th>Lugar</th><th>Dia</th><th>Como</th><th>Quando</th></tr><tr><td>La Alacena</td><td data-rot="Dia">26</td><td data-rot="Como"><a href="https://www.google.com/maps/search/?api=1&amp;query=La%20Alacena%20Trattoria%2C%20Gasc%C3%B3n%201401%2C%20Palermo%2C%20Buenos%20Aires%2C%20Argentina" target="_blank" rel="noopener">📍 mapa</a> · conferir se aceita reserva para o almoço (pelo Maps ou pelo Instagram da casa)</td><td data-rot="Quando">já</td></tr><tr><td>De Los Cojones Bar</td><td data-rot="Dia">26</td><td data-rot="Como"><a href="https://www.instagram.com/deloscojonesbar/" target="_blank" rel="noopener">📷 @deloscojonesbar</a> · <a href="https://wa.me/5491130032788" target="_blank" rel="noopener">💬 WhatsApp</a> · pedir mesa para 3 na noite de show</td><td data-rot="Quando">já</td></tr><tr><td>Villegas Restó</td><td data-rot="Dia">27</td><td data-rot="Como"><a href="https://villegasresto.com.ar" target="_blank" rel="noopener">🌐 site</a> · <a class="tel" href="tel:+541143430108">📞 4343-0108</a></td><td data-rot="Quando">já</td></tr><tr><td>Salón 1923</td><td data-rot="Dia">27</td><td data-rot="Como"><a href="https://cocktails.salon1923.com" target="_blank" rel="noopener">🌐 site</a> · <a href="https://wa.me/5491156569859" target="_blank" rel="noopener">💬 WhatsApp</a> · turno 19:00/19:30</td><td data-rot="Quando">já</td></tr><tr><td>Charco Bistró</td><td data-rot="Dia">28</td><td data-rot="Como"><a class="tel" href="tel:+59845235000">📞 +598 4523-5000</a></td><td data-rot="Quando">semana anterior</td></tr><tr><td>Dante Bar</td><td data-rot="Dia">28</td><td data-rot="Como"><a href="https://wa.me/5491125168222" target="_blank" rel="noopener">💬 WhatsApp +54 9 11 2516-8222</a></td><td data-rot="Quando">semana anterior</td></tr><tr><td>Florería Atlántico</td><td data-rot="Dia">29</td><td data-rot="Como"><a href="http://www.floreriaatlantico.com.ar" target="_blank" rel="noopener">🌐 site</a> (abre semanas antes) · <a href="https://wa.me/5491164882199" target="_blank" rel="noopener">💬 WhatsApp</a> · <a href="mailto:reservas@floreriaatlantico.com.ar">✉️ e-mail</a></td><td data-rot="Quando">já</td></tr><tr><td>El Preferido</td><td data-rot="Dia">30</td><td data-rot="Como"><a class="tel" href="tel:+541147746585">📞 +54 11 4774-6585</a> · <a href="https://www.instagram.com/elpreferidodepalermo/" target="_blank" rel="noopener">📷 @elpreferidodepalermo</a></td><td data-rot="Quando">já</td></tr><tr><td>Uptown</td><td data-rot="Dia">30</td><td data-rot="Como"><a href="http://www.uptownba.com/" target="_blank" rel="noopener">📅 site (mesa para jantar)</a> · <a href="https://www.instagram.com/uptown.ba/" target="_blank" rel="noopener">📷 @uptown.ba</a></td><td data-rot="Quando">já</td></tr><tr><td>Réveillon pago (opcional)</td><td data-rot="Dia">31</td><td data-rot="Como">Bulles (US$ 270/pessoa, notas da Wilisa) · Crystal Bar do Alvear Icon <a class="tel" href="tel:+541141140900">📞 4114-0900</a> · Salón 1923 <a class="tel" href="tel:+541137798847">📞 3779-8847</a> · Visit Sky Bar <a class="tel" href="tel:+541143160800">📞 4316-0800</a></td><td data-rot="Quando">já, se quiserem</td></tr><tr><td>Croque Madame, La Biela, El Federal, Kentucky</td><td data-rot="Dia">31</td><td data-rot="Como">confirmar abertura: <a href="https://www.google.com/maps/search/?api=1&amp;query=Croque%20Madame%2C%20Museo%20de%20Arte%20Decorativo%2C%20Buenos%20Aires" target="_blank" rel="noopener">📍 Croque Madame</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=La%20Biela%2C%20Av.%20Quintana%20596%2C%20Buenos%20Aires" target="_blank" rel="noopener">📍 La Biela</a> · <a href="https://www.instagram.com/bar_el_federal/" target="_blank" rel="noopener">📷 El Federal</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Pizzer%C3%ADa%20Kentucky%2C%20San%20Telmo%2C%20Buenos%20Aires" target="_blank" rel="noopener">📍 Kentucky</a></td><td data-rot="Quando">na véspera</td></tr><tr><td>Ciro</td><td data-rot="Dia">01</td><td data-rot="Como">não reserva (ordem de chegada) · <a href="https://www.instagram.com/ciro.gastronomia/" target="_blank" rel="noopener">📷 @ciro.gastronomia</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Ciro%2C%20Pierina%20Dealessi%201350%2C%20Puerto%20Madero%2C%20Buenos%20Aires" target="_blank" rel="noopener">📍 mapa</a></td><td data-rot="Quando">na véspera</td></tr></table><p class="obs">Situação de cada reserva na Checklist.</p></details>
+    <div class="card" id="bil-transfer"> <strong>🚐 Transfer Ezeiza ⇄ hotel · Airports Taxi Transfers</strong> <table><tr class="doc-row"><th>Documento</th><td><button type="button" class="bil-lk doc-lk" data-alvo="bil-transfer" data-rot="🎫 voucher do transfer">🎫 voucher do transfer</button> <small class="doc-dica">abre o arquivo deste aparelho ou leva até o 📎 para guardar</small></td></tr> <tr><th>Reserva</th><td class="cod">GG3743453831</td></tr> <tr><th>Fornecedor</th><td>Mytransfers · ref. <span class="cod">2708877</span> (ida) e <span class="cod">2708878</span> (volta)</td></tr> <tr><th>Ida</th><td>sáb, 26/12/2026 · chegada às 13:00 em Ezeiza → Ker San Telmo (Av. Paseo Colón 455)<br><small>⚠️ o voucher saiu com voo Gol 7797; o nosso é o <b>Gol 7794</b> · correção pedida em 13/12/2026, 09:15 · ⏳ aguardando confirmação</small></td></tr> <tr><th>Volta</th><td>sáb, 02/01/2027 · <b>busca às 10:30</b> no Ker San Telmo → Ezeiza (voo das 14:00)</td></tr> <tr><th>Veículo</th><td>Minivan (MPV) para 4 · 3 passageiros</td></tr> <tr><th>Pago</th><td>R$ 461,23 em 13/12/2026 (Apple Pay)</td></tr> <tr><th>Encontro em Ezeiza</th><td>Eles chamam antes pelo WhatsApp. Depois da migração e das malas, mandar mensagem: o motorista espera <b>dentro do aeroporto, no desembarque internacional, com uma placa com o sobrenome GOMES</b>. Sem contato, ele espera 30 min a partir do pouso previsto; a reserva inclui 60 min de espera a partir do pouso real (se a migração atrasar, avisar no número de emergência para estender).</td></tr> <tr><th>Emergência</th><td><a href="https://wa.me/34911880435" target="_blank" rel="noopener">💬 WhatsApp +34 911 880 435</a> (só texto) · <a class="tel" href="tel:+18449561190">📞 +1 844 956 1190</a> · central <a class="tel" href="tel:+442030629503">📞 +44 20 3062 9503</a> (não sair do lugar sem falar com eles)</td></tr> </table> <p class="obs">Celular ligado na hora da busca. Na volta, o motorista espera 10 min no hotel. Alterar ou cancelar: “My Booking” no site da Airports Taxi Transfers.</p> <div class="cemb" data-k="bil-transfer"><strong>🎫 Voucher <small>(só neste aparelho)</small></strong><div class="cemb-lista"></div><button type="button" class="cemb-add cemb-ex">🧪 Pôr um voucher de exemplo</button> <label class="cemb-add">📎 Guardar o voucher (PDF)<input type="file" accept="image/*,application/pdf" multiple hidden></label><small class="cemb-obs">O PDF do voucher fica guardado só neste celular e nunca vai para o site. Na hora, o botão 🎫 do roteiro abre direto aqui.</small></div></div> <details class="card dobra"><summary><strong>🍽️ Reservas de restaurantes e bares (roteiro oficial)</strong></summary><table><tr><th>Lugar</th><th>Dia</th><th>Como</th><th>Quando</th></tr><tr><td>La Alacena</td><td data-rot="Dia">26</td><td data-rot="Como"><a href="https://www.google.com/maps/search/?api=1&amp;query=La%20Alacena%20Trattoria%2C%20Gasc%C3%B3n%201401%2C%20Palermo%2C%20Buenos%20Aires%2C%20Argentina" target="_blank" rel="noopener">📍 mapa</a> · conferir se aceita reserva para o almoço (pelo Maps ou pelo Instagram da casa)</td><td data-rot="Quando">já</td></tr><tr><td>De Los Cojones Bar</td><td data-rot="Dia">26</td><td data-rot="Como"><a href="https://www.instagram.com/deloscojonesbar/" target="_blank" rel="noopener">📷 @deloscojonesbar</a> · <a href="https://wa.me/5491130032788" target="_blank" rel="noopener">💬 WhatsApp</a> · pedir mesa para 3 na noite de show</td><td data-rot="Quando">já</td></tr><tr><td>Villegas Restó</td><td data-rot="Dia">27</td><td data-rot="Como"><a href="https://villegasresto.com.ar" target="_blank" rel="noopener">🌐 site</a> · <a class="tel" href="tel:+541143430108">📞 4343-0108</a></td><td data-rot="Quando">já</td></tr><tr><td>Salón 1923</td><td data-rot="Dia">27</td><td data-rot="Como"><a href="https://cocktails.salon1923.com" target="_blank" rel="noopener">🌐 site</a> · <a href="https://wa.me/5491156569859" target="_blank" rel="noopener">💬 WhatsApp</a> · turno 19:00/19:30</td><td data-rot="Quando">já</td></tr><tr><td>Charco Bistró</td><td data-rot="Dia">28</td><td data-rot="Como"><a class="tel" href="tel:+59845235000">📞 +598 4523-5000</a></td><td data-rot="Quando">semana anterior</td></tr><tr><td>Dante Bar</td><td data-rot="Dia">28</td><td data-rot="Como"><a href="https://wa.me/5491125168222" target="_blank" rel="noopener">💬 WhatsApp +54 9 11 2516-8222</a></td><td data-rot="Quando">semana anterior</td></tr><tr><td>Florería Atlántico</td><td data-rot="Dia">29</td><td data-rot="Como"><a href="http://www.floreriaatlantico.com.ar" target="_blank" rel="noopener">🌐 site</a> (abre semanas antes) · <a href="https://wa.me/5491164882199" target="_blank" rel="noopener">💬 WhatsApp</a> · <a href="mailto:reservas@floreriaatlantico.com.ar">✉️ e-mail</a></td><td data-rot="Quando">já</td></tr><tr><td>El Preferido</td><td data-rot="Dia">30</td><td data-rot="Como"><a class="tel" href="tel:+541147746585">📞 +54 11 4774-6585</a> · <a href="https://www.instagram.com/elpreferidodepalermo/" target="_blank" rel="noopener">📷 @elpreferidodepalermo</a></td><td data-rot="Quando">já</td></tr><tr><td>Uptown</td><td data-rot="Dia">30</td><td data-rot="Como"><a href="http://www.uptownba.com/" target="_blank" rel="noopener">📅 site (mesa para jantar)</a> · <a href="https://www.instagram.com/uptown.ba/" target="_blank" rel="noopener">📷 @uptown.ba</a></td><td data-rot="Quando">já</td></tr><tr><td>Réveillon pago (opcional)</td><td data-rot="Dia">31</td><td data-rot="Como">Bulles (US$ 270/pessoa, notas da Wilisa) · Crystal Bar do Alvear Icon <a class="tel" href="tel:+541141140900">📞 4114-0900</a> · Salón 1923 <a class="tel" href="tel:+541137798847">📞 3779-8847</a> · Visit Sky Bar <a class="tel" href="tel:+541143160800">📞 4316-0800</a></td><td data-rot="Quando">já, se quiserem</td></tr><tr><td>Croque Madame, La Biela, El Federal, Kentucky</td><td data-rot="Dia">31</td><td data-rot="Como">confirmar abertura: <a href="https://www.google.com/maps/search/?api=1&amp;query=Croque%20Madame%2C%20Museo%20de%20Arte%20Decorativo%2C%20Buenos%20Aires" target="_blank" rel="noopener">📍 Croque Madame</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=La%20Biela%2C%20Av.%20Quintana%20596%2C%20Buenos%20Aires" target="_blank" rel="noopener">📍 La Biela</a> · <a href="https://www.instagram.com/bar_el_federal/" target="_blank" rel="noopener">📷 El Federal</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Pizzer%C3%ADa%20Kentucky%2C%20San%20Telmo%2C%20Buenos%20Aires" target="_blank" rel="noopener">📍 Kentucky</a></td><td data-rot="Quando">na véspera</td></tr><tr><td>Ciro</td><td data-rot="Dia">01</td><td data-rot="Como">não reserva (ordem de chegada) · <a href="https://www.instagram.com/ciro.gastronomia/" target="_blank" rel="noopener">📷 @ciro.gastronomia</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Ciro%2C%20Pierina%20Dealessi%201350%2C%20Puerto%20Madero%2C%20Buenos%20Aires" target="_blank" rel="noopener">📍 mapa</a></td><td data-rot="Quando">na véspera</td></tr></table><p class="obs">Situação de cada reserva na Checklist.</p></details>
   </section>
 
   <section id="contatos" class="sub">
     <h2>Contatos úteis</h2>
-    <div class="sub-nav"><a href="#voos">✈️ Voos</a><a href="#hospedagem">🏨 Hotel</a><a href="#seguros">🛡️ Seguro</a><a href="#documentos">🪪 Documentos</a><a href="#tickets">🎟️ Tickets</a><a href="#contatos" class="atual">📞 Contatos</a></div>
+    <div class="sub-nav"><a href="#voos">✈️ Voos</a><a href="#hospedagem">🏨 Hotel</a><a href="#seguros">🛡️ Seguro</a><a href="#tickets">🎟️ Tickets</a><a href="#contatos" class="atual">📞 Contatos</a></div>
     <div class="card">
       <table>
         <tr><th>Tipo</th><th>Nome</th><th>Telefone / info</th></tr>
@@ -1506,6 +1496,20 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
         <tr><td>Emergência 🇺🇾</td><td>Uruguai (Colonia, dia 28)</td><td><a class="tel" href="tel:911">🚨 911 polícia, ambulância e bombeiros</a></td></tr>
       </table>
       <p class="obs">📱 Toque no número para ligar. Os números já estão no formato internacional (+ código do país), que funciona com o celular brasileiro em roaming tanto na Argentina quanto no Uruguai; os de emergência (911, 107, 100) são discados direto. Ligações em roaming podem ser caras: quando houver Wi-Fi, prefira o WhatsApp.</p>
+    </div>
+  </section>
+
+  <section id="documentos">
+    <h2>Documentos dos viajantes</h2>
+    <div class="card">
+      <strong>🪪 Passaportes</strong>
+      <table>
+        <tr><th>Viajante</th><th>Passaporte</th><th>Emissão</th><th>Validade</th></tr>
+        <tr><td>Gilberto</td><td class="cod">GL•••245</td><td>07/05/2025</td><td>06/05/2035 <span class="st-ok">✅</span></td></tr>
+        <tr><td>Wilisa</td><td class="cod">GL•••246</td><td>07/05/2025</td><td>06/05/2035 <span class="st-ok">✅</span></td></tr>
+        <tr><td>Ana Letícia</td><td class="cod">GI•••519</td><td>19/01/2024</td><td>18/01/2034 <span class="st-ok">✅</span></td></tr>
+      </table>
+      <p class="obs">Os três: passaporte brasileiro comum, emitido pela Polícia Federal em Minas Gerais, válido muito além da viagem (26/12 a 02/01). Para Argentina e Uruguai, o RG com menos de 10 anos também vale, mas é melhor viajar com o passaporte. As imagens completas ficam no celular de cada um, em lugar seguro; aqui só o essencial, com o número parcial para não expor o documento na internet.</p> <div class="cemb" data-k="doc-passaportes"><strong>🪪 Imagens dos passaportes <small>(só neste aparelho)</small></strong><div class="cemb-lista"></div><label class="cemb-add">📎 Guardar imagem ou PDF do passaporte<input type="file" accept="image/*,application/pdf" multiple hidden></label><small class="cemb-obs">Ficam guardadas só neste celular (como os cartões de embarque) e nunca vão para o site nem para a internet: quem abrir o link não vê. Cada um guarda o seu no próprio aparelho, ou um celular guarda os três. Na migração, é só abrir aqui.</small></div>
     </div>
   </section>
 
@@ -1626,7 +1630,8 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     <h3 class="faq-g">🧳 Reservas e documentos</h3>
     <details class="card dobra faq-it"><summary><strong>✈️ Onde estão voos, hotel e seguro?</strong></summary><p>Na aba <b>🧳 Reservas</b>, pelos botões do alto: <b>✈️ Voos</b> (horários e localizadores), <b>🏨 Hotel</b> (endereço, check-in, check-out e café da manhã), <b>🛡️ Seguro</b> (coberturas e o WhatsApp da assistência), <b>🪪 Documentos</b>, <b>🎟️ Tickets</b> (Buquebus, transfer e reservas de restaurantes) e <b>📞 Contatos</b>.</p></details>
     <details class="card dobra faq-it"><summary><strong>🎫 Onde estão os cartões de embarque e o voucher do transfer?</strong></summary><p>No roteiro, cada embarque tem o botão <b>🎫</b>, que abre direto o card certo em Tickets ou Voos. Lá, <b>📎 Guardar</b> salva a foto ou o PDF do cartão de embarque ou do voucher <b>só neste celular</b>: não vai para o site, e cada um guarda os seus.</p></details>
-    <details class="card dobra faq-it"><summary><strong>🪪 E os passaportes?</strong></summary><p>Em Reservas › <b>🪪 Documentos</b> ficam validade e número parcial. As imagens completas vocês guardam em <b>📎 Guardar imagem ou PDF do passaporte</b>: ficam só no aparelho e aparecem ali na hora da migração.</p></details>
+    <details class="card dobra faq-it"><summary><strong>📄 Onde abro o voucher ou o bilhete de cada reserva?</strong></summary><p>Em cada reserva (voos, hotel, seguro, Buquebus, transfer) a primeira linha é <b>Documento</b>. Se o arquivo já está guardado neste aparelho, o botão vira <b>📂 abrir…</b> e mostra na hora, mesmo sem internet. Se ainda não está, ele leva até o <b>📎 Guardar</b> logo abaixo: foto ou PDF, que fica só neste celular e nunca vai para o site. Cada pessoa guarda no próprio aparelho.</p></details>
+    <details class="card dobra faq-it"><summary><strong>🪪 E os passaportes?</strong></summary><p>Na aba <b>🪪 Docs</b> ficam validade e número parcial. As imagens completas vocês guardam em <b>📎 Guardar imagem ou PDF do passaporte</b>: ficam só no aparelho e aparecem ali na hora da migração.</p></details>
     <details class="card dobra faq-it"><summary><strong>🙈 Por que alguns códigos aparecem embaçados?</strong></summary><p>É a proteção para usar o celular em público: códigos de reserva, e-tickets e passaportes ficam embaçados, e um toque mostra por 10 segundos. Liga e desliga em ⚙️ Configurações › 🔒 Privacidade (“Esconder códigos”). Lá também dá para esconder os valores em dinheiro.</p></details>
     <details class="card dobra faq-it"><summary><strong>🚐 Como funciona o transfer no aeroporto?</strong></summary><p>Em Reservas › 🎟️ Tickets › <b>🚐 Transfer</b>: no dia 26, depois da migração, o motorista espera no desembarque internacional com a placa <b>GOMES</b>; no dia 02/01 ele busca no hotel às 10:30. O card tem o WhatsApp de emergência da empresa.</p></details>
     <details class="card dobra faq-it"><summary><strong>📞 Para quem ligo se der problema?</strong></summary><p>Em Reservas › <b>📞 Contatos</b>: hotel, transfer, Decolar, Buquebus, seguro viagem e Consulado do Brasil, com telefone ou WhatsApp que abre com um toque.</p></details>
@@ -1693,7 +1698,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
         <button type="button" data-modo="essencial">⭐ Só o essencial</button>
         <span class="cfg-perso" id="cfgPerso">✏️ personalizado</span>
       </div>
-      <p class="obs">⭐ Essencial: o Roteiro (sempre visível) e os documentos da viagem (Reservas). Abaixo, só o que pesa na tela ou é mais reservado; o que está dentro de um item desligado some junto. Vale para este aparelho; nada é apagado.</p>
+      <p class="obs">⭐ Essencial: o Roteiro (sempre visível) e os documentos da viagem (Reservas e 🪪 Documentos). Abaixo, só o que pesa na tela ou é mais reservado; o que está dentro de um item desligado some junto. Vale para este aparelho; nada é apagado.</p>
       <div class="cfg-barra"><span id="cfgConta"></span></div>
       <div id="cfgArvore"></div>
     </div>
@@ -3134,7 +3139,8 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       S('ondeir', '🍽️ Comer e sair', [K('ondeir', '🍽️ Restaurantes e bares', '🍽️ Quadro de restaurantes com mapas')]),
       S('gastos', '💳 Gastos', [K('gastos', '👛 Controle de saldos', '👛 Saldos'), K('gastos', '🧾 Lançamentos'), K('gastos', '📅 Gastos por dia'), K('gastos', '🗂️ Gastos por categoria'), K('gastos', '🛍️ Compras', '🛍️ Compras'), K('gastos', '💱 Cotação', '💱 Cotação e conversor')]),
       S('orcamento', '💰 Orçamento'),
-      C('🧳 Reservas', null, { chave: 'reservas', sec: true, virtual: true, ess: true, filhos: [rep('oc-cemb', '🎫 Cartões de embarque guardados no aparelho'), S('seguros', '🛡️ Seguro', [K('seguros', '📋 Principais coberturas', '📋 Coberturas do seguro')]), S('documentos', '🪪 Documentos (passaportes)'), K('tickets', '🍽️ Reservas de restaurantes', '🍽️ Reservas de restaurantes'), S('contatos', '📞 Contatos')] }),
+      C('🧳 Reservas', null, { chave: 'reservas', sec: true, virtual: true, ess: true, filhos: [rep('oc-cemb', '🎫 Cartões de embarque guardados no aparelho'), S('seguros', '🛡️ Seguro', [K('seguros', '📋 Principais coberturas', '📋 Coberturas do seguro')]), K('tickets', '🍽️ Reservas de restaurantes', '🍽️ Reservas de restaurantes'), S('contatos', '📞 Contatos')] }),
+      S('documentos', '🪪 Documentos (passaportes)', [], { ess: true }),
       S('checklist', '✅ Checklist', [K('checklist', '✅ Já feito', '✅ Já feito')]),
       S('faq', '❓ FAQ · como usar a agenda'), S('frases', '🗣️ Frases e tradutor'),
       S('notas', '📝 Notas', [K('notas', '🚇 Metrô', '🚇 Guia do metrô'), K('notas', '🚗 Uber', '🚗 Guia do Uber'), K('notas', '🇺🇾 Colonia', '🇺🇾 Guia de Colonia'), K('notas', '💱 Estratégia', '💱 Estratégia de câmbio')])
@@ -3150,7 +3156,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       R.className = R.className.replace(/\boc-[\w-]+/g, '').trim();
       (function andar(l, herd) { l.forEach(function (n) { var o = herd || !!off[n.chave]; if (n.el && o) n.el.classList.add('cfg-off'); if (n.classe && o) R.classList.add(n.classe); andar(n.filhos, o); }); })(ARV, false);
       // Reservas desligado = as seções do grupo; o grupo Clima leva junto o tempo nos dias
-      if (off['reservas']) ['voos', 'hospedagem', 'seguros', 'documentos', 'tickets', 'contatos'].forEach(function (id) { var e = document.getElementById(id); if (e) e.classList.add('cfg-off'); });
+      if (off['reservas']) ['voos', 'hospedagem', 'seguros', 'tickets', 'contatos'].forEach(function (id) { var e = document.getElementById(id); if (e) e.classList.add('cfg-off'); });
       Object.keys(DEP).forEach(function (k) { if (off[DEP[k]]) R.classList.add(k.slice(4)); });
       document.querySelectorAll('nav a[href^="#"]').forEach(function (a) {
         var s0 = document.querySelector(a.getAttribute('href')); if (!s0 || s0.id === 'config') return;
@@ -3314,7 +3320,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
           c.innerHTML.split(/<br\s*\/?>/i).forEach(function (h) { var t = document.createElement('div'); t.innerHTML = h; var tx = limpa(t.textContent); if (tx.length > 3) u.push({ dia: k, ori: '📒 Roteiro · ' + dl + ' · ' + nome, txt: tx, ref: 'l:' + k + ':' + pi + ':' + tx.replace(/[^\wÀ-ú ]/g, '').trim().slice(0, 30) }); });
         });
       });
-      [['voos', '📒 Reservas · Voos'], ['hospedagem', '📒 Reservas · Hotel'], ['seguros', '📒 Reservas · Seguro'], ['documentos', '📒 Reservas · Documentos'], ['tickets', '📒 Reservas · Tickets'], ['contatos', '📒 Reservas · Contatos']].forEach(function (x) {
+      [['voos', '📒 Reservas · Voos'], ['hospedagem', '📒 Reservas · Hotel'], ['seguros', '📒 Reservas · Seguro'], ['documentos', '🪪 Documentos'], ['tickets', '📒 Reservas · Tickets'], ['contatos', '📒 Reservas · Contatos']].forEach(function (x) {
         var sec = document.getElementById(x[0]); if (!sec) return;
         sec.querySelectorAll(':scope > .card, :scope > .grid2 > .card, :scope > details.dobra').forEach(function (c, ci) {
           var tt = c.querySelector('strong, h3, summary'), titulo = tt ? limpa(tt.textContent) : (x[0] === 'voos' ? 'Reserva, check-in e bagagem' : x[0] === 'contatos' ? 'Contatos' : '');
@@ -3997,7 +4003,7 @@ document.addEventListener('click', function (e) {
           return '<div class="cemb-it" data-id="' + x.id + '"><span>' + (/pdf/.test(x.tipo) ? '📄 ' : '🖼️ ') + esc(x.nome) + '</span><button type="button" data-a="ver">👁️ abrir</button><button type="button" data-a="apaga">🗑️</button></div>';
         }).join('') : '<small class="cemb-obs" style="margin:0">Nenhum cartão guardado neste aparelho ainda.</small>';
       });
-      document.querySelectorAll('.bil-lk').forEach(function (b) { var n = CNT[b.dataset.alvo] || 0; b.textContent = n ? '🎫 cartão de embarque' : '🎫 bilhetes'; });
+      document.querySelectorAll('.bil-lk:not(.doc-lk)').forEach(function (b) { var n = CNT[b.dataset.alvo] || 0; b.textContent = n ? '🎫 cartão de embarque' : '🎫 bilhetes'; });
     });
   }
   function guardar(k, files) {
@@ -4034,6 +4040,8 @@ document.addEventListener('click', function (e) {
   var EX = { 'bil-voo-ida': ['VOO DE IDA', '7794', 'CNF', 'Belo Horizonte', 'EZE', 'Buenos Aires', '26 DEZ 2026', '09:40', '08:50'],
              'bil-voo-volta': ['VOO DE VOLTA', '7793', 'EZE', 'Buenos Aires', 'CNF', 'Belo Horizonte', '02 JAN 2027', '14:00', '13:10'],
              'bil-buquebus': ['BARCO', 'Ida e volta', 'BUE', 'Puerto Madero', 'COL', 'Colonia', '28 DEZ 2026', '08:30', '07:45'],
+             'bil-hotel': ['HOTEL', 'Ker San Telmo', 'IN', 'Check-in', 'OUT', 'Check-out', '26 DEZ 2026', '14:00', '10:00'],
+             'bil-seguro': ['SEGURO', 'MTA 120', 'BR', 'Brasil', 'AR/UY', 'Argentina e Uruguai', '26 DEZ 2026', '—', '—'],
              'bil-transfer': ['TRANSFER', 'Ida e volta', 'EZE', 'Ezeiza', 'HTL', 'Ker San Telmo', '26 DEZ 2026', '13:00', '10:30'] };
   function exemplo(k, cb) {
     var e = EX[k] || EX['bil-voo-ida'], c = document.createElement('canvas'), W = 720, H = 1180; c.width = W; c.height = H;
@@ -4215,6 +4223,13 @@ document.addEventListener('click', function (e) {
   if (!f || e.target.closest('a')) return;
   f.classList.toggle('av-foto-g');
 });
+</script>
+<script>
+// 📄 linha Documento: marca as reservas que já têm arquivo guardado neste aparelho
+(function () {
+  function marcar() { if (!window.cembTem) return; document.querySelectorAll('.doc-row .bil-lk').forEach(function (b) { var t = window.cembTem(b.dataset.alvo); b.closest('.doc-row').classList.toggle('doc-tem', t); b.textContent = t ? '📂 abrir ' + b.dataset.rot.replace(/^\S+\s/, '') : b.dataset.rot; }); }
+  setTimeout(marcar, 800); setInterval(marcar, 3000);
+})();
 </script>
 </body>
 </html>
