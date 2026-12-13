@@ -365,6 +365,10 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
   html.oc-avulsos .versoes .v-av, html.oc-avulsos #avulsos { display: none !important; }
   html.oc-avulsos #roteiro.av-on .dia, html.oc-avulsos #roteiro.av-on #abasDias { display: block !important; }
   .doc-row .bil-lk { font-weight: 700; } .doc-row.doc-tem .doc-dica { display: none; }
+  /* 🗂️ abas: só o grupo escolhido no menu fica na página */
+  html.abas-on main > section.aba-fora { display: none !important; }
+  nav a.aba-atual { background: var(--azul-escuro) !important; color: #fff !important; }
+  nav a.aba-atual .nav-ico { filter: none; }
   .av-it:has(.av-foto):not([hidden]) { display: flow-root; }
   .av-foto { float: right; margin: 2px 0 6px 10px; width: 72px; cursor: zoom-in; }
   .av-foto img { display: block; width: 72px; height: 72px; object-fit: cover; border-radius: 10px; background: #e8e2d6; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
@@ -883,7 +887,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">✈️ 26/12 → 🏠 02/01/2027</span>
       <span class="pill" title="fuso de Brasília">👨‍👩‍👧 3 adultos · 7 noites</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">13/12/2026 às 10:28</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">13/12/2026 às 10:39</span></p>
     </div>
   </div>
 </header>
@@ -1613,6 +1617,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     <div class="sub-nav"><a href="#faq" class="atual">❓ FAQ</a><a href="#frases">🗣️ Frases</a></div>
     <p class="obs">Como achar o roteiro do dia, restaurantes e lugares, reservas, documentos e o resto. Toque numa pergunta para abrir.</p>
     <h3 class="faq-g">🗺️ Roteiro</h3>
+    <details class="card dobra faq-it"><summary><strong>🗂️ Por que só aparece uma parte da agenda?</strong></summary><p>Cada botão do menu abre só o que é dele: <b>Roteiro</b> mostra os dias (e o clima), <b>Reservas</b> mostra voos, hotel, seguro, tickets e contatos, <b>Docs</b> só os documentos, e assim por diante. Dá para rolar até o fim sem cair em outro assunto. Para mudar de assunto, toque em outro botão do menu (o atual fica destacado). Links, a 🔎 busca e o 💬 chat levam direto para a aba certa.</p></details>
     <details class="card dobra faq-it" open><summary><strong>📅 Como vejo o que vamos fazer em cada dia?</strong></summary><p>Na aba <b>🗺️ Roteiro</b>, cada dia é um cartão (sáb 26, dom 27…). Fechado, ele mostra um resumo de duas linhas; toque para abrir e ver manhã, tarde, noite e “Como ir”. Os ícones no alto de cada dia mostram o clima previsto e as datas especiais (🎂 30/12, 🎆 31/12).</p></details>
     <details class="card dobra faq-it"><summary><strong>📗 Qual é o roteiro oficial? E o do Gilberto?</strong></summary><p>O oficial é o <b>📗 da Wilisa</b> (marcado “✅ oficial”). O <b>📘 Gilberto</b> fica como alternativa: um toque no botão troca o roteiro, o Comer e sair e os mapas. Para voltar, toque em 📗 Wilisa.</p></details>
     <details class="card dobra faq-it"><summary><strong>🚶 Como chego de um lugar ao outro?</strong></summary><p>Cada lugar tem o botão <b>📍 Google Maps</b>. No fim de cada dia, <b>“Como ir”</b> traz os trajetos na ordem (a pé, Uber, transfer), com o tempo estimado e o botão que abre a rota no Maps. Nas Notas há o guia do metrô e do Uber.</p></details>
@@ -1730,6 +1735,54 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
 
 </main>
 
+<script>
+// 🗂️ Abas: cada item do menu mostra só o seu grupo (a seção dele e as sub-seções que vêm logo depois).
+// Qualquer ida a um ponto da página (link, busca, chat, ficha, bilhete) primeiro abre o grupo certo.
+(function () {
+  if (window.__semAbas) return; // só nos testes automáticos
+  var R = document.documentElement; R.classList.add('abas-on');
+  var atual = null;
+  function grupos() {
+    var gs = [], g = null;
+    document.querySelectorAll('main > section').forEach(function (s) { if (!s.classList.contains('sub') || !g) { g = [s]; gs.push(g); } else g.push(s); });
+    return gs;
+  }
+  function grupoDe(el) {
+    var s = el && el.closest && el.closest('main > section'); if (!s) return null;
+    var gs = grupos(); for (var i = 0; i < gs.length; i++) if (gs[i].indexOf(s) >= 0) return gs[i];
+    return null;
+  }
+  function revelar(el) {
+    var g = grupoDe(el); if (!g || g === atual || (atual && atual[0] === g[0])) return false;
+    document.querySelectorAll('main > section').forEach(function (s) { s.classList.toggle('aba-fora', g.indexOf(s) < 0); });
+    atual = g;
+    var ids = g.map(function (s) { return '#' + s.id; });
+    document.querySelectorAll('nav a[href^="#"]').forEach(function (a) { a.classList.toggle('aba-atual', ids.indexOf(a.getAttribute('href')) >= 0); });
+    // mapas e gráficos que estavam escondidos refazem o tamanho
+    setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 30);
+    return true;
+  }
+  window.abaRevelar = revelar;
+  // 1) toda ida programática a um elemento abre o grupo dele antes
+  var siv = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function () { revelar(this); return siv.apply(this, arguments); };
+  // 2) links internos (menu, sub-menus, links no texto): abre o grupo e, se trocou de aba, começa do topo do grupo
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var id = a.getAttribute('href').slice(1); if (!id) return;
+    var alvo = document.getElementById(id); if (!alvo) return;
+    var noMenu = !!a.closest('nav');
+    var trocou = revelar(alvo);
+    if (noMenu) { e.preventDefault(); scrollTo({ top: 0 }); history.replaceState(null, '', '#' + id); }
+    else if (trocou && alvo === atual[0]) { e.preventDefault(); scrollTo({ top: 0 }); history.replaceState(null, '', '#' + id); }
+  }, true);
+  window.addEventListener('hashchange', function () { var el = location.hash && document.getElementById(location.hash.slice(1)); if (el) revelar(el); });
+  // 3) início: a aba do endereço (#...) ou o Roteiro
+  var ini = location.hash && document.getElementById(location.hash.slice(1));
+  if (!ini || !ini.closest('main > section')) ini = document.getElementById('roteiro');
+  revelar(ini);
+})();
+</script>
 <footer>Agenda de viagem · Buenos Aires · 26/12/2026 a 02/01/2027</footer>
 
 <script>
@@ -3810,7 +3863,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     $('lacCopiar').onclick = function () { var t = textoRelatorio(); var ok = function () { $('lacCopiar').textContent = '✅ Copiado'; setTimeout(function () { $('lacCopiar').textContent = '📋 Copiar relatório'; }, 2000); };
       if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { prompt('Copie o relatório:', t); }); else prompt('Copie o relatório:', t); };
     $('lacLimpar').onclick = function () { if (!lac.length || !confirm('Limpar o relatório de lacunas?')) return; lac = []; gravar(CL, lac); pintarLacunas(); };
-    $('chatLacunas').onclick = function () { pn.hidden = true; var c = document.getElementById('cfgLacunas'); c.classList.remove('cfg-off'); var topo = document.getElementById('topoFixo'), h = topo ? topo.getBoundingClientRect().height : 120; setTimeout(function () { window.scrollTo({ top: c.getBoundingClientRect().top + window.scrollY - h - 12, behavior: 'smooth' }); setTimeout(function () { var h2 = topo ? topo.getBoundingClientRect().height : h; window.scrollTo({ top: c.getBoundingClientRect().top + window.scrollY - h2 - 12 }); c.classList.add('ch-destaque'); setTimeout(function () { c.classList.remove('ch-destaque'); }, 2500); }, 700); }, 50); };
+    $('chatLacunas').onclick = function () { pn.hidden = true; var c = document.getElementById('cfgLacunas'); c.classList.remove('cfg-off'); if (window.abaRevelar) abaRevelar(c); var topo = document.getElementById('topoFixo'), h = topo ? topo.getBoundingClientRect().height : 120; setTimeout(function () { window.scrollTo({ top: c.getBoundingClientRect().top + window.scrollY - h - 12, behavior: 'smooth' }); setTimeout(function () { var h2 = topo ? topo.getBoundingClientRect().height : h; window.scrollTo({ top: c.getBoundingClientRect().top + window.scrollY - h2 - 12 }); c.classList.add('ch-destaque'); setTimeout(function () { c.classList.remove('ch-destaque'); }, 2500); }, 700); }, 50); };
     window.chatContexto = contexto;
     window.chatPerguntar = function (q) { if (pn.hidden) abrir(); $('chatTxt').value = q; enviar(); };
     document.addEventListener('click', function (e) { var b = e.target.closest('.faq-perg'); if (b) window.chatPerguntar(b.dataset.q); });
@@ -3970,7 +4023,7 @@ window.irBilhete = function (id) {
   if (a) a.click();
   setTimeout(function () {
     var y = alvo.getBoundingClientRect().top + scrollY - (window.__alturaTopo ? __alturaTopo() : 110) - 10;
-    scrollTo({ top: y, behavior: 'smooth' }); alvo.classList.add('bil-flash'); setTimeout(function () { alvo.classList.remove('bil-flash'); }, 2200);
+    scrollTo({ top: y, behavior: 'smooth' }); setTimeout(function () { var y2 = alvo.getBoundingClientRect().top + scrollY - (window.__alturaTopo ? __alturaTopo() : 110) - 10; if (Math.abs(y2 - scrollY) > 8) scrollTo({ top: y2, behavior: 'smooth' }); }, 700); alvo.classList.add('bil-flash'); setTimeout(function () { alvo.classList.remove('bil-flash'); }, 2200);
   }, 250);
 };
 document.addEventListener('click', function (e) {
