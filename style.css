@@ -338,17 +338,17 @@ footer a:hover{color:var(--gold)}
 :root:has(.article-head .crumb[href="series.html#operacao"]){--acc:#c9833b;--acc-on:#fff}
 :root:has(.article-head .crumb[href="series.html#inteligencia-financeira"]){--acc:#8fbf2a;--acc-on:#1d2a06}
 :root:has(.article-head .crumb[href="series.html#times"]){--acc:#d94a5a;--acc-on:#fff}
-.s-block,.it{--acc:var(--gold);--acc-on:#0f2747}
-#excel.s-block,.it[data-s="excel"],.card[data-s="excel"],.feature[data-s="excel"]{--acc:#1f8f50;--acc-on:#fff}
-#governanca.s-block,.it[data-s="governanca"],.card[data-s="governanca"],.feature[data-s="governanca"]{--acc:#1ea5d6;--acc-on:#06283a}
-#ia-negocios.s-block,.it[data-s="ia-negocios"],.card[data-s="ia-negocios"],.feature[data-s="ia-negocios"]{--acc:#8b5cf6;--acc-on:#fff}
-#open-finance.s-block,.it[data-s="open-finance"],.card[data-s="open-finance"],.feature[data-s="open-finance"]{--acc:#e0509a;--acc-on:#fff}
-#pix-pagamentos.s-block,.it[data-s="pix-pagamentos"],.card[data-s="pix-pagamentos"],.feature[data-s="pix-pagamentos"]{--acc:#22c7b0;--acc-on:#06302b}
-#risco-operacional.s-block,.it[data-s="risco-operacional"],.card[data-s="risco-operacional"],.feature[data-s="risco-operacional"]{--acc:#f0652b;--acc-on:#fff}
-#baas.s-block,.it[data-s="baas"],.card[data-s="baas"],.feature[data-s="baas"]{--acc:#4f6df5;--acc-on:#fff}
-#operacao.s-block,.it[data-s="operacao"],.card[data-s="operacao"],.feature[data-s="operacao"]{--acc:#c9833b;--acc-on:#fff}
-#inteligencia-financeira.s-block,.it[data-s="inteligencia-financeira"],.card[data-s="inteligencia-financeira"],.feature[data-s="inteligencia-financeira"]{--acc:#8fbf2a;--acc-on:#1d2a06}
-#times.s-block,.it[data-s="times"],.card[data-s="times"],.feature[data-s="times"]{--acc:#d94a5a;--acc-on:#fff}
+.s-block,.it,.s-row{--acc:var(--gold);--acc-on:#0f2747}
+#excel.s-block,.s-row[href="series.html#excel"],.it[data-s="excel"],.card[data-s="excel"],.feature[data-s="excel"]{--acc:#1f8f50;--acc-on:#fff}
+#governanca.s-block,.s-row[href="series.html#governanca"],.it[data-s="governanca"],.card[data-s="governanca"],.feature[data-s="governanca"]{--acc:#1ea5d6;--acc-on:#06283a}
+#ia-negocios.s-block,.s-row[href="series.html#ia-negocios"],.it[data-s="ia-negocios"],.card[data-s="ia-negocios"],.feature[data-s="ia-negocios"]{--acc:#8b5cf6;--acc-on:#fff}
+#open-finance.s-block,.s-row[href="series.html#open-finance"],.it[data-s="open-finance"],.card[data-s="open-finance"],.feature[data-s="open-finance"]{--acc:#e0509a;--acc-on:#fff}
+#pix-pagamentos.s-block,.s-row[href="series.html#pix-pagamentos"],.it[data-s="pix-pagamentos"],.card[data-s="pix-pagamentos"],.feature[data-s="pix-pagamentos"]{--acc:#22c7b0;--acc-on:#06302b}
+#risco-operacional.s-block,.s-row[href="series.html#risco-operacional"],.it[data-s="risco-operacional"],.card[data-s="risco-operacional"],.feature[data-s="risco-operacional"]{--acc:#f0652b;--acc-on:#fff}
+#baas.s-block,.s-row[href="series.html#baas"],.it[data-s="baas"],.card[data-s="baas"],.feature[data-s="baas"]{--acc:#4f6df5;--acc-on:#fff}
+#operacao.s-block,.s-row[href="series.html#operacao"],.it[data-s="operacao"],.card[data-s="operacao"],.feature[data-s="operacao"]{--acc:#c9833b;--acc-on:#fff}
+#inteligencia-financeira.s-block,.s-row[href="series.html#inteligencia-financeira"],.it[data-s="inteligencia-financeira"],.card[data-s="inteligencia-financeira"],.feature[data-s="inteligencia-financeira"]{--acc:#8fbf2a;--acc-on:#1d2a06}
+#times.s-block,.s-row[href="series.html#times"],.it[data-s="times"],.card[data-s="times"],.feature[data-s="times"]{--acc:#d94a5a;--acc-on:#fff}
 .article-head{border-top:6px solid var(--acc);background-image:radial-gradient(70% 130% at 100% 0,color-mix(in srgb,var(--acc) 30%,transparent),transparent 70%)}
 .article-head .tag{background:var(--acc);color:var(--acc-on)}
 .article-head .crumb{color:color-mix(in srgb,var(--acc) 62%,#fff)}
@@ -385,3 +385,7 @@ footer a:hover{color:var(--gold)}
 .feature[data-s]{border-top:6px solid var(--acc)}
 .feature[data-s] .tag{background:var(--acc);color:var(--acc-on)}
 @media (prefers-color-scheme:dark){.card[data-s] .tag{color:color-mix(in srgb,var(--acc) 60%,#fff)}}
+
+/* ===== Home: linhas de séries com a cor do grupo ===== */
+.s-row{border-top:4px solid var(--acc)}
+.s-row .s-ico{background:var(--acc);color:var(--acc-on)}
