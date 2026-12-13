@@ -833,6 +833,18 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
   html.tema-escuro .faq-perg { background: #18301f; border-color: #2f5a3a; color: #bfe7c8; }
   nav a.nav-so-ico .nav-ico { font-size: 1.35rem; }
   @media (max-width: 600px) { nav a.nav-so-ico { flex: 0 0 34px; } nav a { font-size: .6rem !important; letter-spacing: -.02em; } .nav-in { gap: 1px !important; } }
+
+  /* contagem regressiva no topo (aparece também no modo reduzido) */
+  .contagem { display: inline-flex; align-items: center; gap: 6px; margin: 4px 0 2px; padding: 3px 12px 3px 8px; border-radius: 999px; font-size: .86rem; color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(232,196,104,.75); box-shadow: 0 0 0 0 rgba(232,196,104,.5); animation: cgPulso 3s ease-in-out infinite; max-width: 100%; }
+  .contagem b { color: #f3d27a; font-size: 1.12em; font-variant-numeric: tabular-nums; }
+  .contagem .cg-av { display: inline-block; animation: cgVoo 2.4s ease-in-out infinite; }
+  .contagem .cg-frase { opacity: .9; }
+  @keyframes cgVoo { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(3px, -3px) rotate(-8deg); } }
+  @keyframes cgPulso { 0%, 100% { box-shadow: 0 0 0 0 rgba(232,196,104,0); } 50% { box-shadow: 0 0 10px 1px rgba(232,196,104,.45); } }
+  @media (prefers-reduced-motion: reduce) { .contagem, .contagem .cg-av { animation: none; } }
+  #topoFixo.compacto .contagem { font-size: .74rem; margin: 2px 0 0; padding: 1px 9px 1px 6px; }
+  #topoFixo.compacto .contagem .cg-frase { display: none; }
+  html.oc-contagem .contagem { display: none !important; }
 </style>
 </head>
 <body>
@@ -845,13 +857,14 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     </div>
     <div class="hero-txt">
     <h1>Buenos Aires</h1>
+    <div class="contagem" id="contagem" aria-live="polite"><span class="cg-av">✈️</span> <span class="cg-txt">contagem regressiva</span></div>
     <p>Agenda de viagem em família · Réveillon 2026/2027</p>
     <div class="paises" title="lugares da viagem, por número de dias"><span class="p-ar">🇦🇷 <b>7 dias</b></span><span class="p-uy">🇺🇾 Colonia, 1 dia</span><span class="p-br">🇧🇷 ida e volta</span></div>
     <div class="datas">
       <span class="pill">✈️ 26/12 → 🏠 02/01/2027</span>
       <span class="pill" title="fuso de Brasília">👨‍👩‍👧 3 adultos · 7 noites</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">13/12/2026 às 09:05</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">13/12/2026 às 09:08</span></p>
     </div>
   </div>
 </header>
@@ -3055,7 +3068,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     function K(sec, ini, rot, filhos) { var el = card(sec, ini); return el ? C(rot || ini, el, { chave: sec + '>' + ini.replace(/[^\wÀ-ú]+/g, '-').toLowerCase(), filhos: filhos || [] }) : null; }
     function E(sel, rot, chave) { var el = document.querySelector(sel); return el ? C(rot, el, { chave: chave }) : null; }
     var ARV = [
-      C('🧩 Geral', null, { chave: 'geral', sec: true, virtual: true, filhos: [rep('oc-pub', '🕒 Carimbo “versão oficial · publicada em…” no cabeçalho'), rep('oc-busca', '🔎 Botão de busca flutuante'), rep('oc-chat', '💬 Botão de chat'), rep('oc-farol', '🟡 Farol (bolinha) na aba Dinheiro')] }),
+      C('🧩 Geral', null, { chave: 'geral', sec: true, virtual: true, filhos: [rep('oc-contagem', '✈️ Contagem regressiva para a partida (no cabeçalho)'), rep('oc-pub', '🕒 Carimbo “versão oficial · publicada em…” no cabeçalho'), rep('oc-busca', '🔎 Botão de busca flutuante'), rep('oc-chat', '💬 Botão de chat'), rep('oc-farol', '🟡 Farol (bolinha) na aba Dinheiro')] }),
       C('🗺️ Roteiro dia a dia', null, { chave: 'roteiro-fixo', sec: true, fixo: true, filhos: [
         E('#roteiro .versoes', 'Seletor de versão (📘 Gilberto · 📗 Wilisa)', 'roteiro>versoes'),
         rep('oc-avulsos', '📇 Cadastro de lugares (botão e painel)'), rep('oc-ficha', '📇 Atalhos “ficha” no roteiro (abrem o Cadastro)'), rep('oc-avdist', '📏 Cadastro: medir distância daqui'), rep('oc-avdiego', '📋 Lista do Diego Berlitz (contas e marca)'), rep('oc-avlista', '⭐ Cadastro: lugares da lista “Buenos 2026” do Google Maps'), E('#busca', '🔎 Campo de busca no topo do roteiro', 'roteiro>busca'),
@@ -4083,6 +4096,32 @@ document.addEventListener('click', function (e) {
     (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { bt.textContent = '✅ Copiado'; }, function () { bt.textContent = '⚠️ Não consegui copiar'; });
     setTimeout(function () { bt.textContent = '📋 Copiar diário de lugares'; }, 2500);
   });
+})();
+</script>
+<script>
+// ✈️ contagem regressiva para a partida (voo das 09:40 de 26/12, horário de Brasília)
+(function () {
+  var el = document.getElementById('contagem'); if (!el) return;
+  var PART = Date.parse('2026-12-26T09:40:00-03:00'), VOLTA = Date.parse('2027-01-02T17:15:00-03:00');
+  var FR = ['¡Vamos, Buenos Aires! 🇦🇷', 'o tango já está esperando 💃', 'o alfajor está ficando pronto 🍫', 'que venha o Réveillon! 🎆', 'malas quase prontas? 🧳', 'parrilla à vista 🥩', 'sorvete de doce de leite chamando 🍦', 'Colonia também espera vocês 🇺🇾'];
+  function pl(n, s, p) { return '<b>' + n + '</b> ' + (n === 1 ? s : p); }
+  function desenha() {
+    var agora = Date.now(), d = PART - agora, txt, av = '✈️';
+    if (d > 0) {
+      var dias = Math.floor(d / 864e5), horas = Math.floor((d % 864e5) / 36e5), min = Math.floor((d % 36e5) / 6e4);
+      var fr = FR[Math.floor(agora / 864e5) % FR.length];
+      if (dias >= 1) txt = 'Faltam ' + pl(dias, 'dia', 'dias') + (horas ? ' e ' + pl(horas, 'hora', 'horas') : '') + ' para a partida <span class="cg-frase">· ' + fr + '</span>';
+      else if (horas >= 1) txt = (agora >= Date.parse('2026-12-26T00:00:00-03:00') ? 'É hoje! ' : 'É amanhã! ') + 'Faltam ' + pl(horas, 'hora', 'horas') + ' e ' + pl(min, 'minuto', 'minutos') + ' <span class="cg-frase">· conferiu passaportes? 🛂</span>';
+      else txt = 'Faltam ' + pl(Math.max(min, 1), 'minuto', 'minutos') + ' para decolar! <span class="cg-frase">· boa viagem! 🛫</span>';
+    } else if (agora < VOLTA) {
+      var dia = Math.min(8, Math.floor((agora - Date.parse('2026-12-26T00:00:00-03:00')) / 864e5) + 1); av = '🇦🇷';
+      txt = 'Dia <b>' + dia + '</b> de 8 em Buenos Aires <span class="cg-frase">· aproveitem cada minuto! 💙</span>';
+    } else { av = '💙'; txt = 'Que viagem! <span class="cg-frase">· Buenos Aires vai deixar saudade</span>'; }
+    el.querySelector('.cg-av').textContent = av; el.querySelector('.cg-txt').innerHTML = txt;
+    el.title = 'Partida: sáb, 26/12/2026, 09:40 (Confins), horário de Brasília';
+  }
+  desenha(); setInterval(desenha, 30000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) desenha(); });
 })();
 </script>
 </body>
