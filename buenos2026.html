@@ -556,7 +556,7 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
   /* configurações: árvore de quadros com mostrar/ocultar */
   .cfg-off { display: none !important; }
   html.oc-orcdia .orc-dia, html.oc-clima .cl-no-dia, html.oc-alt details.alt.cfg-alt, html.oc-comoir .periodo.cfg-comoir,
-  html.oc-mapa .mapa-abrir, html.oc-mapa .mapa-cont, html.oc-anot .an-dia, html.oc-resumo .dia-resumo, html.oc-drclima .dr-clima, html.oc-festa .dn-festa,
+  html.oc-mapa .mapa-abrir, html.oc-mapa .mapa-cont, html.oc-anot .an-dia, html.oc-resumo .dia-resumo, html.oc-drclima .dr-clima, html.oc-clima .dr-clima, html.oc-festa .dn-festa,
   html.oc-precos .preco, html.oc-notas .nota-g, html.oc-bh .bh, html.oc-links .links, html.oc-treino .cfg-treino,
   html.oc-pub #pubInfo, html.oc-busca #btnBusca, html.oc-farol #farol { display: none !important; }
   .cfg-modo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 4px; }
@@ -888,7 +888,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">✈️ 26/12 → 🏠 02/01/2027</span>
       <span class="pill" title="fuso de Brasília">👨‍👩‍👧 3 adultos · 7 noites</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">13/12/2026 às 11:18</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial</span> · publicada em <span id="pubData">13/12/2026 às 11:36</span></p>
     </div>
   </div>
 </header>
@@ -3181,6 +3181,8 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     // ---------- o que aparece (lista curada: só o que pesa na tela ou é reservado) ----------
     var CHAVE = 'viagemBA2026_config', off = {};
     (ler(CHAVE, {}).off || []).forEach(function (k) { off[k] = 1; });
+    if (off['clima'] && !localStorage.getItem('viagemBA2026_climaSep1')) { off['rep:oc-clima'] = 1; try { var cc = ler(CHAVE, {}); cc.off = Object.keys(off); localStorage.setItem(CHAVE, JSON.stringify(cc)); } catch (e) {} }
+    try { localStorage.setItem('viagemBA2026_climaSep1', '1'); } catch (e) {}
     function limpa(t) { return (t || '').replace(/\s+/g, ' ').trim(); }
     function card(sec, ini) {
       var achou = null; document.querySelectorAll('#' + sec + ' .card, #' + sec + ' details.dobra, #' + sec + ' details.grp').forEach(function (c) {
@@ -3203,7 +3205,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
         rep('oc-resumo', 'Resumo de 2 linhas nos dias fechados'), rep('oc-orcdia', '💰 Previsto do dia contra o teto'), rep('oc-treino', '🏋️ Treino da manhã'),
         rep('oc-precos', '💲 Preço por pessoa'), rep('oc-bh', '👨‍👩‍👧 Comparação com a refeição de BH'), rep('oc-notas', '⭐ Nota do Google'), rep('oc-links', '📍 Botões de mapa, site e Instagram'),
         rep('oc-alt', '🔁 Alternativas, trocas e planos B'), rep('oc-chuva', '☔ Em caso de chuva'), rep('oc-comoir', '🧭 Como ir (trajetos)'), rep('oc-mapa', '🗺️ Mapa do dia'), rep('oc-anot', '✍️ Minhas anotações no dia'), rep('oc-lnota', '📝 Botão “anotar” em cada lugar'), rep('oc-bil', '🎫 Botão de bilhete nos embarques')] }),
-      S('clima', '⛅ Clima (também o tempo nos dias do roteiro)'),
+      C('⛅ Clima', null, { chave: 'clima-grupo', sec: true, virtual: true, filhos: [S('clima', '📑 Aba Clima (previsão da viagem inteira)'), rep('oc-clima', '🗓️ Tempo dentro de cada dia do roteiro')] }),
       S('ondeir', '🍽️ Comer e sair', [K('ondeir', '🍽️ Restaurantes e bares', '🍽️ Quadro de restaurantes com mapas')]),
       S('gastos', '💳 Gastos', [K('gastos', '👛 Controle de saldos', '👛 Saldos'), K('gastos', '🧾 Lançamentos'), K('gastos', '📅 Gastos por dia'), K('gastos', '🗂️ Gastos por categoria'), K('gastos', '🛍️ Compras', '🛍️ Compras'), K('gastos', '💱 Cotação', '💱 Cotação e conversor')]),
       S('orcamento', '💰 Orçamento'),
@@ -3217,8 +3219,8 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     ARV = limparNulos(ARV);
     var nos = []; (function andar(l) { l.forEach(function (n) { nos.push(n); if (n.el) n.el.setAttribute('data-cfg', n.chave); andar(n.filhos); }); })(ARV);
     var validas = {}; nos.forEach(function (n) { validas[n.chave] = 1; }); Object.keys(off).forEach(function (k) { if (!validas[k]) delete off[k]; });
-    var DEP = { 'rep:oc-clima': 'clima', 'rep:oc-drclima': 'clima' };
-    var OPCIONAIS = ['clima', 'ondeir', 'gastos', 'orcamento', 'checklist', 'notas', 'faq'];
+    var DEP = {};
+    var OPCIONAIS = ['clima', 'rep:oc-clima', 'ondeir', 'gastos', 'orcamento', 'checklist', 'notas', 'faq'];
     function aplicar() {
       document.querySelectorAll('.cfg-off').forEach(function (e) { e.classList.remove('cfg-off'); });
       R.className = R.className.replace(/\boc-[\w-]+/g, '').trim();
