@@ -325,3 +325,56 @@ footer a:hover{color:var(--gold)}
 .prose pre.code.out::before{content:"Saída";position:absolute;top:-1px;right:12px;transform:translateY(-100%);font:600 11px/1 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:#8fb0dc;background:#16253d;padding:4px 9px;border-radius:6px 6px 0 0}
 .prose code:not(pre code){background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font:500 .9em var(--font-mono),ui-monospace,Consolas,monospace}
 .prose h3{margin:1.5em 0 .3em}
+
+/* ===== Identidade por grupo (mesma paleta dos posts do Instagram) ===== */
+:root{--acc:var(--gold);--acc-on:#0f2747}
+:root:has(.article-head .crumb[href="series.html#excel"]){--acc:#1f8f50;--acc-on:#fff}
+:root:has(.article-head .crumb[href="series.html#governanca"]){--acc:#1ea5d6;--acc-on:#06283a}
+:root:has(.article-head .crumb[href="series.html#ia-negocios"]){--acc:#8b5cf6;--acc-on:#fff}
+:root:has(.article-head .crumb[href="series.html#open-finance"]){--acc:#e0509a;--acc-on:#fff}
+:root:has(.article-head .crumb[href="series.html#pix-pagamentos"]){--acc:#22c7b0;--acc-on:#06302b}
+:root:has(.article-head .crumb[href="series.html#risco-operacional"]){--acc:#f0652b;--acc-on:#fff}
+:root:has(.article-head .crumb[href="series.html#baas"]){--acc:#4f6df5;--acc-on:#fff}
+:root:has(.article-head .crumb[href="series.html#operacao"]){--acc:#c9833b;--acc-on:#fff}
+:root:has(.article-head .crumb[href="series.html#inteligencia-financeira"]){--acc:#8fbf2a;--acc-on:#1d2a06}
+:root:has(.article-head .crumb[href="series.html#times"]){--acc:#d94a5a;--acc-on:#fff}
+.s-block,.it{--acc:var(--gold);--acc-on:#0f2747}
+#excel.s-block,.it[data-s="excel"]{--acc:#1f8f50;--acc-on:#fff}
+#governanca.s-block,.it[data-s="governanca"]{--acc:#1ea5d6;--acc-on:#06283a}
+#ia-negocios.s-block,.it[data-s="ia-negocios"]{--acc:#8b5cf6;--acc-on:#fff}
+#open-finance.s-block,.it[data-s="open-finance"]{--acc:#e0509a;--acc-on:#fff}
+#pix-pagamentos.s-block,.it[data-s="pix-pagamentos"]{--acc:#22c7b0;--acc-on:#06302b}
+#risco-operacional.s-block,.it[data-s="risco-operacional"]{--acc:#f0652b;--acc-on:#fff}
+#baas.s-block,.it[data-s="baas"]{--acc:#4f6df5;--acc-on:#fff}
+#operacao.s-block,.it[data-s="operacao"]{--acc:#c9833b;--acc-on:#fff}
+#inteligencia-financeira.s-block,.it[data-s="inteligencia-financeira"]{--acc:#8fbf2a;--acc-on:#1d2a06}
+#times.s-block,.it[data-s="times"]{--acc:#d94a5a;--acc-on:#fff}
+.article-head{border-top:6px solid var(--acc);background-image:radial-gradient(70% 130% at 100% 0,color-mix(in srgb,var(--acc) 30%,transparent),transparent 70%)}
+.article-head .tag{background:var(--acc);color:var(--acc-on)}
+.article-head .crumb{color:color-mix(in srgb,var(--acc) 62%,#fff)}
+.article-head .crumb:hover{color:var(--gold)}
+.article-head .article-meta .who img{outline:2px solid var(--acc);outline-offset:2px}
+.resumo{border-left:5px solid var(--acc)}
+.resumo .kicker{color:color-mix(in srgb,var(--acc) 55%,#0f2747)}
+@media (prefers-color-scheme:dark){.resumo .kicker{color:color-mix(in srgb,var(--acc) 70%,#fff)}}
+.it .card{border-top:4px solid var(--acc)}
+.it .card .tag{background:color-mix(in srgb,var(--acc) 16%,var(--chip));color:color-mix(in srgb,var(--acc) 50%,#0f2747)}
+@media (prefers-color-scheme:dark){.it .card .tag{color:color-mix(in srgb,var(--acc) 60%,#fff)}}
+.s-block{border-top:4px solid var(--acc)}
+.s-block header .s-ico{background:var(--acc);color:var(--acc-on)}
+.s-block header .kicker{color:color-mix(in srgb,var(--acc) 55%,#0f2747)}
+@media (prefers-color-scheme:dark){.s-block header .kicker{color:color-mix(in srgb,var(--acc) 70%,#fff)}}
+/* ===== Corpo do artigo com a cor do grupo ===== */
+:root{--acc-ink:color-mix(in srgb,var(--acc) 55%,#0f2747)}
+@media (prefers-color-scheme:dark){:root{--acc-ink:color-mix(in srgb,var(--acc) 70%,#fff)}}
+.prose h2::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--acc);margin-bottom:12px}
+.prose p.lead{border-left:5px solid var(--acc);padding-left:20px}
+.prose a{text-decoration-color:var(--acc);text-decoration-thickness:2px}
+.toc{border-left:5px solid var(--acc)}
+.toc li::marker{color:var(--acc-ink);font-weight:700}
+.fig figcaption::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--acc);margin-right:8px}
+.tril:not(.autor){border-left-color:var(--acc)}
+.tril:not(.autor) .n{color:var(--acc-ink)}
+.tags span{background:color-mix(in srgb,var(--acc) 13%,var(--chip))}
+.ask{border-top:6px solid var(--acc)}
+.ask .kicker{color:color-mix(in srgb,var(--acc) 62%,#fff)}
