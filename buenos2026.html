@@ -927,7 +927,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">✈️ 26/12 → 🏠 02/01/2027</span>
       <span class="pill" title="fuso de Brasília">👨‍👩‍👧 3 adultos · 7 noites</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">19/12/2026 às 10:04</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">19/12/2026 às 10:09</span></p>
     </div>
   </div>
 </header>
@@ -1255,11 +1255,11 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <div id="gDemo"></div>
       <div id="gLista"></div>
       <div class="g-linha" style="margin-top:12px">
-        <button class="g-btn g-sec" id="gExpJson" type="button">Salvar backup</button>
+        <button class="g-btn g-sec" id="gExpJson" type="button">Salvar backup (gastos e anotações)</button>
         <label class="g-btn g-sec" style="text-align:center">Restaurar backup<input id="gImp" type="file" accept=".json" hidden></label>
         <button class="g-btn g-sec" id="gExpCsv" type="button">Exportar planilha (CSV)</button>
       </div>
-      <p class="obs">Os lançamentos e saldos ficam guardados só neste aparelho e neste navegador. Para passar para outro aparelho, salve um backup e restaure no outro.</p>
+      <p class="obs" id="gBkMsg">Os lançamentos, os saldos e as anotações (da aba Notas e as do 📝 de cada lugar) ficam guardados só neste aparelho e neste navegador. Para passar para outro aparelho, salve um backup e restaure no outro: os gastos são substituídos pelos do arquivo e as anotações se somam às que já estiverem lá.</p>
     </div>
 
         <div class="card">
@@ -1609,7 +1609,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       </div>
       <div id="anLista"></div>
       <p class="obs">📍 No roteiro, cada lugar tem o botão <b>📝 anotar</b>: a anotação fica ligada ao lugar e à data, com a nota de vocês de 1 a 5 ⭐, e aparece aqui. <button type="button" id="anDiario" class="cemb-add">📋 Copiar diário de lugares</button></p>
-      <div class="book-box" id="bookPrep"><strong>📖 Preparação do book da viagem</strong><p class="obs">Em cada lugar, pelo botão <b>📝 anotar</b>: nota de 1 a 5 ⭐, 👍 recomendo ou 👎 não recomendo, quanto gastaram e uma frase. As fotos vão para o álbum compartilhado do iPhone; no fim, escolham de 1 a 3 por lugar. Ao voltar, exportem as anotações e mandem o arquivo junto com as fotos escolhidas para montar o book.</p><button type="button" id="anExportar" class="g-btn">⬇️ Exportar minhas anotações</button> <span id="anExpMsg" class="obs"></span></div>
+      <div class="book-box" id="bookPrep"><strong>📖 Preparação do book da viagem</strong><p class="obs">Em cada lugar, pelo botão <b>📝 anotar</b>: nota de 1 a 5 ⭐, 👍 recomendo ou 👎 não recomendo, quanto gastaram e uma frase. As fotos vão para o álbum compartilhado do iPhone; no fim, escolham de 1 a 3 por lugar. Ao voltar, exportem as anotações e mandem o arquivo junto com as fotos escolhidas para montar o book.</p><button type="button" id="anExportar" class="g-btn">⬇️ Exportar minhas anotações</button> <span id="anExpMsg" class="obs"></span><p class="obs">Para levar as anotações a outro celular, use <a href="#gastos">Dinheiro › Salvar backup</a>: o arquivo leva os gastos e as anotações, e o Restaurar backup do outro aparelho soma as anotações às de lá.</p></div>
       <p class="obs">A data é opcional: com data de um dia da viagem, a anotação aparece também no Roteiro, nesse dia (só para leitura; para mudar, edite aqui). As anotações ficam salvas neste aparelho e neste navegador.</p>
     </div>
     <details class="card dobra"><summary><strong>🚇 Metrô (subte): não precisa comprar cartão</strong></summary>
@@ -2494,7 +2494,14 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       var v = num(e.target.value); if (v > 0) { st.cot[e.target.dataset.m] = v; st.cotFonte = 'ajustada manualmente'; st.cotData = new Date().toLocaleDateString('pt-BR'); salvar(); render(); }
     };
     $('gAtualizar').onclick = function () { atualizar(true); };
-    $('gExpJson').onclick = function () { baixar('gastos-buenos-aires-backup.json', JSON.stringify(st, null, 1), 'application/json'); };
+    // backup: lançamentos, saldos e também as anotações (para levar a outro aparelho)
+    var CH_ANOT = 'viagemBA2026_anotacoes';
+    function lerAnot() { try { var a = JSON.parse(localStorage.getItem(CH_ANOT)); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+    $('gExpJson').onclick = function () {
+      var bk = JSON.parse(JSON.stringify(st)); bk.anotacoes = lerAnot(); bk.exportadoEm = new Date().toISOString();
+      baixar('agenda-buenos-aires-backup.json', JSON.stringify(bk, null, 1), 'application/json');
+    };
+    try { var rm = sessionStorage.getItem('viagemBA2026_restaurado'); if (rm) { sessionStorage.removeItem('viagemBA2026_restaurado'); var bm = $('gBkMsg'); if (bm) { bm.textContent = '✅ ' + rm; bm.style.color = '#1E7B34'; } } } catch (e) {}
     $('gExpCsv').onclick = function () {
       var base = st.orc.moeda;
       var l = ['Data;Descrição;Categoria;Pagamento;Valor;Moeda;Valor em ' + base + ';Valor em BRL'];
@@ -2508,8 +2515,25 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       var f = this.files[0]; if (!f) return;
       var r = new FileReader();
       r.onload = function () {
-        try { var d = JSON.parse(r.result); if (!d.gastos || !d.cot) throw 0; if (!d.movs) d.movs = []; st = d; salvar();
-          $('gOrcValor').value = String(st.orc.valor).replace('.', ','); $('gOrcMoeda').value = st.orc.moeda; preencherCot(); render();
+        try {
+          var d = JSON.parse(r.result), notas = Array.isArray(d.anotacoes) ? d.anotacoes : null, novas = 0;
+          if (!(d.gastos && d.cot) && !notas) throw 0;
+          if (notas) {   // soma as anotações do arquivo às deste aparelho (a mesma anotação não entra duas vezes)
+            var atual = lerAnot(), por = {};
+            atual.forEach(function (a) { if (a && a.id != null) por[a.id] = a; });
+            notas.forEach(function (a) {
+              if (!a || a.id == null) return;
+              var x = por[a.id];
+              if (!x) { atual.push(a); por[a.id] = a; novas++; }
+              else if ((a.editado || a.criado || 0) > (x.editado || x.criado || 0)) { atual[atual.indexOf(x)] = a; por[a.id] = a; }
+            });
+            atual.sort(function (p, q) { return (q.criado || q.id || 0) - (p.criado || p.id || 0); });
+            localStorage.setItem(CH_ANOT, JSON.stringify(atual));
+          }
+          if (d.gastos && d.cot) { delete d.anotacoes; delete d.exportadoEm; if (!d.movs) d.movs = []; st = d; salvar(); }
+          var msg = (d.gastos ? (notas ? 'Backup restaurado: lançamentos, saldos' : 'Backup restaurado: lançamentos e saldos') : 'Backup restaurado') + (notas ? (d.gastos ? ' e ' : ': ') + notas.length + (notas.length === 1 ? ' anotação' : ' anotações') + ' (' + novas + (novas === 1 ? ' nova' : ' novas') + ' neste aparelho)' : '') + '.';
+          try { sessionStorage.setItem('viagemBA2026_restaurado', msg); } catch (e2) {}
+          location.reload();
         } catch (e) { alert('Arquivo de backup inválido.'); }
       };
       r.readAsText(f); this.value = '';
