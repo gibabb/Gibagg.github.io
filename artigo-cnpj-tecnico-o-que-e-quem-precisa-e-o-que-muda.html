@@ -38,32 +38,41 @@
 .sim .sheet th{color:#33445e}
 .sim .sheet tr.tot td:not(.rn){color:#1a2a44}
 .sim .nota{margin:10px 0 0;font-size:13.5px;color:#9db4d3}
-</style><div class="sim" id="sim-mei" role="group" aria-labelledby="mei-t">
+
+.sim.cp{padding:14px 16px;margin:1.2em 0}
+.sim.cp h3{font-size:15px;margin:0 0 8px}
+.sim .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2px 18px;align-items:end}
+.sim .ctl label{margin:4px 0 0;font-size:14px}
+.sim .ctl output{font-size:14px;min-width:4em}
+.sim .ctl input[type=range]{margin:2px 0 4px;height:18px}
+.sim .ctl .btns{margin:4px 0 6px}
+.sim .btns button{padding:6px 10px;font-size:13px}
+.sim.cp .res{margin:6px 0;padding:8px 12px;font-size:14.5px;line-height:1.4}
+.sim.cp .sheet-wrap{margin:0}
+.sim.cp .sheet{min-width:0;font-size:13px}
+.sim.cp .sheet caption{padding:6px 10px;font-size:12px}
+.sim.cp .sheet th,.sim.cp .sheet td{padding:3px 8px;white-space:normal}
+.sim.cp .sheet th span{font-size:11px;margin-top:1px}
+.sim.cp .sheet .rn{padding:3px 4px;width:26px;min-width:26px}
+.sim.cp .nota{font-size:12px;margin:6px 0 0;line-height:1.35}
+.sim .mini{display:none}
+@media(max-width:700px){.sim .mini{display:block;position:sticky;bottom:0;margin:8px -16px -14px;padding:8px 12px;background:#d4a63a;color:#0f2747;font:700 13px/1.35 var(--font-body,Inter,Arial,sans-serif);border-radius:0 0 16px 16px}
+.sim.cp .sheet{font-size:12px}}
+</style><div class="sim cp" id="sim-mei" role="group" aria-labelledby="mei-t">
 <h3 id="mei-t">Simulador: diarista, MEI ou pessoa física</h3>
-<p class="sub">Mude o valor do serviço, os atendimentos, o salário mínimo e a alíquota e veja o custo mensal e anual de cada caminho.</p>
-<noscript><p class="nota">O simulador precisa de JavaScript. A planilha abaixo mostra o exemplo da diarista de R$ 55,2 mil por ano.</p></noscript>
-<div class="grid">
-<div>
-<fieldset><legend>O trabalho</legend>
-<label for="mei-v">Valor por atendimento <output id="mei-v-o"></output></label><input type="range" id="mei-v" min="50" max="600" step="10" value="230">
-<label for="mei-n">Atendimentos por semana <output id="mei-n-o"></output></label><input type="range" id="mei-n" min="1" max="12" step="1" value="5">
-<label for="mei-w">Semanas trabalhadas no ano <output id="mei-w-o"></output></label><input type="range" id="mei-w" min="20" max="52" step="1" value="48">
-<div class="btns"><button type="button" id="mei-p1">Diarista do artigo</button><button type="button" id="mei-p2">Poucos clientes</button><button type="button" id="mei-p3">Agenda cheia</button><button type="button" id="mei-p4">Acima do teto do MEI</button></div>
-</fieldset>
-<fieldset><legend>Premissas</legend>
-<label for="mei-s">Salário mínimo de 2027 <output id="mei-s-o"></output></label><input type="range" id="mei-s" min="1621" max="2000" step="1" value="1741">
-<label for="mei-a">Alíquota ilustrativa de IBS e CBS <output id="mei-a-o"></output></label><input type="range" id="mei-a" min="0" max="20" step="0.5" value="10">
-</fieldset>
+<noscript><p class="nota">O simulador precisa de JavaScript. O exemplo da diarista de R$ 55,2 mil por ano está no texto acima.</p></noscript>
+<div class="ctl">
+<div><label for="mei-v">Valor por atendimento <output id="mei-v-o"></output></label><input type="range" id="mei-v" min="50" max="600" step="10" value="230"></div>
+<div><label for="mei-n">Atendimentos por semana <output id="mei-n-o"></output></label><input type="range" id="mei-n" min="1" max="12" step="1" value="5"></div>
+<div><label for="mei-w">Semanas trabalhadas no ano <output id="mei-w-o"></output></label><input type="range" id="mei-w" min="20" max="52" step="1" value="48"></div>
+<div><label for="mei-s">Salário mínimo de 2027 <output id="mei-s-o"></output></label><input type="range" id="mei-s" min="1621" max="2000" step="1" value="1741"></div>
+<div><label for="mei-a">IBS e CBS (alíquota ilustrativa) <output id="mei-a-o"></output></label><input type="range" id="mei-a" min="0" max="20" step="0.5" value="10"></div>
+<div class="btns"><button type="button" id="mei-p1">Diarista do artigo</button><button type="button" id="mei-p2">Poucos clientes</button><button type="button" id="mei-p3">Agenda cheia</button><button type="button" id="mei-p4">Acima do teto</button></div>
 </div>
-<div>
 <p class="res" id="mei-res" aria-live="polite"></p>
-<p class="chlab">Custo por ano</p>
-<div id="mei-bars"></div>
-</div>
-</div>
-<p class="chlab">A planilha, com os seus números</p>
-<div class="sheet-wrap"><table class="sheet"><caption id="mei-cap"></caption><thead><tr><th class="rn"></th><th>A<span>Item</span></th><th>B<span>Pessoa física, INSS 11%</span></th><th>C<span>Pessoa física, INSS 20%</span></th><th>D<span>MEI</span></th></tr></thead><tbody id="mei-tb"></tbody></table></div>
-<p class="nota">Valores fictícios e ilustrativos, calculados no seu navegador. O salário mínimo de 2027 (R$ 1.741) é o previsto no Orçamento e ainda não tem decreto, e a alíquota de 10% é uma hipótese, porque a de 2027 ainda não foi fixada. Não considera o Imposto de Renda, nem o ano de abertura do MEI, que tem teto proporcional.</p>
+<div class="sheet-wrap"><table class="sheet"><caption id="mei-cap"></caption><thead><tr><th class="rn"></th><th>A<span>Item</span></th><th>B<span>PF, INSS 11%</span></th><th>C<span>PF, INSS 20%</span></th><th>D<span>MEI</span></th></tr></thead><tbody id="mei-tb"></tbody></table></div>
+<div class="mini" id="mei-mini" aria-hidden="true"></div>
+<p class="nota">Valores fictícios, calculados no seu navegador. Salário mínimo de 2027 (R$ 1.741) previsto no Orçamento, sem decreto; alíquota de 10% é hipótese. Sem Imposto de Renda. PF = pessoa física.</p>
 </div><script>(function(){
 var $=function(i){return document.getElementById(i)};
 var NANO=55000,TETO=110000;
@@ -76,7 +85,7 @@ function run(){
  var R=v*n*w,mes=R/12,nano=R<=NANO,fora=R>TETO;
  var ibs=nano?0:mes*al/100,i11=s*0.11,i20=s*0.20,imei=s*0.05,iss=5,dasv=imei+iss;
  var c11=ibs+i11,c20=ibs+i20,cm=dasv;
- var cap='Planilha ilustrativa: receita de '+k(R)+' por ano ('+k(mes)+' por mês), valores de 2027 simulados';
+ var cap='Receita de '+k(R)+' por ano ('+k(mes)+' por mês), valores de 2027 simulados';
  $('mei-cap').textContent=cap;
  function row(n0,lab,b,c,d,tot){return '<tr'+(tot?' class="tot"':'')+'><td class="rn">'+n0+'</td><td>'+lab+'</td><td>'+b+'</td><td>'+c+'</td><td>'+d+'</td></tr>'}
  var dMei=function(x){return fora?'acima do teto':x};
@@ -93,9 +102,7 @@ function run(){
  else if(fora){r='<span class="alert">Acima do teto do MEI</span> ('+k(TETO)+' em 2027). Com '+k(R)+' por ano, o MEI deixa de ser opção e ela segue como pessoa física no regime regular, com custo de '+m(c11)+' a '+m(c20)+' por mês nesta simulação.'}
  else{var ec=(c11-cm)*12;r='<span class="ok">Faixa em que o MEI mais compensa</span>: acima do limite do nanoempreendedor e dentro do teto de '+k(TETO)+'. Como pessoa física ela pagaria <strong>'+m(c11)+'</strong> por mês (INSS 11%) e como MEI <strong>'+m(cm)+'</strong>: uma economia de cerca de <strong>'+k(ec)+'</strong> por ano ('+k((c20-cm)*12)+' se comparada ao plano normal de 20%).'}
  $('mei-res').innerHTML=r;
- var mx=Math.max(c11,c20,fora?0:cm)*12||1;
- function bar(l,x,cls){return '<div class="barra'+(cls?' '+cls:'')+'"><span>'+l+'</span><span><i style="width:'+Math.max(2,Math.round(x/mx*100))+'%"></i><span class="v">'+k(x)+'</span></span></div>'}
- $('mei-bars').innerHTML=bar('Pessoa física, INSS 20%',c20*12)+bar('Pessoa física, INSS 11%',c11*12)+(fora?'<div class="barra"><span>MEI</span><span class="v" style="margin:0">indisponível: acima do teto</span></div>':bar('MEI',cm*12,'mei'));
+ $('mei-mini').innerHTML=fora?'Acima do teto do MEI: pessoa física '+m(c11)+' a '+m(c20)+' por mês':(nano?'Abaixo do limite: IBS/CBS dispensado · MEI opcional '+m(cm)+' por mês':'Pessoa física '+m(c11)+' · MEI '+m(cm)+' por mês');
 }
 ['mei-v','mei-n','mei-w','mei-s','mei-a'].forEach(function(i){$(i).addEventListener('input',run)});
 $('mei-p1').onclick=function(){set(230,5,48)};
