@@ -30,6 +30,17 @@
 .sim .barra i.pos{background:#22c7b0}
 .sim .barra span.v{font:600 13px/1 var(--font-mono,ui-monospace,monospace);color:#f4f7fb;margin-left:8px}
 .sim .nota{margin:10px 0 0;font-size:13.5px;color:#9db4d3}
+.sim .ver{margin:12px 0 8px;padding:14px 16px;border-radius:12px;border:2px solid #d4a63a;background:linear-gradient(135deg,#1b3560,#142a4e)}
+.sim .ver.prod{border-color:#22c7b0;background:linear-gradient(135deg,#14464f,#12354a)}
+.sim .ver.alt{border-color:#ff9b97;background:linear-gradient(135deg,#4a2a3a,#33243f)}
+.sim .ver .vt{font:700 11.5px/1 inherit;letter-spacing:.12em;text-transform:uppercase;color:#d4a63a}
+.sim .ver.prod .vt{color:#6fe0cf}.sim .ver.alt .vt{color:#ffb4b0}
+.sim .ver .vn{font:700 22px/1.25 var(--font-serif,Georgia,serif);color:#fff;margin:6px 0 4px}
+.sim .ver .vd{font-size:14px;line-height:1.5;color:#dfe9f7}
+.sim .ver .rk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sim .ver .rk span{font-size:12.5px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.09);color:#dfe9f7;white-space:nowrap}
+.sim .ver .rk span.top{background:#d4a63a;color:#10233f;font-weight:700}
+@media (max-width:560px){.sim .ver .vn{font-size:19px}}
 .sim .ok{color:#22c7b0;font-weight:700}
 .sim.sm{padding:14px 16px}
 .sim.sm h3{font-size:15px;margin-bottom:2px}
