@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ciclo de vida do produto: nasce, cresce, amadurece e um dia acaba · Gilberto Gomes</title><meta name="description" content="Todo produto passa por introdução, crescimento, maturidade e declínio, e os clientes novos de cada mês desenham uma curva em forma de sino, uma gaussiana.">
+<meta property="og:title" content="Ciclo de vida do produto: nasce, cresce, amadurece e um dia acaba · Gilberto Gomes"><meta property="og:description" content="Todo produto passa por introdução, crescimento, maturidade e declínio, e os clientes novos de cada mês desenham uma curva em forma de sino, uma gaussiana."><meta property="og:type" content="website"><meta property="og:image" content="https://gibagg.com.br/og.jpg"><meta property="og:url" content="https://gibagg.com.br/artigo-empreendedorismo-ciclo-de-vida-do-produto.html"><link rel="canonical" href="https://gibagg.com.br/artigo-empreendedorismo-ciclo-de-vida-do-produto.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex,nofollow"><meta name="gibagg-status" content="reservado"><meta name="theme-color" content="#0f2747"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2747'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23d4a63a'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="style.css"><style>
+.sim{margin:1.6em 0;padding:20px;background:#0f2747;color:#f4f7fb;border:1px solid #223653;border-radius:16px;font-family:var(--font-body,Inter,Arial,sans-serif)}
+.sim h3{margin:0 0 4px;font:700 18px/1.3 var(--font-body,Inter,Arial,sans-serif);color:#d4a63a;letter-spacing:.04em;text-transform:uppercase}
+.sim .sub{margin:0 0 14px;font-size:15px;color:#9db4d3}
+.sim .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.sim fieldset{margin:0 0 12px;padding:12px 14px;border:1px solid #2b4a75;border-radius:12px;background:#14355e;min-width:0}
+.sim legend{padding:0 6px;font:700 14px/1 var(--font-body,Inter,Arial,sans-serif);color:#9db4d3;letter-spacing:.06em;text-transform:uppercase}
+.sim label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 2px;font-size:15.5px;color:#f4f7fb}
+.sim output{font:700 15.5px/1 var(--font-mono,ui-monospace,monospace);color:#d4a63a;min-width:5.6em;text-align:right}
+.sim input[type=range]{width:100%;accent-color:#d4a63a}
+.sim select{width:100%;margin-top:6px;padding:8px 10px;border-radius:10px;border:1.5px solid #6fb1e8;background:#1b3d6d;color:#f4f7fb;font:600 15px/1.2 var(--font-body,Inter,Arial,sans-serif)}
+.sim .btns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
+.sim button{padding:9px 14px;border-radius:10px;border:1.5px solid #6fb1e8;background:#1b3d6d;color:#f4f7fb;font:600 14.5px/1 var(--font-body,Inter,Arial,sans-serif);cursor:pointer}
+.sim button:hover{background:#24508c}
+.sim .res{margin:0 0 10px;padding:12px 14px;border-radius:12px;background:#14355e;border:1px solid #2b4a75;font-size:16px;line-height:1.5;color:#f4f7fb}
+.sim .res strong{color:#d4a63a}
+.sim .big{display:block;font:700 30px/1.15 var(--font-mono,ui-monospace,monospace);color:#f4f7fb;margin:2px 0 4px}
+.sim .chlab{margin:14px 0 6px;font:700 14px/1.3 var(--font-body,Inter,Arial,sans-serif);color:#9db4d3;letter-spacing:.05em;text-transform:uppercase}
+.sim .barra{display:grid;grid-template-columns:minmax(84px,26%) 1fr;gap:8px;align-items:center;margin:5px 0;font-size:14px;color:#dfe9f7}
+.sim .barra i{display:block;height:16px;border-radius:5px;background:#6fb1e8;min-width:2px}
+.sim .barra.sel i{background:#d4a63a}
+.sim .barra.sel{color:#fff;font-weight:700}
+.sim .barra i.b2{background:#eb7b6f}
+.sim .barra i.g{background:#d4a63a}
+.sim .barra i.pos{background:#22c7b0}
+.sim .barra span.v{font:600 13px/1 var(--font-mono,ui-monospace,monospace);color:#f4f7fb;margin-left:8px}
+.sim .nota{margin:10px 0 0;font-size:13.5px;color:#9db4d3}
+.sim .ver{margin:12px 0 8px;padding:14px 16px;border-radius:12px;border:2px solid #d4a63a;background:linear-gradient(135deg,#1b3560,#142a4e)}
+.sim .ver.prod{border-color:#22c7b0;background:linear-gradient(135deg,#14464f,#12354a)}
+.sim .ver.alt{border-color:#ff9b97;background:linear-gradient(135deg,#4a2a3a,#33243f)}
+.sim .ver .vt{font:700 11.5px/1 inherit;letter-spacing:.12em;text-transform:uppercase;color:#d4a63a}
+.sim .ver.prod .vt{color:#6fe0cf}.sim .ver.alt .vt{color:#ffb4b0}
+.sim .ver .vn{font:700 22px/1.25 var(--font-serif,Georgia,serif);color:#fff;margin:6px 0 4px}
+.sim .ver .vd{font-size:14px;line-height:1.5;color:#dfe9f7}
+.sim .ver .rk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sim .ver .rk span{font-size:12.5px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.09);color:#dfe9f7;white-space:nowrap}
+.sim .ver .rk span.top{background:#d4a63a;color:#10233f;font-weight:700}
+#simulador-opo .ctl-d summary{cursor:pointer;font-weight:700;font-size:13.5px;color:#d4a63a;margin:8px 0 4px;list-style:none}
+#simulador-opo .ctl-d summary::before{content:'▸ '}#simulador-opo .ctl-d[open] summary::before{content:'▾ '}
+#simulador-opo .ver{min-height:150px;box-sizing:border-box}
+@media (max-width:560px){#simulador-opo{padding:12px 12px}#simulador-opo .ver{min-height:164px;overflow:hidden}@media (max-width:380px){#simulador-opo .ver{min-height:184px}}#simulador-opo .sub{display:none}#simulador-opo h3{margin-bottom:6px}
+.sim .ver{margin:6px 0;padding:9px 11px;border-width:1.5px}.sim .ver .vt{font-size:10px}.sim .ver .vn{font-size:17px;margin:3px 0 2px}.sim .ver .vd{font-size:12.5px;line-height:1.4}
+.sim .ver .rk{gap:4px;margin-top:6px;flex-wrap:nowrap;overflow:hidden}.sim .ver .rk span{font-size:10.5px;padding:3px 6px}
+#simulador-opo .ctl{grid-template-columns:repeat(2,1fr)}
+#simulador-opo .kpis{grid-template-columns:repeat(3,1fr);gap:5px;margin:6px 0 4px}#simulador-opo .kpi{padding:6px 7px;font-size:10.5px;line-height:1.2}#simulador-opo .kpi b{font-size:12.5px;display:block;margin-top:2px;white-space:nowrap}
+#simulador-opo .barra{margin:2px 0;font-size:12px}#simulador-opo .barra i{height:11px}#simulador-opo .barra span.v{font-size:11px}
+#simulador-opo .nota{display:none}.sim .ver .rk span:nth-child(n+3){display:none}}
+.sim .ok{color:#22c7b0;font-weight:700}
+.sim.sm{padding:14px 16px}
+.sim.sm h3{font-size:15px;margin-bottom:2px}
+.sim.sm .sub{margin:0 0 8px;font-size:13.5px}
+.sim.sm .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:0 14px}
+.sim.sm .ctl>div{min-width:0}
+.sim.sm label{font-size:13px;margin:3px 0 0}
+.sim.sm output{font-size:12px;min-width:0;white-space:nowrap}
+.sim.sm input[type=range]{height:16px;margin:0}
+.sim.sm select{padding:4px 8px;margin-top:2px;font-size:13px}
+.sim.sm .btns button{padding:6px 10px;font-size:13px}
+.sim.sm .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0 8px}
+.sim.sm .kpi{padding:6px 10px;border-radius:10px;background:#14355e;border:1px solid #2b4a75;font-size:12px;color:#9db4d3}
+.sim.sm .kpi b{display:block;font:700 15px/1.25 var(--font-mono,ui-monospace,monospace);color:#f4f7fb}
+.sim.sm .kpi.main b{font-size:18px;color:#d4a63a;margin:0;white-space:nowrap}
+.sim.sm .kpi b.big{font-size:18px;margin:0}
+.sim.sm .graf{background:#0b2447;border:1px solid #2b4a75;border-radius:10px;padding:6px;overflow:hidden}
+.sim.sm .graf svg{display:block}
+.sim.sm .nota{margin:6px 0 0;font-size:12.5px}
+.sim.sm details{margin-top:6px;font-size:13px;color:#9db4d3}
+.sim.sm summary{cursor:pointer}
+.dl{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:1.3em 0;padding:16px 18px;border-radius:14px;border:1.5px solid #1f8f50;background:#eef8f2;color:#173d2a}
+.dl .ico{flex:none;width:46px;height:46px}
+.dl .t{flex:1;min-width:220px}
+.dl .t strong{display:block;font-size:1.05em;color:#0f3d24}
+.dl .t span{display:block;font-size:.93em;margin-top:3px;color:#2f5a42}
+.dl .btn{white-space:nowrap}
+.cmpt{width:100%;border-collapse:separate;border-spacing:0;margin:1.4em 0;border:1px solid #2b4a75;border-radius:14px;overflow:hidden;font-size:.97em}
+.cmpt thead th{background:#0f2747;color:#d4a63a;text-align:left;font:700 .78em/1.3 var(--font-body,Inter,Arial,sans-serif);letter-spacing:.07em;text-transform:uppercase;padding:12px 14px}
+.cmpt td{padding:13px 14px;border-top:1px solid #dde5f0;vertical-align:middle;background:#fff;color:#14263f}
+.cmpt tbody tr:nth-child(even) td{background:#f5f8fc}
+.cmpt tr.prod td{background:#fff6dc;border-top:0;font-weight:700}
+.cmpt tr.win td:first-child{box-shadow:inset 4px 0 0 #1f8f50}
+.cmpt tr.lose td:first-child{box-shadow:inset 4px 0 0 #d9534f}
+.cmpt .nm{font-weight:700;display:block}
+.cmpt .nm small{display:block;font-weight:400;color:#5b6b82;font-size:.82em;margin-top:1px}
+.cmpt .mb{display:block;height:7px;border-radius:4px;background:#e3eaf4;margin-top:6px;overflow:hidden}
+.cmpt .mb i{display:block;height:100%;border-radius:4px;background:#6fb1e8}
+.cmpt tr.prod .mb i{background:#d4a63a}
+.cmpt tr.lose .mb i{background:#e8847c}
+.cmpt .pos{color:#16794a;font-weight:700}
+.cmpt .neg{color:#b3322d;font-weight:700}
+.cmpt .pill{display:inline-block;padding:4px 10px;border-radius:999px;font:700 .8em/1.2 var(--font-body,Inter,Arial,sans-serif);white-space:nowrap}
+.cmpt .pill.ok{background:#dcf3e5;color:#16794a}
+.cmpt .pill.no{background:#fbe1df;color:#b3322d}
+.cmpt .pill.ref{background:#fbeccb;color:#8a6410}
+@media (max-width:560px){.cmpt{font-size:.88em}.cmpt td,.cmpt thead th{padding:9px 6px}.cmpt thead th{font-size:.66em;letter-spacing:.03em}.cmpt .nm small{display:none}.cmpt .pill{white-space:normal;font-size:.72em;padding:3px 7px}}
+</style></head>
+<body><a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Gilberto Gomes, página inicial"><img src="gilberto-avatar.jpg" alt="" width="38" height="38"><span><b>GILBERTO GOMES</b><small>Dados, produtos e IA, com clareza.</small></span></a>
+<nav class="nav" aria-label="Principal"><a href="index.html">Início</a><a href="artigos.html" aria-current="page">Artigos</a><a href="series.html">Séries</a><a href="midia.html">Na mídia</a><a href="sobre.html">Sobre</a><a class="cta" href="https://www.linkedin.com/in/gilbertoangomes" target="_blank" rel="noopener">LinkedIn ↗</a></nav>
+</div></header><main id="conteudo"><div class="page-head article-head"><div class="wrap"><a class="crumb" href="series.html#empreendedorismo">← Empreendedorismo</a><br><span class="tag" style="margin-top:22px"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><rect x="5" y="12" width="3" height="8"/><rect x="10.5" y="8" width="3" height="12"/><rect x="16" y="4" width="3" height="16"/></svg>Empreendedorismo</span>
+<h1>Ciclo de vida do produto: nasce, cresce, amadurece e um dia acaba</h1><p>Todo produto passa por introdução, crescimento, maturidade e declínio, e os clientes novos de cada mês desenham uma curva em forma de sino, uma gaussiana.</p>
+<div class="article-meta"><span class="who"><img src="gilberto-avatar.jpg" alt="" width="40" height="40">Gilberto Gomes</span><span>20 de dezembro de 2026</span><span>4 min de leitura</span></div></div></div>
+<article class="prose"><p class="lead">Todo produto nasce, cresce, amadurece e um dia acaba, seja por desgaste natural, seja porque o mercado mudou. Neste artigo eu mostro que a curva S de assinantes tem uma irmã em forma de sino, a dos clientes novos de cada mês, e que as quatro fases do ciclo de vida aparecem nela.</p><aside class="tril" aria-label="Série de doze artigos"><p class="kicker">Uma série de doze: do plano ao painel</p><p>Esta série de empreendedorismo usa um caso corrido, um app por assinatura recorrente, e uma <strong>única planilha</strong> que ganha uma aba a cada artigo. No último, todas as peças se encaixam num Business Plan completo, com o painel para acompanhar o produto já em produção.</p><ol><li><a href="artigo-empreendedorismo-business-plan-com-numeros.html"><span class="n">1 de 12 · O plano</span><strong>Do Business Plan à gestão eficiente do negócio com dados e IA: transforme sua ideia em um negócio que dá certo</strong></a></li><li><a href="artigo-excel-custo-de-oportunidade-capex-opex-e-breakeven.html"><span class="n">2 de 12 · A decisão</span><strong>Custo de oportunidade: vale a pena desenvolver o produto?</strong></a></li><li><a href="artigo-empreendedorismo-curva-s-de-assinantes.html"><span class="n">3 de 12 · A curva S</span><strong>Curva S de assinantes: quando o crescimento satura e a divulgação deixa de adiantar</strong></a></li><li><a href="artigo-empreendedorismo-divulgacao-na-internet.html"><span class="n">4 de 12 · A divulgação</span><strong>Divulgação na internet: anúncio pago e conteúdo</strong></a></li><li><a href="artigo-empreendedorismo-retorno-decrescente-por-canal.html"><span class="n">5 de 12 · O retorno</span><strong>Retorno decrescente por canal</strong></a></li><li><a href="artigo-empreendedorismo-saturacao-do-mercado.html"><span class="n">6 de 12 · O teto</span><strong>Saturação do mercado</strong></a></li><li class="cur"><a href="artigo-empreendedorismo-ciclo-de-vida-do-produto.html" aria-current="page"><span class="n">7 de 12 · O ciclo</span><strong>Ciclo de vida do produto: nasce, cresce, amadurece e um dia acaba</strong></a></li><li><a href="artigo-empreendedorismo-cinco-forcas-de-porter-e-o-fim-do-produto.html"><span class="n">8 de 12 · O fim</span><strong>As cinco forças de Porter e o fim do produto</strong></a></li><li><a href="artigo-empreendedorismo-unit-economics-e-churn.html"><span class="n">9 de 12 · A unidade</span><strong>Unit economics e churn</strong></a></li><li><a href="artigo-empreendedorismo-indicadores-bem-governados.html"><span class="n">10 de 12 · Os indicadores</span><strong>Indicadores bem governados</strong></a></li><li><a href="artigo-empreendedorismo-ia-para-aprender-com-a-venda.html"><span class="n">11 de 12 · A IA</span><strong>IA para aprender com a venda e ajustar verba, canal e mercado</strong></a></li><li><a href="artigo-empreendedorismo-business-plan-completo-e-painel.html"><span class="n">12 de 12 · O fecho</span><strong>O Business Plan completo e o painel do produto em produção</strong></a></li></ol></aside><p class="nota"><strong>Rascunho em linhas gerais.</strong> Este artigo será aprofundado, com o simulador e a aba da planilha, quando chegar a vez dele na série.</p><h2 id="pergunta">A pergunta</h2><p>Em que fase do ciclo de vida o produto está, e o que muda no plano em cada fase? Os assinantes acumulados desenham um S, e os que entram a cada mês desenham um sino, uma curva gaussiana: sobe, atinge o pico e desce.</p><h2 id="simulador">O que o simulador vai mostrar</h2><p>Um simulador que desenha o sino dos clientes novos por mês sobre a curva S, marca as quatro fases (introdução, crescimento, maturidade e declínio) e mostra o que o plano deve priorizar em cada uma, de investimento a margem.</p><h2 id="planilha">Na planilha da série</h2><p>Aba Ciclo de vida: clientes novos por mês, o pico, as fases marcadas e o ponto em que a entrada passa a ser menor que a saída.</p><h2 id="liga">Como se liga ao resto da série</h2><p>Usa a <a href="artigo-empreendedorismo-curva-s-de-assinantes.html">Curva S de assinantes: quando o crescimento satura e a divulgação deixa de adiantar</a> e a lógica explicada em <a href="artigo-empreendedorismo-curva-s-como-funciona.html">Como a curva S funciona por dentro: a lógica da planilha, passo a passo e sem fórmula difícil</a>, e abre caminho para <a href="artigo-empreendedorismo-cinco-forcas-de-porter-e-o-fim-do-produto.html">As cinco forças de Porter e o fim do produto</a>, que trata do que encurta o ciclo.</p><div class="tags"><span>Empreendedorismo</span><span>Ciclo de vida</span><span>Assinatura</span><span>Excel</span></div><p class="rel2 rel3"><strong>Veja também.</strong> A série começa em <a href="artigo-empreendedorismo-business-plan-com-numeros.html">Do Business Plan à gestão eficiente do negócio com dados e IA: transforme sua ideia em um negócio que dá certo</a>.</p></article><section class="engage" id="interacao" data-slug="empreendedorismo-ciclo-de-vida-do-produto" hidden aria-label="Avaliação e comentários">
+<div class="rate" hidden><h2>Este artigo foi útil?</h2><p class="sub">Avalie de 1 a 5 estrelas.</p><div class="stars"></div><p class="thanks"></p><p class="avg"></p></div>
+<div class="comments" hidden><h2 class="cm-head">Comentários</h2><p class="sub">Dúvida, discordância ou outro ponto de vista? Escreva aqui e eu respondo.</p></div>
+</section><script src="interacao.js" defer></script>
+<section class="next" style="padding-top:36px"><div class="wrap"><div class="sec-head"><div><p class="kicker">Continue lendo</p><h2>Continue lendo</h2></div><a class="more" href="artigos.html">Ver todos →</a></div><div class="grid two"><a class="card" href="artigo-empreendedorismo-saturacao-do-mercado.html"><span class="tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><rect x="5" y="12" width="3" height="8"/><rect x="10.5" y="8" width="3" height="12"/><rect x="16" y="4" width="3" height="16"/></svg>Empreendedorismo</span><h3>Saturação do mercado</h3><p>O teto da projeção: mercado total, atendível e alcançável, e o que acontece com a curva quando ele chega.</p><span class="meta"><span>Série · Empreendedorismo</span><span>4 min de leitura</span></span></a><a class="card" href="artigo-empreendedorismo-cinco-forcas-de-porter-e-o-fim-do-produto.html"><span class="tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><rect x="5" y="12" width="3" height="8"/><rect x="10.5" y="8" width="3" height="12"/><rect x="16" y="4" width="3" height="16"/></svg>Empreendedorismo</span><h3>As cinco forças de Porter e o fim do produto</h3><p>Como a rivalidade, os novos entrantes, os substitutos e o poder de clientes e fornecedores encurtam o ciclo de vida e mudam os números do plano.</p><span class="meta"><span>Série · Empreendedorismo</span><span>4 min de leitura</span></span></a></div></div></section></main><footer><div class="wrap">
+<div><a class="brand" href="index.html"><img src="gilberto-avatar.jpg" alt="" width="38" height="38"><span><b>GILBERTO GOMES</b><small>Dados, produtos e IA, com clareza.</small></span></a>
+<p>Artigos sobre dados, produto e inteligência artificial em serviços financeiros, escritos por quem vive o assunto há mais de 30 anos.</p></div>
+<div><h4>Navegar</h4><ul><li><a href="index.html">Início</a></li><li><a href="artigos.html">Artigos</a></li><li><a href="series.html">Séries</a></li><li><a href="midia.html">Na mídia</a></li><li><a href="sobre.html">Sobre</a></li><li><a href="historia.html">Minha história</a></li><li><a href="ebook.html">Ebook Excel Essencial</a></li></ul></div>
+<div><h4>Séries</h4><ul><li><a href="series.html#governanca">Governança de dados</a></li><li><a href="series.html#times">Gestão de times</a></li><li><a href="series.html#ia-negocios">IA e negócios</a></li><li><a href="series.html#inteligencia-financeira">Inteligência financeira orientada a dados e IA</a></li><li><a href="series.html#open-finance">Open Finance</a></li><li><a href="series.html#pix-pagamentos">Pix</a></li><li><a href="series.html#baas">BaaS na prática</a></li><li><a href="series.html#operacao">Operação de pagamentos</a></li><li><a href="series.html#risco-operacional">Gestão de riscos operacionais</a></li><li><a href="series.html#excel">Microsoft Office</a></li></ul></div>
+<div class="legal">© 2026 Gilberto Gomes · As opiniões aqui publicadas são pessoais · <a href="https://www.linkedin.com/in/gilbertoangomes" target="_blank" rel="noopener">linkedin.com/in/gilbertoangomes</a> · gibagg.com.br</div>
+</div></footer><script>(function(){if(window.__zoomFig)return;window.__zoomFig=1;var last=null;
+function close(){var o=document.querySelector('.zoom-ov');if(o){o.remove();document.documentElement.style.overflow='';if(last&&last.focus)last.focus();}}
+function open(f){var s=f.querySelector('svg');if(!s)return;last=document.activeElement;
+var cap=f.querySelector('figcaption');var o=document.createElement('div');o.className='zoom-ov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Ilustração ampliada');
+var b=document.createElement('button');b.type='button';b.className='zoom-close';b.setAttribute('aria-label','Fechar');b.innerHTML='&times;';
+var w=document.createElement('div');w.className='zoom-box';var c=s.cloneNode(true);c.removeAttribute('width');c.removeAttribute('height');w.appendChild(c);
+if(cap){var p=document.createElement('p');p.textContent=cap.textContent;w.appendChild(p);}
+o.appendChild(b);o.appendChild(w);document.body.appendChild(o);document.documentElement.style.overflow='hidden';b.focus();
+o.addEventListener('click',function(e){if(e.target===o||e.target===b||e.target===w)close();});}
+document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('figure.fig');if(f&&!e.target.closest('.zoom-ov'))open(f);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script></body></html>
