@@ -40,7 +40,15 @@
 .sim .ver .rk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .sim .ver .rk span{font-size:12.5px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.09);color:#dfe9f7;white-space:nowrap}
 .sim .ver .rk span.top{background:#d4a63a;color:#10233f;font-weight:700}
-@media (max-width:560px){.sim .ver .vn{font-size:19px}}
+#simulador-opo .ctl-d summary{cursor:pointer;font-weight:700;font-size:13.5px;color:#d4a63a;margin:8px 0 4px;list-style:none}
+#simulador-opo .ctl-d summary::before{content:'▸ '}#simulador-opo .ctl-d[open] summary::before{content:'▾ '}
+@media (max-width:560px){#simulador-opo{padding:12px 12px}#simulador-opo .sub{display:none}#simulador-opo h3{margin-bottom:6px}
+.sim .ver{margin:6px 0;padding:9px 11px;border-width:1.5px}.sim .ver .vt{font-size:10px}.sim .ver .vn{font-size:17px;margin:3px 0 2px}.sim .ver .vd{font-size:12.5px;line-height:1.4}
+.sim .ver .rk{gap:4px;margin-top:6px;flex-wrap:nowrap;overflow:hidden}.sim .ver .rk span{font-size:10.5px;padding:3px 6px}
+#simulador-opo .ctl{grid-template-columns:repeat(2,1fr)}
+#simulador-opo .kpis{grid-template-columns:repeat(3,1fr);gap:5px;margin:6px 0 4px}#simulador-opo .kpi{padding:6px 7px;font-size:10.5px;line-height:1.2}#simulador-opo .kpi b{font-size:12.5px;display:block;margin-top:2px;white-space:nowrap}
+#simulador-opo .barra{margin:2px 0;font-size:12px}#simulador-opo .barra i{height:11px}#simulador-opo .barra span.v{font-size:11px}
+#simulador-opo .nota{display:none}.sim .ver .rk span:nth-child(n+3){display:none}}
 .sim .ok{color:#22c7b0;font-weight:700}
 .sim.sm{padding:14px 16px}
 .sim.sm h3{font-size:15px;margin-bottom:2px}
