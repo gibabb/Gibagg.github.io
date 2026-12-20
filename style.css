@@ -338,6 +338,7 @@ footer a:hover{color:var(--gold)}
 :root:has(.article-head .crumb[href="series.html#operacao"]){--acc:#c9833b;--acc-on:#fff}
 :root:has(.article-head .crumb[href="series.html#inteligencia-financeira"]){--acc:#8fbf2a;--acc-on:#1d2a06}
 :root:has(.article-head .crumb[href="series.html#times"]){--acc:#d94a5a;--acc-on:#fff}
+:root:has(.article-head .crumb[href="series.html#empreendedorismo"]){--acc:#fde047;--acc-on:#2a2300}
 .s-block,.it,.s-row{--acc:var(--gold);--acc-on:#0f2747}
 #excel.s-block,.s-row[href="series.html#excel"],.it[data-s="excel"],.card[data-s="excel"],.feature[data-s="excel"]{--acc:#1f8f50;--acc-on:#fff}
 #governanca.s-block,.s-row[href="series.html#governanca"],.it[data-s="governanca"],.card[data-s="governanca"],.feature[data-s="governanca"]{--acc:#1ea5d6;--acc-on:#06283a}
@@ -349,6 +350,7 @@ footer a:hover{color:var(--gold)}
 #operacao.s-block,.s-row[href="series.html#operacao"],.it[data-s="operacao"],.card[data-s="operacao"],.feature[data-s="operacao"]{--acc:#c9833b;--acc-on:#fff}
 #inteligencia-financeira.s-block,.s-row[href="series.html#inteligencia-financeira"],.it[data-s="inteligencia-financeira"],.card[data-s="inteligencia-financeira"],.feature[data-s="inteligencia-financeira"]{--acc:#8fbf2a;--acc-on:#1d2a06}
 #times.s-block,.s-row[href="series.html#times"],.it[data-s="times"],.card[data-s="times"],.feature[data-s="times"]{--acc:#d94a5a;--acc-on:#fff}
+#empreendedorismo.s-block,.s-row[href="series.html#empreendedorismo"],.it[data-s="empreendedorismo"],.card[data-s="empreendedorismo"],.feature[data-s="empreendedorismo"]{--acc:#fde047;--acc-on:#2a2300}
 .article-head{border-top:6px solid var(--acc);background-image:radial-gradient(70% 130% at 100% 0,color-mix(in srgb,var(--acc) 30%,transparent),transparent 70%)}
 .article-head .tag{background:var(--acc);color:var(--acc-on)}
 .article-head .crumb{color:color-mix(in srgb,var(--acc) 62%,#fff)}
