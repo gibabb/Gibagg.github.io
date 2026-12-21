@@ -403,3 +403,7 @@ footer a:hover{color:var(--gold)}
 .prose table.sheet .rn{background:#dfe6ef;color:#5a6b85;text-align:center;font:600 12px/1 var(--font-mono);width:34px;min-width:34px;padding:8px 6px}
 .prose table.sheet td:not(.rn){font-variant-numeric:tabular-nums}
 .prose table.sheet tr.tot td:not(.rn){background:#fff6df;font-weight:700}
+
+.area-h{font:600 13px/1 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:40px 0 -6px}
+.series .area-h{grid-column:1/-1;margin:18px 0 -4px}
+.filters.sub .lv{align-self:center;font:600 12px/1 var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#6b7a90)}
