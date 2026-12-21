@@ -231,6 +231,9 @@ footer a:hover{color:var(--gold)}
 .tril li.cur .n{color:var(--gold)}
 .tril li strong{display:block;font-size:16px}.tril li em{display:block;font-style:normal;font-size:14px;opacity:.8;margin-top:2px}
 .tril.next-one{margin-top:36px}
+/* trilhas compactas: menos altura, duas colunas em telas largas */
+.tril{padding:16px 18px}.tril ol{gap:8px;margin-top:10px}.tril li a{padding:8px 12px}.tril .n{margin-bottom:2px;font-size:11.5px}.tril li strong{font-size:15px;line-height:1.3}
+@media (min-width:760px){.tril ol{grid-template-columns:1fr 1fr;align-items:stretch}.tril li a{height:100%;box-sizing:border-box}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tril{background:#14294a;border-color:#2b4a7a}:root:not([data-theme="light"]) .tril li a{background:#0f2747;border-color:#2b4a7a}:root:not([data-theme="light"]) .tril li.cur a{background:#d4a63a;color:#0f2747}}
 
 .card.seq{position:relative;padding-top:64px;border-top:4px solid var(--gold)}
