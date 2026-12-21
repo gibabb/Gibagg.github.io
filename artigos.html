@@ -13,6 +13,12 @@
 (function(){var AR={sistemas:['pix-pagamentos','open-finance','operacao'],infra:['baas','risco-op'],dados:['governanca','ia-negocios'],negocios:['inteligencia-financeira','empreendedorismo','times'],office:['excel']},
 ab=document.querySelectorAll('.filters.areas button'),sr=document.querySelectorAll('.filters.sub[data-area]'),subs=document.querySelectorAll('.filters.sub[data-parent]'),it=document.querySelectorAll('.it'),A='todos',F='all',G={};
 function areaDe(s){for(var k in AR)if(AR[k].indexOf(s)>-1)return k;return null}
+function cnt(){var S={},SG={},ALL={},AA={};it.forEach(function(e){var c=e.querySelector('a.card'),h=c&&c.getAttribute('href');if(!h||h.indexOf('artigo-')!==0)return;var s=e.dataset.s,k=areaDe(s);(S[s]=S[s]||{})[h]=1;ALL[h]=1;if(k)(AA[k]=AA[k]||{})[h]=1;if(e.dataset.g){var q=s+'|'+e.dataset.g;(SG[q]=SG[q]||{})[h]=1}});
+function n(o){return o?Object.keys(o).length:0}
+function put(x,v){var l=x.dataset.l||x.textContent;x.dataset.l=l;x.textContent=v?l+' ('+v+')':l}
+ab.forEach(function(x){put(x,x.dataset.a==='todos'?n(ALL):n(AA[x.dataset.a]))});
+sr.forEach(function(r){r.querySelectorAll('button').forEach(function(x){put(x,x.dataset.f==='all'?n(AA[r.dataset.area]):n(S[x.dataset.f]))})});
+subs.forEach(function(r){var p=r.dataset.parent;r.querySelectorAll('button').forEach(function(x){put(x,x.dataset.g==='all'?n(S[p]):n(SG[p+'|'+x.dataset.g]))})})}
 function show(){ab.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.a===A?'true':'false')});
 sr.forEach(function(r){r.hidden=(r.dataset.area!==A);r.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.f===F?'true':'false')})});
 subs.forEach(function(s){var p=s.dataset.parent;s.hidden=(F!==p);s.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.g===(G[p]||'all')?'true':'false')})});
@@ -24,7 +30,7 @@ sr.forEach(function(r){r.querySelectorAll('button').forEach(function(x){x.addEve
 subs.forEach(function(s){s.querySelectorAll('button').forEach(function(x){x.addEventListener('click',function(){var p=s.dataset.parent;G[p]=x.dataset.g;show();try{history.replaceState(null,'','#'+p+(x.dataset.g==='all'?'':'-'+x.dataset.g))}catch(e){}})})});
 var h=(location.hash||'').slice(1),m=h.match(/^(excel|pix-pagamentos)-([a-z]+)$/);
 if(m){A=areaDe(m[1]);F=m[1];G[F]=m[2]}else if(h&&areaDe(h)){A=areaDe(h);F=h}else if(h&&AR[h]){A=h;F=AR[h].length===1?AR[h][0]:'all'}
-show();})();
+cnt();show();})();
 </script></main><footer><div class="wrap">
 <div><a class="brand" href="index.html"><img src="gilberto-avatar.jpg" alt="" width="38" height="38"><span><b>GILBERTO GOMES</b><small>Dados, produtos e IA, com clareza.</small></span></a>
 <p>Artigos sobre dados, produto e inteligência artificial em serviços financeiros, escritos por quem vive o assunto há mais de 30 anos.</p></div>
