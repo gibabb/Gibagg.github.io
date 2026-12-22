@@ -9,6 +9,19 @@
   var box = document.getElementById("interacao");
   if (!box) return;
   var slug = box.getAttribute("data-slug");
+  /* contagem de acessos: 1 por artigo a cada sessão; ignora reservados, o painel de avaliações e o navegador marcado como "semcontagem" */
+  (function () {
+    try {
+      if (!slug || !CONFIG.firebase.projectId) return;
+      if (localStorage.getItem("semcontagem") || sessionStorage.getItem("v:" + slug)) return;
+      if (document.querySelector('meta[name="gibagg-status"]')) return;
+      sessionStorage.setItem("v:" + slug, "1");
+      var fb = CONFIG.firebase, vb = "https://firestore.googleapis.com/v1/projects/" + fb.projectId + "/databases/(default)/documents";
+      fetch(vb + ":commit?key=" + fb.apiKey, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ writes: [{
+        update: { name: "projects/" + fb.projectId + "/databases/(default)/documents/views/" + slug, fields: {} }, updateMask: { fieldPaths: [] },
+        updateTransforms: [{ fieldPath: "count", increment: { integerValue: "1" } }] }] }), keepalive: true }).catch(function () {});
+    } catch (e) {}
+  })();
   var g = CONFIG.giscus, f = CONFIG.firebase;
   var hasC = g.repoId && g.categoryId, hasR = f.projectId && f.apiKey;
   if (!hasC && !hasR) return;
