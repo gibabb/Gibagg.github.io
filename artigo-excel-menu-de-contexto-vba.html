@@ -27,7 +27,7 @@ End Sub</pre><p>A segunda fica num módulo comum. Ela pega o menu da célula, ac
         .Caption = "Aprovar solicitação"
         .OnAction = "Aprovar"
         .FaceId = 1087
-        .Tag = "Menu_celula_Excelline"
+        .Tag = "Menu_celula_Aprovacao"
     End With
     ' idem para "Reprovar solicitação" (before:=2, FaceId 1088)
     ' e "Marcar como Pendência" (before:=3, FaceId 1089)
@@ -36,7 +36,7 @@ End Sub
 Sub DeleteFromCellMenu()
     Dim ctl As CommandBarControl
     For Each ctl In Application.CommandBars("Cell").Controls
-        If ctl.Tag = "Menu_celula_Excelline" Then ctl.Delete
+        If ctl.Tag = "Menu_celula_Aprovacao" Then ctl.Delete
     Next ctl
 End Sub</pre><p>Repare nos três detalhes: <code>OnAction</code> aponta para o nome da macro que será executada, <code>FaceId</code> escolhe o ícone entre os que o Excel já traz e <code>Tag</code> identifica os itens do projeto sem tocar nos originais.</p><h2 id="acao">A macro que grava o status</h2><p>Cada item chama uma macro curta. Ela percorre as células selecionadas e, para as que estiverem na área da tabela (linhas 8 a 17, colunas B a F), escreve o status na coluna F:</p><pre class="fx">Sub Aprovar()
     Dim c As Range
