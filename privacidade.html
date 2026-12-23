@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacidade e cookies · Gilberto Gomes</title><meta name="description" content="Como o site gibagg.com.br mede acessos, quais cookies usa e como você controla sua escolha.">
+<meta property="og:title" content="Privacidade e cookies · Gilberto Gomes"><meta property="og:description" content="Como o site gibagg.com.br mede acessos, quais cookies usa e como você controla sua escolha."><meta property="og:type" content="website"><meta property="og:image" content="https://gibagg.com.br/og.jpg"><meta property="og:url" content="https://gibagg.com.br/privacidade.html"><link rel="canonical" href="https://gibagg.com.br/privacidade.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2747"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2747'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23d4a63a'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Gilberto Gomes, página inicial"><img src="gilberto-avatar.jpg" alt="" width="38" height="38"><span><b>GILBERTO GOMES</b><small>Dados, produtos e IA, com clareza.</small></span></a>
+<nav class="nav" aria-label="Principal"><a href="index.html">Início</a><a href="artigos.html">Artigos</a><a href="series.html">Séries</a><a href="midia.html">Na mídia</a><a href="privacidade.html">Sobre</a><a class="cta" href="https://www.linkedin.com/in/gilbertoangomes" target="_blank" rel="noopener">LinkedIn ↗</a></nav>
+</div></header><main id="conteudo"><div class="page-head"><div class="wrap"><span class="eyebrow">Transparência</span><h1>Privacidade e cookies</h1><p>Aqui explico, de forma direta, o que este site mede, o que fica guardado no seu navegador e como você muda sua escolha.</p></div></div>
+<section><div class="wrap" style="max-width:780px">
+<h2>O que eu meço</h2>
+<p>Quero saber quais artigos são lidos, em que dia e por quantas pessoas, para escrever sobre o que ajuda de verdade. Para isso uso o <strong>Google Analytics 4</strong>, que registra páginas visitadas, tempo de leitura, tipo de aparelho e cidade aproximada. Não peço seu nome nem seu e-mail, e não uso os dados para anúncios.</p>
+<h2>Só com a sua permissão</h2>
+<p>O Google Analytics só é carregado depois que você clica em <strong>Aceitar</strong> no aviso que aparece na primeira visita. Se clicar em <strong>Recusar</strong>, nada é enviado a ele e o site funciona do mesmo jeito. Sua escolha fica guardada apenas no seu navegador.</p>
+<p>Quando você aceita, o Google grava cookies que começam com <code>_ga</code>, usados para distinguir visitantes sem identificá-los pelo nome. Esses cookies têm validade de até 14 meses.</p>
+<h2>Contagem simples de acessos e notas</h2>
+<p>Independentemente do Google Analytics, o site guarda uma contagem anônima de acessos por artigo e as notas que os leitores dão. Cada acesso soma um número, sem registrar quem foi, e a nota fica associada só ao artigo. Para não contar a mesma pessoa várias vezes, o navegador guarda uma marca temporária da sessão e a lembrança de que você já avaliou aquele artigo.</p>
+<h2>Seus direitos</h2>
+<p>De acordo com a Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode pedir informações sobre os dados tratados, a correção ou a exclusão deles. Escreva para <a href="mailto:gilberto.gomes@gibagg.com.br">gilberto.gomes@gibagg.com.br</a>. Como não identifico os visitantes, na prática o controle mais forte está nas suas mãos: recusar o aviso ou limpar os cookies do navegador.</p>
+<h2>Mudar sua escolha</h2>
+<p id="ggEstado">Verificando sua escolha atual…</p>
+<p><button type="button" class="btn primary" id="ggMudar">Alterar minha escolha</button> <button type="button" class="btn ghost" id="ggRevogar" style="border-color:var(--line);color:var(--ink)">Parar de medir meus acessos</button></p>
+<p style="color:var(--muted);font-size:.92rem">Última revisão desta página: 23/12/2026.</p>
+</div></section>
+<script>(function(){function p(){var e=window.ggCookies?ggCookies.estado():null;document.getElementById("ggEstado").textContent=e==="sim"?"Hoje você aceitou a medição de acessos.":e==="nao"?"Hoje você recusou a medição de acessos.":"Você ainda não escolheu.";}
+document.getElementById("ggMudar").onclick=function(){if(window.ggCookies)ggCookies.reabrir();};
+document.getElementById("ggRevogar").onclick=function(){if(window.ggCookies){ggCookies.revogar();p();}};
+window.addEventListener("load",function(){setTimeout(p,100);});document.addEventListener("click",function(){setTimeout(p,150);});})();</script>
+</main><footer><div class="wrap">
+<div><a class="brand" href="index.html"><img src="gilberto-avatar.jpg" alt="" width="38" height="38"><span><b>GILBERTO GOMES</b><small>Dados, produtos e IA, com clareza.</small></span></a>
+<p>Artigos sobre dados, produto e inteligência artificial em serviços financeiros, escritos por quem vive o assunto há mais de 30 anos.</p></div>
+<div><h4>Navegar</h4><ul><li><a href="index.html">Início</a></li><li><a href="artigos.html">Artigos</a></li><li><a href="series.html">Séries</a></li><li><a href="midia.html">Na mídia</a></li><li><a href="sobre.html">Sobre</a></li><li><a href="historia.html">Minha história</a></li><li><a href="ebook.html">Ebook Excel Essencial</a></li></ul></div>
+<div><h4>Séries</h4><ul><li><a href="series.html#pix-pagamentos">Pix</a></li><li><a href="series.html#open-finance">Open Finance e Drex</a></li><li><a href="series.html#operacao">Operação de pagamentos</a></li><li><a href="series.html#baas">BaaS na prática</a></li><li><a href="series.html#risco-operacional">Gestão de riscos operacionais</a></li><li><a href="series.html#governanca">Governança de dados</a></li><li><a href="series.html#ia-negocios">IA e negócios</a></li><li><a href="series.html#inteligencia-financeira">Inteligência financeira orientada a dados e IA</a></li><li><a href="series.html#empreendedorismo">Empreendedorismo</a></li><li><a href="series.html#times">Gestão de times</a></li><li><a href="series.html#excel">Microsoft Office</a></li></ul></div>
+<div class="legal">© 2026 Gilberto Gomes · As opiniões aqui publicadas são pessoais · <a href="https://www.linkedin.com/in/gilbertoangomes" target="_blank" rel="noopener">linkedin.com/in/gilbertoangomes</a> · gibagg.com.br</div>
+</div></footer><script defer src="busca.js"></script><script defer src="analytics.js"></script></body></html>
