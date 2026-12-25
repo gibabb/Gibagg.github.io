@@ -927,7 +927,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">✈️ 26/12 → 🏠 02/01/2027</span>
       <span class="pill" title="fuso de Brasília">👨‍👩‍👧 3 adultos · 7 noites</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">25/12/2026 às 10:15</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">25/12/2026 às 10:34</span></p>
     </div>
   </div>
 </header>
@@ -1263,11 +1263,6 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     </div>
 
         <div class="card">
-      <strong>📅 Gastos por dia</strong>
-      <div style="overflow-x:auto"><table id="gDias"></table></div>
-    </div>
-
-        <div class="card">
       <strong>👛 Controle de saldos · por moeda e local</strong>
       <div id="sLista"></div>
       <details id="mBox">
@@ -1302,6 +1297,12 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       </details>
       <div id="mLista"></div>
     </div>
+
+        <div class="card">
+      <strong>📅 Gastos por dia</strong>
+      <div style="overflow-x:auto"><table id="gDias"></table></div>
+    </div>
+
 
         <details class="card dobra"><summary><strong>🗂️ Gastos por categoria</strong></summary>
       <div style="overflow-x:auto"><table id="gCats"></table></div>
@@ -1987,11 +1988,12 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
         { id: 8, data: '2026-12-21', desc: 'Devolução à Wilisa (para o Wise dela)', para: { c: 'Wise', m: 'BRL', v: -2140 } },
         { id: 9, data: '2026-12-25', desc: '1ª conversão no Wise (≈ AR$ 264,26 por real)', de: { c: 'Wise', m: 'BRL', v: 3784.2 }, para: { c: 'Wise', m: 'ARS', v: 999999.41 } },
         { id: 10, data: '2026-12-25', desc: 'Dólares em espécie levados do Brasil', para: { c: 'Espécie', m: 'USD', v: 300 } },
-        { id: 4, data: '2026-12-21', desc: 'Carga do Nomad para o Uber (R$ 897,73, a parte dos 3)', para: { c: 'Nomad', m: 'USD', v: 149.88 } }
+        { id: 4, data: '2026-12-21', desc: 'Carga do Nomad para o Uber (R$ 897,73, a parte dos 3)', para: { c: 'Nomad', m: 'USD', v: 149.88 } },
+        { id: 11, data: '2026-12-25', desc: 'Teste do cartão físico do Nomad: água de coco no Verdemar, no Brasil (fora do orçamento)', para: { c: 'Nomad', m: 'USD', v: -1.63 } }
       ];
     }
     var padrao = {
-      orc: { valor: 3558400, moeda: 'ARS', reservaArs: 323500 }, v: 21,
+      orc: { valor: 3558400, moeda: 'ARS', reservaArs: 323500 }, v: 22,
       cot: { USD: 1, BRL: 5.70, ARS: 1619, EUR: 0.924, UYU: 40.93 },
       cotData: 'de 07/12/2026', cotFonte: 'mercado (valor de referência já gravado)',
       gastos: [], movs: saldosIniciais()
@@ -2103,6 +2105,11 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       if (e33.length) e33[0].para.v = 300;
       else if (!st.movs.some(function (x) { return x.id === 10 || (!x.de && x.para.c === 'Espécie' && x.para.m === 'USD' && Math.abs(x.para.v - 300) < 0.01); })) st.movs.push({ id: 10, data: '2026-12-25', desc: 'Dólares em espécie levados do Brasil', para: { c: 'Espécie', m: 'USD', v: 300 } });
       st.v = 21;
+    }
+    // v22: Nomad com US$ 148,25 depois do teste do cartão físico (25/12)
+    if (st.v < 22) {
+      if (!st.movs.some(function (x) { return x.id === 11; })) st.movs.push({ id: 11, data: '2026-12-25', desc: 'Teste do cartão físico do Nomad: água de coco no Verdemar, no Brasil (fora do orçamento)', para: { c: 'Nomad', m: 'USD', v: -1.63 } });
+      st.v = 22;
     }
     salvar();
 
