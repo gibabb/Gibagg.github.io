@@ -927,7 +927,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">✈️ 26/12 → 🏠 02/01/2027</span>
       <span class="pill" title="fuso de Brasília">👨‍👩‍👧 3 adultos · 7 noites</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">25/12/2026 às 10:09</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">25/12/2026 às 10:15</span></p>
     </div>
   </div>
 </header>
@@ -1986,12 +1986,12 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
         { id: 7, data: '2026-12-21', desc: 'Devolução ao Gilberto (Pix para o banco dele no Brasil)', para: { c: 'Wise', m: 'BRL', v: -1750 } },
         { id: 8, data: '2026-12-21', desc: 'Devolução à Wilisa (para o Wise dela)', para: { c: 'Wise', m: 'BRL', v: -2140 } },
         { id: 9, data: '2026-12-25', desc: '1ª conversão no Wise (≈ AR$ 264,26 por real)', de: { c: 'Wise', m: 'BRL', v: 3784.2 }, para: { c: 'Wise', m: 'ARS', v: 999999.41 } },
-        { id: 10, data: '2026-12-25', desc: 'Dólares em espécie levados do Brasil', para: { c: 'Espécie', m: 'USD', v: 33 } },
+        { id: 10, data: '2026-12-25', desc: 'Dólares em espécie levados do Brasil', para: { c: 'Espécie', m: 'USD', v: 300 } },
         { id: 4, data: '2026-12-21', desc: 'Carga do Nomad para o Uber (R$ 897,73, a parte dos 3)', para: { c: 'Nomad', m: 'USD', v: 149.88 } }
       ];
     }
     var padrao = {
-      orc: { valor: 3558400, moeda: 'ARS', reservaArs: 323500 }, v: 20,
+      orc: { valor: 3558400, moeda: 'ARS', reservaArs: 323500 }, v: 21,
       cot: { USD: 1, BRL: 5.70, ARS: 1619, EUR: 0.924, UYU: 40.93 },
       cotData: 'de 07/12/2026', cotFonte: 'mercado (valor de referência já gravado)',
       gastos: [], movs: saldosIniciais()
@@ -2094,8 +2094,15 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     // v20: US$ 33 em espécie (25/12)
     if (st.v < 20) {
       // não duplica se os US$ 33 já tiverem sido lançados à mão neste aparelho
-      if (!st.movs.some(function (x) { return x.id === 10 || (!x.de && x.para.c === 'Espécie' && x.para.m === 'USD' && Math.abs(x.para.v - 33) < 0.01); })) st.movs.push({ id: 10, data: '2026-12-25', desc: 'Dólares em espécie levados do Brasil', para: { c: 'Espécie', m: 'USD', v: 33 } });
+      if (!st.movs.some(function (x) { return x.id === 10 || (!x.de && x.para.c === 'Espécie' && x.para.m === 'USD' && Math.abs(x.para.v - 33) < 0.01); })) st.movs.push({ id: 10, data: '2026-12-25', desc: 'Dólares em espécie levados do Brasil', para: { c: 'Espécie', m: 'USD', v: 300 } });
       st.v = 20;
+    }
+    // v21: o valor em espécie é US$ 300, não US$ 33 (correção de 25/12)
+    if (st.v < 21) {
+      var e33 = st.movs.filter(function (x) { return !x.de && x.para.c === 'Espécie' && x.para.m === 'USD' && Math.abs(x.para.v - 33) < 0.01; });
+      if (e33.length) e33[0].para.v = 300;
+      else if (!st.movs.some(function (x) { return x.id === 10 || (!x.de && x.para.c === 'Espécie' && x.para.m === 'USD' && Math.abs(x.para.v - 300) < 0.01); })) st.movs.push({ id: 10, data: '2026-12-25', desc: 'Dólares em espécie levados do Brasil', para: { c: 'Espécie', m: 'USD', v: 300 } });
+      st.v = 21;
     }
     salvar();
 
