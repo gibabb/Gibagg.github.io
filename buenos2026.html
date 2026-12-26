@@ -932,7 +932,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">✈️ 26/12 → 🏠 02/01/2027</span>
       <span class="pill" title="fuso de Brasília">👨‍👩‍👧 3 adultos · 7 noites</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">26/12/2026 às 15:45</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">26/12/2026 às 19:37</span></p>
     </div>
   </div>
 </header>
@@ -2170,6 +2170,12 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     if (st.v < 23) {
       st.movs = st.movs.filter(function (x) { return !(x.id === 10 || (!x.de && x.para.c === 'Espécie' && x.para.m === 'USD' && (Math.abs(x.para.v - 300) < 0.01 || Math.abs(x.para.v - 33) < 0.01))); });
       st.v = 23;
+    }
+    // v24: 1º Uber em Buenos Aires (26/12), pago no cartão pessoal do Gilberto; conta como gasto da viagem
+    if (st.v < 24) {
+      if (!st.gastos.some(function (g) { return g.id === 2026122601 || (g.moeda === 'ARS' && Math.abs(g.valor - 19678) < 0.01); }))
+        st.gastos.push({ id: 2026122601, data: '2026-12-26', desc: 'Uber Comfort: hotel Ker → Hierro, em Palermo (cartão pessoal do Gilberto, R$ 75,66)', cat: 'Transporte', pag: 'Outro', valor: 19678, moeda: 'ARS', usd: 19678 / st.cot.ARS, cot: st.cot.ARS });
+      st.v = 24;
     }
     salvar();
 
