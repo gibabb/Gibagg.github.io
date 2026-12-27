@@ -932,7 +932,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">✈️ 26/12 → 🏠 02/01/2027</span>
       <span class="pill" title="fuso de Brasília">👨‍👩‍👧 3 adultos · 7 noites</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">26/12/2026 às 23:08</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">27/12/2026 às 09:29</span></p>
     </div>
   </div>
 </header>
@@ -2187,6 +2187,11 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
           st.gastos.push({ id: x[0], data: '2026-12-26', desc: x[1], cat: x[2], pag: 'Wise', valor: x[3], moeda: 'ARS', usd: x[3] / st.cot.ARS, cot: st.cot.ARS });
       });
       st.v = 25;
+    }
+    // v26: R$ 7,18 viraram UYU 50 no Wise, para o Farol de Colonia (27/12)
+    if (st.v < 26) {
+      if (!st.movs.some(function (x) { return x.id === 12; })) st.movs.push({ id: 12, data: '2026-12-27', desc: 'Conversão no Wise para Colonia (VET ≈ R$ 0,1436 por peso uruguaio)', de: { c: 'Wise', m: 'BRL', v: 7.18 }, para: { c: 'Wise', m: 'UYU', v: 50 } });
+      st.v = 26;
     }
     salvar();
 
