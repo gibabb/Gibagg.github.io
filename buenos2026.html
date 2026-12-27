@@ -932,7 +932,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">✈️ 26/12 → 🏠 02/01/2027</span>
       <span class="pill" title="fuso de Brasília">👨‍👩‍👧 3 adultos · 7 noites</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">26/12/2026 às 19:37</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">26/12/2026 às 23:08</span></p>
     </div>
   </div>
 </header>
@@ -2176,6 +2176,17 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       if (!st.gastos.some(function (g) { return g.id === 2026122601 || (g.moeda === 'ARS' && Math.abs(g.valor - 19678) < 0.01); }))
         st.gastos.push({ id: 2026122601, data: '2026-12-26', desc: 'Uber Comfort: hotel Ker → Hierro, em Palermo (cartão pessoal do Gilberto, R$ 75,66)', cat: 'Transporte', pag: 'Outro', valor: 19678, moeda: 'ARS', usd: 19678 / st.cot.ARS, cot: st.cot.ARS });
       st.v = 24;
+    }
+    // v25: 2º Uber de 26/12, já pago com o Nomad (US$ 11,88 = AR$ 18.551)
+    if (st.v < 25) {
+      if (!st.gastos.some(function (g) { return g.id === 2026122602 || (g.moeda === 'USD' && Math.abs(g.valor - 11.88) < 0.01); }))
+        st.gastos.push({ id: 2026122602, data: '2026-12-26', desc: 'Uber Comfort de 26/12, no Nomad (AR$ 18.551)', cat: 'Transporte', pag: 'Nomad', valor: 11.88, moeda: 'USD', usd: 11.88, cot: 1 });
+      // despesas de 26/12 no Wise (extrato do Wise de 26/12: saldo final AR$ 755.159,41)
+      [[2026122603, 'Almoço na Hierro Parrilla (Palermo)', 'Alimentação', 137390], [2026122604, 'Sorvete no Lucciano\'s', 'Alimentação', 25500], [2026122605, 'Drinques e petiscos no Trade Sky Bar', 'Alimentação', 81950]].forEach(function (x) {
+        if (!st.gastos.some(function (g) { return g.id === x[0] || (g.moeda === 'ARS' && Math.abs(g.valor - x[3]) < 0.01); }))
+          st.gastos.push({ id: x[0], data: '2026-12-26', desc: x[1], cat: x[2], pag: 'Wise', valor: x[3], moeda: 'ARS', usd: x[3] / st.cot.ARS, cot: st.cot.ARS });
+      });
+      st.v = 25;
     }
     salvar();
 
