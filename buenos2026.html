@@ -944,7 +944,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">✈️ 26/12 → 🏠 02/01/2027</span>
       <span class="pill" title="fuso de Brasília">👨‍👩‍👧 3 adultos · 7 noites</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">27/12/2026 às 18:01</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">27/12/2026 às 21:26</span></p>
     </div>
   </div>
 </header>
@@ -2208,6 +2208,25 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     if (st.v < 26) {
       if (!st.movs.some(function (x) { return x.id === 12; })) st.movs.push({ id: 12, data: '2026-12-27', desc: 'Conversão no Wise para Colonia (VET ≈ R$ 0,1436 por peso uruguaio)', de: { c: 'Wise', m: 'BRL', v: 7.18 }, para: { c: 'Wise', m: 'UYU', v: 50 } });
       st.v = 26;
+    }
+    // v27: despesas de 27/12 no Wise (extrato do Wise de 27/12: saldo final AR$ 447.259,41)
+    if (st.v < 27) {
+      [
+        [2026122701, 'Camisetas na Remeras Argentina (Uala)', 'Compras', 22000],
+        [2026122702, 'Compra na feira de San Telmo (Luciana Busin, Mercado Pago)', 'Compras', 27500],
+        [2026122703, 'Compra na Arthercules', 'Compras', 14000],
+        [2026122704, 'Lembrancinha na Punto Presente (Mercado Pago)', 'Compras', 4900],
+        [2026122705, 'Café na La Poesía', 'Alimentação', 12600],
+        [2026122706, 'Compra em Defensa 733', 'Compras', 8500],
+        [2026122707, 'Almoço no Ciro (Mercado Pago)', 'Alimentação', 74000],
+        [2026122708, 'Compra na feira (Ludmila Antone, Mercado Pago)', 'Compras', 7400],
+        [2026122709, 'Sorvete no Lucciano\'s', 'Alimentação', 24800],
+        [2026122710, 'Drinques no Crystal Bar (Alvear Icon Hotel)', 'Alimentação', 112200]
+      ].forEach(function (x) {
+        if (!st.gastos.some(function (g) { return g.id === x[0]; }))
+          st.gastos.push({ id: x[0], data: '2026-12-27', desc: x[1], cat: x[2], pag: 'Wise', valor: x[3], moeda: 'ARS', usd: x[3] / st.cot.ARS, cot: st.cot.ARS });
+      });
+      st.v = 27;
     }
     salvar();
 
