@@ -944,7 +944,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">✈️ 26/12 → 🏠 02/01/2027</span>
       <span class="pill" title="fuso de Brasília">👨‍👩‍👧 3 adultos · 7 noites</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">28/12/2026 às 10:59</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">28/12/2026 às 18:01</span></p>
     </div>
   </div>
 </header>
@@ -2240,6 +2240,20 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     if (st.v < 29) {
       if (!st.movs.some(function (x) { return x.id === 13; })) st.movs.push({ id: 13, data: '2026-12-28', desc: '2ª conversão para pesos uruguaios no Wise, em Colonia', de: { c: 'Wise', m: 'BRL', v: 64.83 }, para: { c: 'Wise', m: 'UYU', v: 449.97 } });
       st.v = 29;
+    }
+    // v30: extrato em UYU do Wise de 28/12 (Colonia): conversões, gastos e a sobra que voltou para reais; saldo UYU final 0
+    if (st.v < 30) {
+      [
+        { id: 14, data: '2026-12-28', desc: '3ª conversão para pesos uruguaios no Wise', de: { c: 'Wise', m: 'BRL', v: 288.29 }, para: { c: 'Wise', m: 'UYU', v: 2000.03 } },
+        { id: 15, data: '2026-12-28', desc: '4ª conversão para pesos uruguaios no Wise', de: { c: 'Wise', m: 'BRL', v: 86.43 }, para: { c: 'Wise', m: 'UYU', v: 600 } },
+        { id: 16, data: '2026-12-28', desc: '5ª conversão para pesos uruguaios no Wise', de: { c: 'Wise', m: 'BRL', v: 60.68 }, para: { c: 'Wise', m: 'UYU', v: 420.91 } },
+        { id: 17, data: '2026-12-28', desc: 'Sobra dos pesos uruguaios de volta para reais (UYU 4,35 de taxa)', de: { c: 'Wise', m: 'UYU', v: 395.72 }, para: { c: 'Wise', m: 'BRL', v: 53.82 } }
+      ].forEach(function (m) { if (!st.movs.some(function (x) { return x.id === m.id; })) st.movs.push(m); });
+      [[2026122801, 'Almoço no A La Pipetua (Colonia)', 2239.94], [2026122802, 'El Faro, em Colonia', 826.23], [2026122803, 'El Faro, em Colonia (2ª compra)', 59.02]].forEach(function (x) {
+        if (!st.gastos.some(function (g) { return g.id === x[0]; }))
+          st.gastos.push({ id: x[0], data: '2026-12-28', desc: x[1], cat: 'Alimentação', pag: 'Wise', valor: x[2], moeda: 'UYU', usd: x[2] / st.cot.UYU, cot: st.cot.UYU });
+      });
+      st.v = 30;
     }
     salvar();
 
