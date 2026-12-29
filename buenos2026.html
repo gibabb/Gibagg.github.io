@@ -341,6 +341,9 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
   .farol { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0,0,0,.12); }
   .farol.verde { background: #2e9e4f; } .farol.amarelo { background: #f2b705; } .farol.vermelho { background: #d93025; }
   .mapa-dia { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--borda); }
+  .mapa-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mapa-btns .mapa-abrir { margin-bottom: 0; }
+  .mapa-btns + .dia-nav { display: flex; margin: 8px 0 0; }
   .mapa-abrir { display: inline-block; padding: 6px 12px; border-radius: 999px; background: #e8f1ea; color: #1d6b3a; font-weight: 700; font-size: .85rem; border: 1px solid #b9d9c3; margin-bottom: 6px; }
   .mapa-box { position: relative; height: 280px; overflow: hidden; border-radius: 10px; background: #dfe7ee; border: 1px solid #c9d6e2; touch-action: pan-y; }
   .mapa-box img.tile { position: absolute; width: 256px; height: 256px; user-select: none; -webkit-user-drag: none; }
@@ -944,7 +947,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">✈️ 26/12 → 🏠 02/01/2027</span>
       <span class="pill" title="fuso de Brasília">👨‍👩‍👧 3 adultos · 7 noites</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">29/12/2026 às 08:28</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">29/12/2026 às 08:35</span></p>
     </div>
   </div>
 </header>
@@ -2921,10 +2924,11 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     // dia com um mapa por período (deslocamento longo): um botão para cada mapa
     if (grupos.length > 1 && grupos.every(function (g) { return g.b; })) {
       var perS = document.createElement('div'); perS.className = 'mapa-dia';
-      perS.innerHTML = grupos.map(function (g, k) { return '<div><button type="button" class="mapa-abrir" data-k="' + k + '">' + g.b + '</button><div class="mapa-cont" hidden></div></div>'; }).join('');
+      perS.innerHTML = '<div class="mapa-btns">' + grupos.map(function (g, k) { return '<button type="button" class="mapa-abrir" data-k="' + k + '">' + g.b + '</button>'; }).join('') + '</div>' +
+        grupos.map(function (g, k) { return '<div class="mapa-cont" data-k="' + k + '" hidden></div>'; }).join('');
       corpo.appendChild(perS);
       [].forEach.call(perS.querySelectorAll('.mapa-abrir'), function (b) {
-        var c = b.nextElementSibling, g = grupos[+b.dataset.k];
+        var c = perS.querySelector('.mapa-cont[data-k="' + b.dataset.k + '"]'), g = grupos[+b.dataset.k];
         b.addEventListener('click', function () {
           var abrir = c.hidden; c.hidden = !abrir;
           b.textContent = abrir ? '🗺️ Fechar ' + g.b.replace('🗺️ ', '').replace(/^Mapa/, 'mapa') : g.b;
@@ -3023,8 +3027,9 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     var nav = document.createElement('span'); nav.className = 'dia-nav';
     if (k > 0) nav.innerHTML += '<button type="button" class="dia-nav-btn" data-k="' + (k - 1) + '" aria-label="Dia anterior">◀ ' + rotulo(k - 1) + '</button>';
     if (k < dias.length - 1) nav.innerHTML += '<button type="button" class="dia-nav-btn" data-k="' + (k + 1) + '" aria-label="Próximo dia">' + rotulo(k + 1) + ' ▶</button>';
-    var bt = linha.querySelector('.mapa-abrir');
-    if (bt) bt.insertAdjacentElement('afterend', nav); else linha.insertBefore(nav, linha.firstChild);
+    var bts = linha.querySelectorAll('.mapa-abrir'), bt = bts[bts.length - 1];
+    if (linha.classList.contains('mapa-btns')) linha.insertAdjacentElement('afterend', nav);
+    else if (bt) bt.insertAdjacentElement('afterend', nav); else linha.insertBefore(nav, linha.firstChild);
     nav.addEventListener('click', function (e) { var b = e.target.closest('.dia-nav-btn'); if (b) ir(+b.dataset.k); });
   });
 })();
