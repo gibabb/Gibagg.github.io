@@ -391,6 +391,17 @@ table.rest-cmp td[data-rot] { margin-bottom: 6px; }
     .lk-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     a:has(> .lk-txt), .lnota-bt:has(> .lk-txt) { padding-left: 8px !important; padding-right: 8px !important; }
   }
+  /* ⭐ aba Avaliações */
+  .aval-it { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--linha, #e3e6ea); }
+  .aval-card h3 + .aval-it { border-top: 0; }
+  .aval-foto { flex: 0 0 84px; width: 84px; height: 84px; margin: 0; border-radius: 10px; overflow: hidden; background: #eef1f4; }
+  .aval-foto:empty { display: none; }
+  .aval-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .aval-tx { flex: 1; min-width: 0; line-height: 1.45; }
+  .aval-qd { color: var(--suave); }
+  .aval-cred { color: var(--suave); font-size: .75rem; }
+  .aval-ir { font-weight: 700; white-space: nowrap; }
+  @media (max-width: 600px) { nav .nav-in { gap: 1px !important; padding: 0 1px !important; } }
   .av-it:has(.av-foto):not([hidden]) { display: flow-root; }
   .av-foto { float: right; margin: 2px 0 6px 10px; width: 72px; cursor: zoom-in; }
   .av-foto img { display: block; width: 72px; height: 72px; object-fit: cover; border-radius: 10px; background: #e8e2d6; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
@@ -947,7 +958,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">✈️ 26/12 → 🏠 02/01/2027</span>
       <span class="pill" title="fuso de Brasília">👨‍👩‍👧 3 adultos · 7 noites</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">30/12/2026 às 22:50</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">30/12/2026 às 23:00</span></p>
     </div>
   </div>
 </header>
@@ -963,6 +974,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
   <a href="#documentos" aria-label="Documentos" title="Documentos"><span class="nav-ico">🪪</span>Docs</a>
   <a href="#checklist"><span class="nav-ico">✅</span>Checklist</a>
   <a href="#notas"><span class="nav-ico">📝</span>Notas</a>
+  <a href="#avaliacoes"><span class="nav-ico">⭐</span>Avalia&shy;ções</a>
   <a href="#faq"><span class="nav-ico">❓</span>FAQ e frases</a>
   <a href="#config" class="nav-so-ico" aria-label="Configurações" title="Configurações"><span class="nav-ico">⚙️</span></a>
   </div>
@@ -1725,6 +1737,16 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       </ul>
       <p class="obs">Fontes: <a href="https://www.viajenaviagem.com/destino/buenos-aires/que-moeda-levar/" target="_blank" rel="noopener">Viaje na Viagem (Argentina)</a> · <a href="https://www.viajenaviagem.com/destino/montevideu/que-moeda-levar" target="_blank" rel="noopener">Viaje na Viagem (Uruguai)</a> · <a href="https://wise.com/br/travel-money/argentine-peso-card" target="_blank" rel="noopener">Wise</a> · <a href="https://www.gub.uy/ministerio-turismo/comunicacion/comunicados/beneficios-para-no-residentes" target="_blank" rel="noopener">Ministerio de Turismo do Uruguai</a></p>
     </details>
+  </section>
+
+  <section id="avaliacoes">
+    <h2>Nossas avaliações</h2>
+    <p class="obs">O que acharam de cada lugar, na ordem da viagem: 11 avaliações até agora. Cada nova avaliação entra aqui e vai para o book da viagem.</p>
+    <div class="card aval-card"><h3>🏨 Hospedagem</h3><div class="aval-it"><figure class="aval-foto" data-foto="#hospedagem figure"></figure><div class="aval-tx"><b>Ker San Telmo Hotel</b> <small class="aval-qd">26/12 a 02/01</small><br>Localização excelente, em San Telmo e a dois passos de Puerto Madero, da Casa Rosada e do metrô. Atendimento muito bom, café da manhã completíssimo, quarto confortável e serviço eficiente. Na próxima vez em Buenos Aires, ficaremos aqui de novo. <a href="#hospedagem" class="aval-ir">↗ ver a reserva</a></div></div></div>
+    <div class="card aval-card"><h3>🥩 Restaurantes</h3><div class="aval-it"><figure class="aval-foto" data-foto="li.av-it::Hierro Parrilla"></figure><div class="aval-tx"><b>Hierro Parrilla</b> <small class="aval-qd">Palermo · 26/12</small><br>Lugar bonito, atendimento rápido e carne muito gostosa; custo-benefício ok. Valeu a pena. <a href="#" class="ficha-lk" data-ficha="Hierro Parrilla">📇<span class="lk-txt"> ficha</span></a></div></div><div class="aval-it"><figure class="aval-foto" data-foto="li.av-it::Ciro"></figure><div class="aval-tx"><b>Ciro</b> <small class="aval-qd">Puerto Madero · 27/12</small><br>Carne maravilhosa, lugar bonito e bom atendimento, com preço justo pelo que entrega. Valeu muito a pena. <a href="#" class="ficha-lk" data-ficha="Ciro">📇<span class="lk-txt"> ficha</span></a></div></div><div class="aval-it"><figure class="aval-foto" data-foto="li.av-it::Cauce"></figure><div class="aval-tx"><b>Cauce</b> <small class="aval-qd">Puerto Madero · 30/12, almoço de aniversário da Wilisa</small><br>Lugar fantástico, comida muito gostosa e atendimento primoroso. A conta saiu abaixo do esperado: ótimo custo-benefício. Recomendamos com certeza. <a href="#" class="ficha-lk" data-ficha="Cauce">📇<span class="lk-txt"> ficha</span></a></div></div></div>
+    <div class="card aval-card"><h3>☕ Cafés</h3><div class="aval-it"><figure class="aval-foto" data-foto="li.av-it::La Poesía"></figure><div class="aval-tx"><b>Café La Poesía</b> <small class="aval-qd">San Telmo · 27/12</small><br>Clássico e encantador, belíssimo, com ótimo atendimento. Vale a visita. <a href="#" class="ficha-lk" data-ficha="La Poesía">📇<span class="lk-txt"> ficha</span></a></div></div><div class="aval-it"><figure class="aval-foto" data-foto="li.av-it::La Panera Rosa · Palacio Barolo"></figure><div class="aval-tx"><b>La Panera Rosa</b> <small class="aval-qd">Palacio Barolo · 30/12</small><br>Atendimento incrível, da recepcionista aos garçons, e ótimo custo-benefício. Nota 5 no Google: comida, serviço e ambiente. <a href="#" class="ficha-lk" data-ficha="La Panera Rosa · Palacio Barolo">📇<span class="lk-txt"> ficha</span></a></div></div></div>
+    <div class="card aval-card"><h3>🍸 Bares e noite</h3><div class="aval-it"><figure class="aval-foto" data-foto="li.av-it::Trade Sky Bar"></figure><div class="aval-tx"><b>Trade Sky Bar</b> <small class="aval-qd">Centro · 26/12</small><br>Vista excelente e um sanduíche interessante. É caro, mas a experiência compensa. <a href="#" class="ficha-lk" data-ficha="Trade Sky Bar">📇<span class="lk-txt"> ficha</span></a></div></div><div class="aval-it"><figure class="aval-foto" data-foto="li.av-it::Crystal Bar"></figure><div class="aval-tx"><b>Crystal Bar</b> <small class="aval-qd">Alvear Icon, Puerto Madero · 27/12</small><br>O rooftop mais interessante que conhecemos na cidade, com a vista mais bonita, de frente para Puerto Madero. Comida, drinques e atendimento muito bons; caro, mas vale pelo que entrega. Bem melhor que o Trade. <a href="#" class="ficha-lk" data-ficha="Crystal Bar">📇<span class="lk-txt"> ficha</span></a></div></div><div class="aval-it"><figure class="aval-foto" data-foto="li.av-it::Todo Mundo"></figure><div class="aval-tx"><b>Todo Mundo Club</b> <small class="aval-qd">Plaza Dorrego, San Telmo · 29/12</small><br>Experiência fantástica, com ambiente e comida excelentes. Nota 5 no Google. <a href="#" class="ficha-lk" data-ficha="Todo Mundo">📇<span class="lk-txt"> ficha</span></a></div></div><div class="aval-it"><figure class="aval-foto" data-foto="li.av-it::Uptown"></figure><div class="aval-tx"><b>Uptown</b> <small class="aval-qd">Palermo · 30/12, noite de aniversário da Wilisa</small><br>Ambientes lindos e instagramáveis, ótimo atendimento, comida muito boa e preço razoável. Surpreendeu: o tema do metrô de Nova York é só o cenário de um bar que funciona de verdade. Recomendamos. <a href="#" class="ficha-lk" data-ficha="Uptown">📇<span class="lk-txt"> ficha</span></a></div></div></div>
+    <div class="card aval-card"><h3>🚢 Passeios</h3><div class="aval-it"><figure class="aval-foto" data-foto="#bil-buquebus figure"></figure><div class="aval-tx"><b>Colonia del Sacramento, de Buquebus</b> <small class="aval-qd">28/12</small><br>A travessia já é um passeio: navio grande e bonito, com free shop. A passagem é salgada (US$ 417 ida e volta para os três), mas compensa. Colonia é encantadora e muito fotogênica, com bons restaurantes e clima agradável. Recomendamos o bate-volta. <a href="#bil-buquebus" class="aval-ir">↗ ver a reserva</a></div></div></div>
   </section>
 
   <section id="faq">
@@ -4781,6 +4803,25 @@ document.addEventListener('click', function (e) {
 (function () {
   function marcar() { if (!window.cembTem) return; document.querySelectorAll('.doc-row .bil-lk').forEach(function (b) { var t = window.cembTem(b.dataset.alvo); b.closest('.doc-row').classList.toggle('doc-tem', t); b.textContent = t ? '📂 abrir ' + b.dataset.rot.replace(/^\S+\s/, '') : b.dataset.rot; }); }
   setTimeout(marcar, 800); setInterval(marcar, 3000);
+})();
+</script>
+<script>
+// ⭐ Avaliações: a foto de cada avaliação vem do próprio lugar (Cadastro ou cartão da reserva), sem duplicar a imagem
+(function () {
+  document.querySelectorAll('#avaliacoes .aval-foto[data-foto]').forEach(function (f) {
+    var s = f.dataset.foto, img = null;
+    if (s.indexOf('li.av-it::') === 0) {
+      var n = s.slice(10);
+      document.querySelectorAll('li.av-it').forEach(function (li) { var b = li.querySelector(':scope > b'); if (!img && b && b.textContent.trim() === n) img = li.querySelector('.av-foto img'); });
+    } else img = document.querySelector(s + ' img');
+    if (img) {
+      var c = document.createElement('img'); c.src = img.src; c.alt = img.alt; c.loading = 'lazy'; c.decoding = 'async';
+      c.onerror = function () { f.innerHTML = ''; var k = f.parentNode.querySelector('.aval-cred'); if (k) k.remove(); };
+      f.appendChild(c);
+      var cap = img.closest('figure') && img.closest('figure').querySelector('figcaption');
+      if (cap && /wikimedia/i.test(cap.innerHTML)) { var s2 = document.createElement('small'); s2.className = 'aval-cred'; s2.innerHTML = '<br>' + cap.innerHTML; f.parentNode.querySelector('.aval-tx').appendChild(s2); }
+    }
+  });
 })();
 </script>
 </body>
