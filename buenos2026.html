@@ -958,7 +958,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">✈️ 26/12 → 🏠 02/01/2027</span>
       <span class="pill" title="fuso de Brasília">👨‍👩‍👧 3 adultos · 7 noites</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">01/01/2027 às 09:59</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">01/01/2027 às 10:51</span></p>
     </div>
   </div>
 </header>
@@ -2388,6 +2388,12 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       if (!st.gastos.some(function (g) { return g.id === 2026123109; }))
         st.gastos.push({ id: 2026123109, data: '2026-12-31', desc: 'Uber de 31/12, no Nomad (AR$ 10.729)', cat: 'Transporte', pag: 'Nomad', valor: 6.87, moeda: 'USD', usd: 6.87, cot: 1 });
       st.v = 43;
+    }
+    // v44: conversão de 01/01 no Wise (saldo em pesos conferido: AR$ 229.686,70)
+    if (st.v < 44) {
+      if (!st.movs.some(function (x) { return x.id === 23; }))
+        st.movs.push({ id: 23, data: '2027-01-01', desc: 'Conversão de reais para pesos argentinos', de: { c: 'Wise', m: 'BRL', v: 760.81 }, para: { c: 'Wise', m: 'ARS', v: 200000 } });
+      st.v = 44;
     }
     salvar();
 
