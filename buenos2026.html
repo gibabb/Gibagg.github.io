@@ -958,7 +958,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">✈️ 26/12 → 🏠 02/01/2027</span>
       <span class="pill" title="fuso de Brasília">👨‍👩‍👧 3 adultos · 7 noites</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">31/12/2026 às 19:31</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">01/01/2027 às 09:59</span></p>
     </div>
   </div>
 </header>
@@ -2375,6 +2375,19 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       if (!st.movs.some(function (x) { return x.id === 22; }))
         st.movs.push({ id: 22, data: '2026-12-31', desc: 'Conversão de reais para pesos argentinos', de: { c: 'Wise', m: 'BRL', v: 210.96 }, para: { c: 'Wise', m: 'ARS', v: 55457.59 } });
       st.v = 42;
+    }
+    // v43: extrato em ARS do Wise de 31/12 (saldo final AR$ 29.686,70) e Uber de 31/12 no Nomad
+    if (st.v < 43) {
+      [[2026123101, 'Kiosco Open 25hs', 'Alimentação', 1500], [2026123102, 'Kiosco Open 25hs', 'Alimentação', 1000],
+       [2026123103, 'Mercadinho (chinos)', 'Alimentação', 1680], [2026123104, 'Almoço no Sottovoce (com gorjeta)', 'Alimentação', 167420.09],
+       [2026123105, 'Sorvete na Freddo (Corrientes)', 'Alimentação', 24800], [2026123106, 'Café no London City', 'Alimentação', 28050],
+       [2026123107, 'Hard Rock Café', 'Alimentação', 300000], [2026123108, 'Metrô (Emova)', 'Transporte', 1966]].forEach(function (x) {
+        if (!st.gastos.some(function (g) { return g.id === x[0]; }))
+          st.gastos.push({ id: x[0], data: '2026-12-31', desc: x[1], cat: x[2], pag: 'Wise', valor: x[3], moeda: 'ARS', usd: x[3] / st.cot.ARS, cot: st.cot.ARS });
+      });
+      if (!st.gastos.some(function (g) { return g.id === 2026123109; }))
+        st.gastos.push({ id: 2026123109, data: '2026-12-31', desc: 'Uber de 31/12, no Nomad (AR$ 10.729)', cat: 'Transporte', pag: 'Nomad', valor: 6.87, moeda: 'USD', usd: 6.87, cot: 1 });
+      st.v = 43;
     }
     salvar();
 
