@@ -964,7 +964,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">✈️ 26/12 → 🏠 02/01/2027</span>
       <span class="pill" title="fuso de Brasília">👨‍👩‍👧 3 adultos · 7 noites</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">01/01/2027 às 21:59</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">02/01/2027 às 09:31</span></p>
     </div>
   </div>
 </header>
@@ -2417,6 +2417,12 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
           st.gastos.push({ id: x[0], data: '2027-01-01', desc: x[1], cat: x[2], pag: 'Wise', valor: x[3], moeda: 'ARS', usd: x[3] / st.cot.ARS, cot: st.cot.ARS });
       });
       st.v = 46;
+    }
+    // v47: taxa de turismo paga no hotel em 02/01
+    if (st.v < 47) {
+      if (!st.gastos.some(function (g) { return g.id === 2027010201; }))
+        st.gastos.push({ id: 2027010201, data: '2027-01-02', desc: 'Taxa de turismo da semana, paga no hotel Ker', cat: 'Hospedagem', pag: 'Wise', valor: 52132.5, moeda: 'ARS', usd: 52132.5 / st.cot.ARS, cot: st.cot.ARS });
+      st.v = 47;
     }
     salvar();
 
