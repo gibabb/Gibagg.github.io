@@ -958,7 +958,7 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
       <span class="pill">✈️ 26/12 → 🏠 02/01/2027</span>
       <span class="pill" title="fuso de Brasília">👨‍👩‍👧 3 adultos · 7 noites</span>
     </div>
-    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">01/01/2027 às 21:10</span></p>
+    <p class="pub-info" id="pubInfo"><span class="pub-of">✅ versão oficial ·</span> publicada em <span id="pubData">01/01/2027 às 21:14</span></p>
     </div>
   </div>
 </header>
@@ -2399,6 +2399,18 @@ html.tema-escuro .cfg-seg button.on { background: #2d5d8a !important; }
     if (st.v < 45) {
       st.gastos.forEach(function (g) { if (g.id === 2026123107) g.desc = 'Ceia de Réveillon no Hard Rock Cafe (Puerto Madero)'; });
       st.v = 45;
+    }
+    // v46: extrato em ARS do Wise de 01/01 (segunda conversão e saldo final AR$ 84.486,70)
+    if (st.v < 46) {
+      if (!st.movs.some(function (x) { return x.id === 24; }))
+        st.movs.push({ id: 24, data: '2027-01-01', desc: 'Conversão de reais para pesos argentinos', de: { c: 'Wise', m: 'BRL', v: 760.81 }, para: { c: 'Wise', m: 'ARS', v: 200000 } });
+      [[2027010101, 'Kiosco No Stop (Puerto Madero)', 'Alimentação', 4000], [2027010102, 'Cauce (Puerto Madero)', 'Alimentação', 127050],
+       [2027010103, 'Open 25hs', 'Alimentação', 65100], [2027010104, 'Jantar no D’Oro Italian Bar (Plaza de Mayo)', 'Alimentação', 135500],
+       [2027010105, 'Gorjeta no D’Oro Italian Bar (10%)', 'Alimentação', 13550]].forEach(function (x) {
+        if (!st.gastos.some(function (g) { return g.id === x[0]; }))
+          st.gastos.push({ id: x[0], data: '2027-01-01', desc: x[1], cat: x[2], pag: 'Wise', valor: x[3], moeda: 'ARS', usd: x[3] / st.cot.ARS, cot: st.cot.ARS });
+      });
+      st.v = 46;
     }
     salvar();
 
